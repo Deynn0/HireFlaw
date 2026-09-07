@@ -1,0 +1,16 @@
+{
+  "e1e67ee9-b7bc-4c97-84ab-6427c91e11ee": {
+    "job_id": "e1e67ee9-b7bc-4c97-84ab-6427c91e11ee",
+    "status": "failed",
+    "candidate_id": null,
+    "processing_time_ms": 2363,
+    "estimated_seconds": 5,
+    "error": "No module named 'pdfplumber'",
+    "parsed_data": null,
+    "created_at": "2026-09-07T08:39:28.868713+00:00",
+    "filename": "sample_resume.txt",
+    "file_path": "data\\resumes\\e1e67ee9-b7bc-4c97-84ab-6427c91e11ee_sample_resume.txt",
+    "file_type": "txt",
+    "webhook_url": null
+  }
+}

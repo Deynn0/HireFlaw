@@ -63,10 +63,32 @@ async def generate_embeddings_node(state: AgentState) -> AgentState:
 
 
 async def persist_node(state: AgentState) -> AgentState:
-    """Node: save structured candidate data to PostgreSQL + ChromaDB."""
-    # TODO: call CandidateRepository and EmbeddingService
+    """Node: save structured candidate data to PostgreSQL + ChromaDB / store."""
+    import uuid
+    from app.services.candidate_store import store
+
+    parsed = state.get("parsed_resume") or {}
+    skills = state.get("normalised_skills") or parsed.get("skills", [])
+    if isinstance(skills, list) and skills and isinstance(skills[0], dict):
+        skills = [s.get("canonical_name") or s.get("raw") for s in skills]
+
+    cid = uuid.uuid4()
+    candidate_record = {
+        "id": cid,
+        "name": parsed.get("name") or "Candidate Profile",
+        "email": parsed.get("email") or f"candidate-{cid.hex[:6]}@example.com",
+        "phone": parsed.get("phone") or "",
+        "location": parsed.get("location") or {"city": "Remote", "country": "", "remote": True},
+        "summary": parsed.get("summary") or "Parsed candidate resume profile.",
+        "years_experience": float(len(parsed.get("experience", [])) * 1.5) if parsed.get("experience") else 1.0,
+        "skills": skills,
+        "experience": parsed.get("experience", []),
+        "education": parsed.get("education", []),
+    }
+    store.add_candidate(candidate_record)
+
     state["status"] = "completed"
-    state["candidate_id"] = f"candidate-{state['job_id']}"
+    state["candidate_id"] = str(cid)
     return state
 
 

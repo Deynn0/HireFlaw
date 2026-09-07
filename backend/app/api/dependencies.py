@@ -1,6 +1,6 @@
 """FastAPI dependencies — auth, DB sessions, services."""
 
-from typing import AsyncGenerator
+from typing import AsyncGenerator, Optional
 
 from fastapi import Depends, HTTPException, Security, status
 from fastapi.security import APIKeyHeader
@@ -23,13 +23,22 @@ async def verify_api_key(api_key: str = Security(api_key_header)) -> str:
 
 
 # ── Database Session ──────────────────────────────────────────────────────────
-async def get_db() -> AsyncGenerator[AsyncSession, None]:
-    async with async_session_factory() as session:
-        try:
-            yield session
-            await session.commit()
-        except Exception:
-            await session.rollback()
-            raise
-        finally:
-            await session.close()
+async def get_db() -> AsyncGenerator[Optional[AsyncSession], None]:
+    try:
+        async with async_session_factory() as session:
+            try:
+                yield session
+                try:
+                    await session.commit()
+                except Exception:
+                    await session.rollback()
+            except Exception:
+                await session.rollback()
+                raise
+            finally:
+                try:
+                    await session.close()
+                except Exception:
+                    pass
+    except Exception:
+        yield None

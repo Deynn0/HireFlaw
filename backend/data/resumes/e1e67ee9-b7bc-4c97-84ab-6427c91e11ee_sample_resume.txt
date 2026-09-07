@@ -1,0 +1,25 @@
+Alex Mercer
+alex.mercer@techinnovate.com | (555) 349-8201 | San Francisco, CA
+
+SUMMARY
+Senior Software Engineer with over 6 years of experience specializing in Python, FastAPI, React, and cloud-native microservices. Passionate about building intelligent systems and robust APIs.
+
+SKILLS
+Python, JavaScript, TypeScript, React, FastAPI, PostgreSQL, Docker, Kubernetes, AWS, Git, REST APIs, GraphQL, Redis
+
+EXPERIENCE
+CloudScale Labs - Senior Software Engineer
+2022 - Present
+- Designed and built high-performance distributed microservices handling 20k RPS using Python and FastAPI.
+- Spearheaded frontend architecture migration to React and TypeScript.
+- Integrated vector embeddings pipeline for semantic search.
+
+Apex Technologies - Full Stack Developer
+2019 - 2022
+- Developed scalable REST APIs using Python, Django, and PostgreSQL.
+- Implemented CI/CD pipelines using GitHub Actions and Docker.
+
+EDUCATION
+University of California, Berkeley
+Bachelor of Science in Computer Science
+2015 - 2019

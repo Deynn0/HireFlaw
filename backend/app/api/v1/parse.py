@@ -1,7 +1,7 @@
 """Resume parsing endpoints."""
 
 import uuid
-from typing import Optional
+from typing import List, Optional
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile, status
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -9,8 +9,41 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.api.dependencies import get_db, verify_api_key
 from app.schemas.resume import ParseJobResponse
 from app.services.resume_service import ResumeService
+from app.services.candidate_store import store
 
 router = APIRouter()
+
+
+@router.get("", response_model=List[ParseJobResponse])
+async def list_parse_jobs(
+    db: Optional[AsyncSession] = Depends(get_db),
+    _: str = Depends(verify_api_key),
+) -> List[ParseJobResponse]:
+    """List recent resume parsing jobs."""
+    jobs = list(store._jobs.values())
+    res = []
+    for j in reversed(jobs):
+        cid = None
+        if j.get("candidate_id"):
+            try:
+                cid = uuid.UUID(str(j["candidate_id"]))
+            except Exception:
+                cid = None
+        try:
+            jid = uuid.UUID(str(j["job_id"]))
+        except Exception:
+            jid = uuid.uuid4()
+        res.append(ParseJobResponse(
+            job_id=jid,
+            status=j.get("status", "queued"),
+            candidate_id=cid,
+            processing_time_ms=j.get("processing_time_ms"),
+            estimated_seconds=j.get("estimated_seconds"),
+            error=j.get("error"),
+            parsed_data=j.get("parsed_data"),
+        ))
+    return res
+
 
 
 @router.post("", response_model=ParseJobResponse, status_code=status.HTTP_202_ACCEPTED)

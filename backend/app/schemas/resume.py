@@ -14,6 +14,7 @@ class ParseJobResponse(BaseModel):
     processing_time_ms: Optional[int] = None
     estimated_seconds: Optional[int] = None
     error: Optional[str] = None
+    parsed_data: Optional[dict] = None
 
     model_config = {"from_attributes": True}
 

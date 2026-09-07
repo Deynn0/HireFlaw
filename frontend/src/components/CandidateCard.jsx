@@ -1,9 +1,9 @@
-﻿import React from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 
 export default function CandidateCard({ candidate }) {
   return (
-    <Link to={/candidates/} className="candidate-card">
+    <Link to={`/candidates/${candidate.id}`} className="candidate-card">
       <div className="avatar">{candidate.name?.[0] ?? '?'}</div>
       <div className="card-info">
         <h3>{candidate.name}</h3>

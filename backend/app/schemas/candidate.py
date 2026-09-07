@@ -22,6 +22,9 @@ class CandidateResponse(BaseModel):
     summary: Optional[str] = None
     years_experience: Optional[float] = None
     created_at: datetime
+    skills: Optional[List[str]] = None
+    experience: Optional[List[dict]] = None
+    education: Optional[List[dict]] = None
 
     model_config = {"from_attributes": True}
 

@@ -1,4 +1,4 @@
-﻿import api from './api';
+import api from './api';
 
 export const listSkills = (params) => api.get('/skills', { params });
-export const getSkill = (id) => api.get(/skills/);
+export const getSkill = (id) => api.get(`/skills/${id}`);
