@@ -1,0 +1,77 @@
+"""LangGraph node implementations."""
+
+import structlog
+from app.orchestration.state import AgentState
+
+logger = structlog.get_logger(__name__)
+
+
+async def parse_resume_node(state: AgentState) -> AgentState:
+    """Node: parse raw resume file."""
+    try:
+        from app.agents.parser.parser_agent import ParserAgent
+        from app.agents.base.agent_context import AgentContext
+        from app.config.settings import settings
+
+        ctx = AgentContext(job_id=state["job_id"], settings=settings)
+        agent = ParserAgent(ctx)
+        result = await agent.execute(file_path=state["file_path"], file_type=state["file_type"])
+
+        if not result.success:
+            return {**state, "error": result.error, "status": "failed"}
+
+        return {
+            **state,
+            "raw_text": result.data["raw_text"],
+            "parsed_resume": result.data["parsed_resume"],
+            "status": "processing",
+        }
+    except Exception as exc:
+        logger.error("parse_node_error", error=str(exc))
+        return {**state, "error": str(exc), "status": "failed"}
+
+
+async def normalize_skills_node(state: AgentState) -> AgentState:
+    """Node: normalise extracted skills."""
+    try:
+        from app.agents.skill_normalizer.skill_agent import SkillAgent
+        from app.agents.base.agent_context import AgentContext
+        from app.config.settings import settings
+
+        raw_skills = state["parsed_resume"].get("skills", [])
+        exp_text = str(state["parsed_resume"].get("experience", ""))
+
+        ctx = AgentContext(job_id=state["job_id"], settings=settings)
+        agent = SkillAgent(ctx)
+        result = await agent.execute(raw_skills=raw_skills, experience_text=exp_text)
+
+        return {
+            **state,
+            "normalised_skills": result.data["normalised_skills"],
+            "emerging_skills": result.data["emerging_skills"],
+        }
+    except Exception as exc:
+        return {**state, "error": str(exc), "status": "failed"}
+
+
+async def generate_embeddings_node(state: AgentState) -> AgentState:
+    """Node: encode candidate profile into a dense vector."""
+    summary = state["parsed_resume"].get("summary", "")
+    # Placeholder — real implementation calls EmbeddingService
+    state["candidate_embedding"] = [0.0] * 384
+    return state
+
+
+async def persist_node(state: AgentState) -> AgentState:
+    """Node: save structured candidate data to PostgreSQL + ChromaDB."""
+    # TODO: call CandidateRepository and EmbeddingService
+    state["status"] = "completed"
+    state["candidate_id"] = f"candidate-{state['job_id']}"
+    return state
+
+
+async def notify_failure_node(state: AgentState) -> AgentState:
+    """Node: log failure and optionally fire webhook."""
+    logger.error("pipeline_failed", job_id=state["job_id"], error=state.get("error"))
+    state["status"] = "failed"
+    return state

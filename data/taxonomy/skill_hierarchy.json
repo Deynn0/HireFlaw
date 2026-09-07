@@ -1,0 +1,13 @@
+﻿{
+  "Software Engineering": {
+    "Backend Development": ["Python", "Java", "Go", "FastAPI", "Django"],
+    "Frontend Development": ["JavaScript", "TypeScript", "React"],
+    "DevOps": ["Docker", "Kubernetes", "Linux", "Git"],
+    "Databases": ["PostgreSQL", "MySQL", "Redis"],
+    "Cloud": ["AWS", "GCP", "Azure"]
+  },
+  "Data Science": {
+    "Machine Learning": ["PyTorch", "TensorFlow", "LangChain"],
+    "Languages": ["Python", "Rust"]
+  }
+}

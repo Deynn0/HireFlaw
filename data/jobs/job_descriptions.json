@@ -1,0 +1,25 @@
+﻿[
+  {
+    "title": "Senior Backend Engineer",
+    "company": "Acme Corp",
+    "description": "We are looking for a Senior Backend Engineer proficient in Python and FastAPI to build scalable REST APIs. Experience with PostgreSQL, Redis, and Docker is required.",
+    "required_skills": [
+      {"skill_id": "sk-python", "canonical_name": "Python", "min_proficiency": 4, "required": true},
+      {"skill_id": "sk-fastapi", "canonical_name": "FastAPI", "min_proficiency": 3, "required": true},
+      {"skill_id": "sk-postgres", "canonical_name": "PostgreSQL", "min_proficiency": 3, "required": true},
+      {"skill_id": "sk-docker", "canonical_name": "Docker", "min_proficiency": 2, "required": false}
+    ],
+    "min_experience_years": 5
+  },
+  {
+    "title": "ML Engineer",
+    "company": "DataTech",
+    "description": "Join our ML team to build and deploy NLP models at scale. Strong Python, PyTorch, and Kubernetes skills required.",
+    "required_skills": [
+      {"skill_id": "sk-python", "canonical_name": "Python", "min_proficiency": 4, "required": true},
+      {"skill_id": "sk-pytorch", "canonical_name": "PyTorch", "min_proficiency": 4, "required": true},
+      {"skill_id": "sk-k8s", "canonical_name": "Kubernetes", "min_proficiency": 3, "required": true}
+    ],
+    "min_experience_years": 3
+  }
+]

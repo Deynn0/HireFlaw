@@ -1,0 +1,8 @@
+﻿[
+  {
+    "candidate_id": "sample-001",
+    "job_id": "job-001",
+    "human_score": 0.85,
+    "notes": "Strong Python and FastAPI match; missing Kubernetes"
+  }
+]

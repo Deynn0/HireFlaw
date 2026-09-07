@@ -1,0 +1,25 @@
+"""API v1 main router."""
+
+from fastapi import APIRouter
+
+from app.api.v1 import (
+    parse,
+    batch,
+    candidates,
+    matching,
+    skills,
+    jobs,
+    webhooks,
+    health,
+)
+
+api_router = APIRouter()
+
+api_router.include_router(health.router, prefix="/health", tags=["Health"])
+api_router.include_router(parse.router, prefix="/parse", tags=["Parse"])
+api_router.include_router(batch.router, prefix="/batch", tags=["Batch"])
+api_router.include_router(candidates.router, prefix="/candidates", tags=["Candidates"])
+api_router.include_router(matching.router, prefix="/matching", tags=["Matching"])
+api_router.include_router(skills.router, prefix="/skills", tags=["Skills"])
+api_router.include_router(jobs.router, prefix="/jobs", tags=["Jobs"])
+api_router.include_router(webhooks.router, prefix="/webhooks", tags=["Webhooks"])

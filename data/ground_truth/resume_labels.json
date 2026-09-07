@@ -1,0 +1,10 @@
+﻿[
+  {
+    "resume_id": "sample-001",
+    "name": "Jane Smith",
+    "email": "jane.smith@email.com",
+    "phone": "+1-555-0100",
+    "skills": ["Python", "FastAPI", "PostgreSQL", "Docker", "React"],
+    "years_experience": 6
+  }
+]
