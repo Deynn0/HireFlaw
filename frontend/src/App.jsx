@@ -1,7 +1,7 @@
-﻿import React from 'react';
+import React from 'react';
 import { Routes, Route } from 'react-router-dom';
+import AnnouncementBar from './components/AnnouncementBar';
 import Navbar from './components/Navbar';
-import Sidebar from './components/Sidebar';
 import Dashboard from './pages/Dashboard';
 import UploadResume from './pages/UploadResume';
 import Candidates from './pages/Candidates';
@@ -12,21 +12,24 @@ import ProcessingJobs from './pages/ProcessingJobs';
 
 export default function App() {
   return (
-    <div className="app-layout">
+    <div className="hireflow-root">
+      {/* Top Announcement Bar */}
+      <AnnouncementBar />
+
+      {/* Navigation Header */}
       <Navbar />
-      <div className="app-body">
-        <Sidebar />
-        <main className="app-main">
-          <Routes>
-            <Route path="/" element={<Dashboard />} />
-            <Route path="/upload" element={<UploadResume />} />
-            <Route path="/candidates" element={<Candidates />} />
-            <Route path="/candidates/:id" element={<CandidateDetails />} />
-            <Route path="/matching" element={<JobMatching />} />
-            <Route path="/skills" element={<SkillTaxonomy />} />
-            <Route path="/jobs" element={<ProcessingJobs />} />
-          </Routes>
-        </main>
+
+      {/* Main Content Area */}
+      <div className="site-content">
+        <Routes>
+          <Route path="/" element={<Dashboard />} />
+          <Route path="/upload" element={<UploadResume />} />
+          <Route path="/candidates" element={<Candidates />} />
+          <Route path="/candidates/:id" element={<CandidateDetails />} />
+          <Route path="/matching" element={<JobMatching />} />
+          <Route path="/skills" element={<SkillTaxonomy />} />
+          <Route path="/jobs" element={<ProcessingJobs />} />
+        </Routes>
       </div>
     </div>
   );
