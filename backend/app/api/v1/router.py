@@ -11,11 +11,13 @@ from app.api.v1 import (
     jobs,
     webhooks,
     health,
+    stats,
 )
 
 api_router = APIRouter()
 
 api_router.include_router(health.router, prefix="/health", tags=["Health"])
+api_router.include_router(stats.router, prefix="/stats", tags=["Stats"])
 api_router.include_router(parse.router, prefix="/parse", tags=["Parse"])
 api_router.include_router(batch.router, prefix="/batch", tags=["Batch"])
 api_router.include_router(candidates.router, prefix="/candidates", tags=["Candidates"])

@@ -1,0 +1,9 @@
+{
+  "name": "resumeparse-backend",
+  "version": "1.0.0",
+  "description": "ResumeParse Backend API",
+  "scripts": {
+    "dev": "python run.py",
+    "start": "python run.py"
+  }
+}

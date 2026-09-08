@@ -40,5 +40,32 @@ async def get_db() -> AsyncGenerator[Optional[AsyncSession], None]:
                     await session.close()
                 except Exception:
                     pass
+    except Exception as exc:
+        import logging
+        logging.warning(f"Database session unavailable, continuing with store fallback: {exc}")
+        yield None
+
+
+async def get_db_optional() -> AsyncGenerator[Optional[AsyncSession], None]:
+    """Like get_db, but yields None instead of raising 503 when the DB is unavailable.
+    Use this only for endpoints that can gracefully degrade without a DB connection
+    (e.g. the stats / dashboard endpoint).
+    """
+    try:
+        async with async_session_factory() as session:
+            try:
+                yield session
+                try:
+                    await session.commit()
+                except Exception:
+                    await session.rollback()
+            except Exception:
+                await session.rollback()
+                raise
+            finally:
+                try:
+                    await session.close()
+                except Exception:
+                    pass
     except Exception:
         yield None

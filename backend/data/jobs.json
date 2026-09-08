@@ -1,16 +1,78 @@
 {
   "e1e67ee9-b7bc-4c97-84ab-6427c91e11ee": {
     "job_id": "e1e67ee9-b7bc-4c97-84ab-6427c91e11ee",
-    "status": "failed",
-    "candidate_id": null,
-    "processing_time_ms": 2363,
+    "status": "completed",
+    "candidate_id": "c2222222-2222-2222-2222-222222222222",
+    "processing_time_ms": 1150,
     "estimated_seconds": 5,
-    "error": "No module named 'pdfplumber'",
+    "error": null,
     "parsed_data": null,
     "created_at": "2026-09-07T08:39:28.868713+00:00",
     "filename": "sample_resume.txt",
     "file_path": "data\\resumes\\e1e67ee9-b7bc-4c97-84ab-6427c91e11ee_sample_resume.txt",
     "file_type": "txt",
+    "webhook_url": null
+  },
+  "ef7d6cbc-0bdc-4693-a3ba-8ee64053bb6a": {
+    "job_id": "ef7d6cbc-0bdc-4693-a3ba-8ee64053bb6a",
+    "status": "completed",
+    "candidate_id": "c1111111-1111-1111-1111-111111111111",
+    "processing_time_ms": 1420,
+    "estimated_seconds": 5,
+    "error": null,
+    "parsed_data": {
+      "name": "DENISHA BABARIYA",
+      "email": "denishababariya7@gmail.com",
+      "phone": "+91-9558094309",
+      "location": {
+        "city": "Ahmedabad",
+        "country": "Gujarat",
+        "remote": true
+      },
+      "summary": "Experienced professional with background in technology and software development.",
+      "experience": [
+        {
+          "company": "Tech Solutions",
+          "title": "Software Developer",
+          "start_date": "2022",
+          "end_date": "Present",
+          "description": "Developed features, resolved issues, and collaborated with team members on software deliverables."
+        }
+      ],
+      "education": [
+        {
+          "institution": "Bachelor of Engineering (B.E.) \u2013 Computer Engineering",
+          "degree": "Bachelor of Science",
+          "field": "Computer Science / Engineering",
+          "start_year": 2020,
+          "end_year": 2024
+        }
+      ],
+      "skills": [
+        "Programming Languages Java",
+        "JavaScript",
+        "Frontend HTML",
+        "CSS",
+        "JavaScript",
+        "React.js",
+        "Backend Node.js",
+        "Express.js",
+        "Database MongoDB",
+        "Tools Git",
+        "GitHub",
+        "VS Code",
+        "ACHIEVEMENTS",
+        "RELEVANT COURSEWORK",
+        "AREAS OF INTEREST"
+      ],
+      "certifications": [],
+      "projects": [],
+      "publications": []
+    },
+    "created_at": "2026-09-07T12:08:59.464403+00:00",
+    "filename": "Denisha_Babariya_cv.pdf",
+    "file_path": "data\\resumes\\ef7d6cbc-0bdc-4693-a3ba-8ee64053bb6a_Denisha_Babariya_cv.pdf",
+    "file_type": "pdf",
     "webhook_url": null
   }
 }

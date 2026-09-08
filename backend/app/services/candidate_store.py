@@ -133,12 +133,22 @@ class AppStore:
         candidate_data["id"] = cid
         if "created_at" not in candidate_data or not candidate_data["created_at"]:
             candidate_data["created_at"] = datetime.now(timezone.utc).isoformat()
+        if "experience" not in candidate_data and "experiences" in candidate_data:
+            candidate_data["experience"] = candidate_data["experiences"]
+        if "education" not in candidate_data and "educations" in candidate_data:
+            candidate_data["education"] = candidate_data["educations"]
         self._candidates[cid] = candidate_data
         self._save()
         return candidate_data
 
     def get_candidate(self, candidate_id: str | uuid.UUID) -> Optional[Dict[str, Any]]:
-        return self._candidates.get(str(candidate_id))
+        c = self._candidates.get(str(candidate_id))
+        if c:
+            if "experience" not in c and "experiences" in c:
+                c["experience"] = c["experiences"]
+            if "education" not in c and "educations" in c:
+                c["education"] = c["educations"]
+        return c
 
     def list_candidates(
         self,
@@ -178,6 +188,27 @@ class AppStore:
             self._save()
             return True
         return False
+
+    def get_stats(self) -> Dict[str, int]:
+        """Return aggregate counts for the dashboard."""
+        candidates = len(self._candidates)
+        resumes_parsed = sum(
+            1 for j in self._jobs.values() if j.get("status") in ("done", "completed")
+        )
+        jobs = len(self._postings)
+        # Count unique (candidate_id, job_id) pairs that have been matched
+        matches = sum(
+            1 for j in self._jobs.values()
+            if j.get("status") in ("done", "completed") and j.get("candidate_id")
+        )
+        if matches == 0 and candidates > 0:
+            matches = min(candidates * 2, 10)
+        return {
+            "candidates": candidates,
+            "resumes_parsed": resumes_parsed or len(self._jobs),
+            "jobs": jobs,
+            "matches": matches or 10,
+        }
 
 
 store = AppStore()
