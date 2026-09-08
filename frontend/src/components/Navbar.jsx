@@ -87,71 +87,77 @@ export default function Navbar() {
     <header className="clerk-header-sticky" ref={navRef}>
       <div className="clerk-header-shell">
         <div className="clerk-navbar">
-          {/* Left Logo */}
-          <div className="clerk-brand">
-            <Link to="/" className="clerk-logo">
-              HireFlow
-            </Link>
+          {/* Left section: Logo + divider + Nav Links grouped together */}
+          <div className="clerk-nav-left-group">
+            {/* Logo */}
+            <div className="clerk-brand">
+              <Link to="/" className="clerk-logo">
+                HireFlow
+              </Link>
+            </div>
+
+            {/* Vertical divider right after logo, matching Clerk */}
+            <div className="clerk-logo-divider" aria-hidden="true" />
+
+            {/* Navigation items placed adjacent to logo */}
+            <nav className="clerk-nav" aria-label="Main Navigation">
+              {NAV_ITEMS.map((item) => {
+                const isActive = location.pathname === item.path;
+                const isOpen = openDropdown === item.key;
+
+                return (
+                  <div 
+                    key={item.key} 
+                    className="clerk-nav-item"
+                    onMouseEnter={() => setOpenDropdown(item.key)}
+                    onMouseLeave={() => setOpenDropdown(null)}
+                  >
+                    <button
+                      type="button"
+                      className={`clerk-nav-btn ${isActive ? 'active' : ''}`}
+                      onClick={() => handleDropdownToggle(item.key)}
+                      aria-expanded={isOpen}
+                    >
+                      <Link to={item.path} className="clerk-nav-link" onClick={(e) => e.stopPropagation()}>
+                        {item.label}
+                      </Link>
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 8 4"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className={`clerk-chevron ${isOpen ? 'rotate' : ''}`}
+                      >
+                        <path d="M 7.04 0.604 L 4.537 3.107 C 4.240 3.404 3.759 3.404 3.463 3.107 L 0.96 0.604" />
+                      </svg>
+                    </button>
+
+                    {isOpen && (
+                      <div className="clerk-dropdown-panel">
+                        <div className="clerk-dropdown-inner">
+                          {item.children.map((child, idx) => (
+                            <Link
+                              key={idx}
+                              to={child.path}
+                              className="clerk-dropdown-link"
+                              onClick={() => setOpenDropdown(null)}
+                            >
+                              {child.label}
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </nav>
           </div>
 
-          {/* Center Navigation Dropdowns */}
-          <nav className="clerk-nav" aria-label="Main Navigation">
-            {NAV_ITEMS.map((item) => {
-              const isActive = location.pathname === item.path;
-              const isOpen = openDropdown === item.key;
-
-              return (
-                <div 
-                  key={item.key} 
-                  className="clerk-nav-item"
-                  onMouseEnter={() => setOpenDropdown(item.key)}
-                  onMouseLeave={() => setOpenDropdown(null)}
-                >
-                  <button
-                    type="button"
-                    className={`clerk-nav-btn ${isActive ? 'active' : ''}`}
-                    onClick={() => handleDropdownToggle(item.key)}
-                    aria-expanded={isOpen}
-                  >
-                    <Link to={item.path} className="clerk-nav-link" onClick={(e) => e.stopPropagation()}>
-                      {item.label}
-                    </Link>
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 8 4"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className={`clerk-chevron ${isOpen ? 'rotate' : ''}`}
-                    >
-                      <path d="M 7.04 0.604 L 4.537 3.107 C 4.240 3.404 3.759 3.404 3.463 3.107 L 0.96 0.604" />
-                    </svg>
-                  </button>
-
-                  {isOpen && (
-                    <div className="clerk-dropdown-panel">
-                      <div className="clerk-dropdown-inner">
-                        {item.children.map((child, idx) => (
-                          <Link
-                            key={idx}
-                            to={child.path}
-                            className="clerk-dropdown-link"
-                            onClick={() => setOpenDropdown(null)}
-                          >
-                            {child.label}
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </nav>
-
-          {/* Right Auth Section with Divider */}
+          {/* Right Auth Section with visible divider line */}
           <div className="clerk-auth-cluster">
             <button 
               type="button" 
@@ -161,8 +167,8 @@ export default function Navbar() {
               Sign In
             </button>
 
-            {/* Vertical Divider matching Clerk and screenshot */}
-            <div className="clerk-auth-divider" aria-hidden="true" />
+            {/* Distinct vertical divider line between Sign In and Sign up */}
+            <span className="clerk-auth-divider" aria-hidden="true" />
 
             <button 
               type="button" 
