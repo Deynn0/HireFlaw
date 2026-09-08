@@ -1,6 +1,5 @@
 import React from 'react';
 import { Routes, Route } from 'react-router-dom';
-import AnnouncementBar from './components/AnnouncementBar';
 import Navbar from './components/Navbar';
 import Dashboard from './pages/Dashboard';
 import UploadResume from './pages/UploadResume';
@@ -9,13 +8,11 @@ import CandidateDetails from './pages/CandidateDetails';
 import JobMatching from './pages/JobMatching';
 import SkillTaxonomy from './pages/SkillTaxonomy';
 import ProcessingJobs from './pages/ProcessingJobs';
+import Footer from './components/Footer';
 
 export default function App() {
   return (
     <div className="hireflow-root">
-      {/* Top Announcement Bar */}
-      <AnnouncementBar />
-
       {/* Navigation Header */}
       <Navbar />
 
@@ -31,6 +28,9 @@ export default function App() {
           <Route path="/jobs" element={<ProcessingJobs />} />
         </Routes>
       </div>
+
+      {/* Footer */}
+      <Footer />
     </div>
   );
 }

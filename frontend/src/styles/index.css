@@ -1,6 +1,6 @@
 /* ─────────────────────────────────────────────────────────────
    HireFlow — Global Stylesheet
-   Directly matching Clerk.com website aesthetic & background
+   Directly matching Clerk.com website aesthetic, header & footer
    ───────────────────────────────────────────────────────────── */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 
@@ -15,13 +15,13 @@
   --border-subtle: #e5e7eb;
   --border-hover: #d1d5db;
 
-  --text-black: #000000;
-  --text-primary: #111827;
+  --text-black: #131316;
+  --text-primary: #131316;
   --text-secondary: #4b5563;
-  --text-muted: #6b7280;
-  --text-light: #9ca3af;
+  --text-muted: #71717a;
+  --text-light: #a1a1aa;
 
-  --accent: #111827;
+  --accent: #131316;
   --accent-blue: #2563eb;
   --success: #16a34a;
   --warning: #d97706;
@@ -30,10 +30,8 @@
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --radius-sm: 6px;
   --radius-md: 10px;
-  --radius-lg: 14px;
+  --radius-lg: 12px;
   --radius-full: 9999px;
-
-  --shadow-header: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 2px 5px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
 }
 
 /* ── Reset ──────────────────────────────────────────────────── */
@@ -87,9 +85,9 @@ button {
 .tracking-tight { letter-spacing: -0.035em; }
 
 .text-white { color: #ffffff; }
-.text-black { color: #000000; }
-.text-gray-600 { color: #4b5563; }
-.text-gray-700 { color: #374151; }
+.text-black { color: #131316; }
+.text-gray-600 { color: #52525b; }
+.text-gray-700 { color: #3f3f46; }
 
 .border { border: 1px solid var(--border-subtle); }
 .border-b { border-bottom: 1px solid var(--border-subtle); }
@@ -128,61 +126,8 @@ button {
 .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
 .overflow-hidden { overflow: hidden; }
 
-/* ── Top Announcement Bar ───────────────────────────────────── */
-.announcement-bar {
-  background-color: #000000;
-  color: #ffffff;
-  padding: 0.5rem 1rem;
-  font-size: 0.75rem; /* text-xs */
-  position: relative;
-  z-index: 120;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.announcement-content {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.35rem;
-  text-align: center;
-  flex-wrap: wrap;
-  font-weight: 400;
-  letter-spacing: 0.01em;
-}
-
-.announcement-link {
-  color: #ffffff;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-  font-weight: 500;
-  transition: opacity 0.15s ease;
-  margin-left: 0.25rem;
-}
-
-.announcement-link:hover {
-  opacity: 0.85;
-}
-
-.announcement-close {
-  position: absolute;
-  right: 1rem;
-  top: 50%;
-  transform: translateY(-50%);
-  color: #9ca3af;
-  font-size: 1.1rem;
-  line-height: 1;
-  padding: 0.25rem 0.5rem;
-  transition: color 0.15s;
-}
-
-.announcement-close:hover {
-  color: #ffffff;
-}
-
-/* ── Navigation Header (<header>) ───────────────────────────── */
-.header-wrapper {
+/* ── Clerk-Style Header Navigation ──────────────────────────── */
+.clerk-header-sticky {
   position: sticky;
   top: 0.5rem;
   z-index: 100;
@@ -190,105 +135,124 @@ button {
   padding: 0 1rem;
 }
 
-.header-container {
+.clerk-header-shell {
+  max-width: 1220px;
+  margin: 0 auto;
+}
+
+.clerk-navbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  max-width: 1220px;
-  margin: 0 auto;
-  padding: 0.85rem 1.75rem;
-  background: rgba(255, 255, 255, 0.88);
+  height: 2.75rem; /* 44px sleek height matching Clerk */
+  padding: 0 0.85rem 0 1.25rem;
+  background: rgba(248, 248, 248, 0.90);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 14px;
-  box-shadow: var(--shadow-header);
-  transition: all 0.2s ease;
+  border-radius: 12px;
+
+  /* Signature Clerk inner black/dark border + crisp inner white inset highlight */
+  box-shadow: 
+    0 0 0 0.5px rgba(255, 255, 255, 0.95) inset,
+    0 0 0 0.5px rgba(19, 19, 22, 0.16),
+    0 2px 3px 0 rgba(0, 0, 0, 0.04),
+    0 4px 6px 0 rgba(34, 42, 53, 0.04),
+    0 1px 1px 0 rgba(0, 0, 0, 0.04);
+  transition: box-shadow 0.2s cubic-bezier(0.33, 1, 0.68, 1), background 0.2s ease;
 }
 
-/* Logo */
-.header-logo-area {
+.clerk-navbar:hover {
+  box-shadow: 
+    0 0 0 0.5px rgba(255, 255, 255, 0.95) inset,
+    0 0 0 0.5px rgba(19, 19, 22, 0.22),
+    0 3px 6px 0 rgba(0, 0, 0, 0.06),
+    0 4px 10px 0 rgba(34, 42, 53, 0.05),
+    0 1px 2px 0 rgba(0, 0, 0, 0.04);
+}
+
+/* Brand Logo */
+.clerk-brand {
   display: flex;
   align-items: center;
 }
 
-.header-logo {
-  font-size: 1.25rem; /* text-xl */
-  font-weight: 700; /* font-bold */
-  color: #000000;
-  letter-spacing: -0.03em;
+.clerk-logo {
+  font-size: 1.0625rem; /* ~17px */
+  font-weight: 700;
+  color: #131316; /* Clerk deep black */
+  letter-spacing: -0.035em;
   text-decoration: none;
   transition: opacity 0.15s ease;
 }
 
-.header-logo:hover {
+.clerk-logo:hover {
   opacity: 0.8;
 }
 
-/* Center Dropdown Menus */
-.header-nav {
+/* Center Nav Items */
+.clerk-nav {
   display: flex;
   align-items: center;
-  gap: 1.5rem; /* space-x-6 */
+  gap: 1.15rem;
 }
 
-.nav-dropdown-wrapper {
+.clerk-nav-item {
   position: relative;
 }
 
-.nav-item-btn {
+.clerk-nav-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
-  color: #374151; /* text-gray-700 */
-  font-size: 0.875rem; /* text-sm */
-  font-weight: 500; /* font-medium */
-  padding: 0.35rem 0.25rem;
+  gap: 0.35rem;
+  color: #131316; /* Clean deep black font color */
+  font-size: 0.8125rem; /* 13px */
+  font-weight: 500;
+  padding: 0.25rem 0.35rem;
   border-radius: 6px;
   transition: color 0.15s ease;
 }
 
-.nav-item-btn:hover {
-  color: #000000;
+.clerk-nav:hover .clerk-nav-btn:not(:hover) {
+  color: #71717a; /* Mutes other links on nav hover just like clerk.com */
 }
 
-.nav-item-link {
+.clerk-nav-btn:hover {
+  color: #131316;
+}
+
+.clerk-nav-link {
   color: inherit;
   text-decoration: none;
 }
 
-.nav-item-active {
-  color: #000000;
-  font-weight: 600;
-}
-
-.dropdown-chevron {
-  font-size: 0.65rem;
+.clerk-chevron {
+  width: 8px;
+  height: 4px;
+  color: #131316;
   opacity: 0.6;
-  display: inline-block;
-  transition: transform 0.2s ease, opacity 0.15s ease;
+  transition: transform 0.2s cubic-bezier(0.33, 1, 0.68, 1), opacity 0.15s;
 }
 
-.nav-dropdown-wrapper:hover .dropdown-chevron,
-.rotate-180 {
+.clerk-chevron.rotate,
+.clerk-nav-item:hover .clerk-chevron {
   transform: rotate(180deg);
   opacity: 1;
 }
 
 /* Dropdown Menu Popup */
-.dropdown-menu {
+.clerk-dropdown-panel {
   position: absolute;
   top: 100%;
   left: 50%;
   transform: translateX(-50%);
-  padding-top: 0.5rem;
-  min-width: 190px;
-  animation: dropdownFade 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  padding-top: 0.6rem;
+  min-width: 195px;
+  animation: clerkDropdownFade 0.18s cubic-bezier(0.16, 1, 0.3, 1);
   z-index: 120;
 }
 
-@keyframes dropdownFade {
+@keyframes clerkDropdownFade {
   from {
     opacity: 0;
     transform: translateX(-50%) translateY(-4px);
@@ -299,65 +263,87 @@ button {
   }
 }
 
-.dropdown-menu-inner {
+.clerk-dropdown-inner {
   background: #ffffff;
-  border: 1px solid #e5e7eb;
   border-radius: 12px;
-  padding: 0.4rem;
-  box-shadow: 0 10px 30px -4px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
+  padding: 0.35rem;
+  box-shadow: 
+    0 0 0 0.5px rgba(19, 19, 22, 0.12),
+    0 10px 25px -4px rgba(0, 0, 0, 0.08),
+    0 4px 6px -2px rgba(0, 0, 0, 0.03);
 }
 
-.dropdown-item {
+.clerk-dropdown-link {
   display: block;
-  padding: 0.55rem 0.85rem;
+  padding: 0.5rem 0.8rem;
   font-size: 0.8125rem;
   font-weight: 500;
-  color: #374151;
+  color: #3f3f46;
   border-radius: 6px;
   text-decoration: none;
-  transition: background 0.15s ease, color 0.15s ease;
+  transition: background 0.12s ease, color 0.12s ease;
 }
 
-.dropdown-item:hover {
-  background-color: #f3f4f6;
-  color: #000000;
+.clerk-dropdown-link:hover {
+  background-color: #f4f4f5;
+  color: #131316;
 }
 
-/* Right Auth Section */
-.header-auth {
+/* Right Auth Section - Tight Gap & Divider Matching Clerk */
+.clerk-auth-cluster {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0;
 }
 
-.auth-signin-btn {
-  font-size: 0.875rem; /* text-sm */
-  font-weight: 500; /* font-medium */
-  color: #374151;
-  transition: color 0.15s ease;
-  padding: 0.35rem 0.5rem;
-}
-
-.auth-signin-btn:hover {
-  color: #000000; /* hover:text-black */
-}
-
-.auth-signup-btn {
-  font-size: 0.875rem; /* text-sm */
+.clerk-signin-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 1.625rem; /* 26px */
+  padding: 0 0.55rem;
+  font-size: 0.8125rem; /* 13px */
   font-weight: 500;
-  color: #111827;
-  border: 1px solid #e5e7eb; /* border border-gray-200 */
-  border-radius: 9999px; /* rounded-full */
-  padding: 0.375rem 1rem; /* px-4 py-1.5 */
-  background: #ffffff;
-  transition: all 0.2s ease;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+  color: #131316; /* Deep black text */
+  border-radius: 6px;
+  border: 0.5px solid transparent;
+  transition: all 0.15s ease;
+  line-height: 1;
 }
 
-.auth-signup-btn:hover {
-  border-color: #9ca3af;
-  background-color: #f9fafb;
-  color: #000000;
+.clerk-signin-btn:hover {
+  background-color: rgba(19, 19, 22, 0.04);
+  border-color: rgba(19, 19, 22, 0.12);
+}
+
+/* Vertical divider between Sign in and Sign up */
+.clerk-auth-divider {
+  width: 0.5px;
+  height: 14px;
+  background-color: rgba(19, 19, 22, 0.18);
+  border-right: 0.5px solid rgba(255, 255, 255, 0.9);
+  margin: 0 0.25rem; /* tight gap */
+  box-sizing: content-box;
+}
+
+.clerk-signup-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 1.625rem; /* 26px */
+  padding: 0 0.65rem;
+  font-size: 0.8125rem; /* 13px */
+  font-weight: 500;
+  color: #131316;
+  border-radius: 6px;
+  border: 0.5px solid transparent;
+  transition: all 0.15s ease;
+  line-height: 1;
+}
+
+.clerk-signup-btn:hover {
+  background-color: rgba(19, 19, 22, 0.04);
+  border-color: rgba(19, 19, 22, 0.12);
 }
 
 /* ── Main Hero Section & Clerk.com Circuit Background ───────── */
@@ -472,7 +458,7 @@ button {
 .hero-title {
   font-size: 3.75rem; /* text-6xl */
   font-weight: 800; /* font-extrabold */
-  color: #000000; /* text-black */
+  color: #131316; /* text-black */
   letter-spacing: -0.035em; /* tracking-tight */
   margin-bottom: 1rem; /* mb-4 */
   line-height: 1.08;
@@ -486,7 +472,7 @@ button {
 
 .hero-subtitle {
   font-size: 1.125rem; /* text-lg */
-  color: #4b5563; /* text-gray-600 */
+  color: #52525b; /* text-gray-600 */
   font-weight: 400;
   line-height: 1.5;
 }
@@ -522,18 +508,20 @@ button {
 
 .metric-card {
   background: #ffffff;
-  border: 1px solid #e5e7eb;
   border-radius: 16px;
   padding: 1.5rem;
   text-align: left;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 
+    0 0 0 0.5px rgba(19, 19, 22, 0.12),
+    0 1px 3px rgba(0, 0, 0, 0.04);
 }
 
 .metric-card:hover {
   transform: translateY(-2px);
-  border-color: #cbd5e1;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  box-shadow: 
+    0 0 0 0.5px rgba(19, 19, 22, 0.20),
+    0 8px 24px rgba(0, 0, 0, 0.06);
 }
 
 .metric-header {
@@ -550,13 +538,13 @@ button {
 .metric-label {
   font-size: 0.875rem;
   font-weight: 500;
-  color: #6b7280;
+  color: #71717a;
 }
 
 .metric-value {
   font-size: 2.25rem;
   font-weight: 800;
-  color: #111827;
+  color: #131316;
   letter-spacing: -0.03em;
   line-height: 1.1;
   margin-bottom: 0.35rem;
@@ -568,7 +556,7 @@ button {
 
 .metric-sub {
   font-size: 0.75rem;
-  color: #9ca3af;
+  color: #a1a1aa;
 }
 
 /* Quick Actions */
@@ -581,7 +569,7 @@ button {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #9ca3af;
+  color: #a1a1aa;
   margin-bottom: 1rem;
 }
 
@@ -597,25 +585,27 @@ button {
   gap: 1rem;
   padding: 1.1rem 1.25rem;
   background: #ffffff;
-  border: 1px solid #e5e7eb;
   border-radius: 14px;
   text-decoration: none;
-  color: #111827;
+  color: #131316;
   transition: all 0.2s ease;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+  box-shadow: 
+    0 0 0 0.5px rgba(19, 19, 22, 0.12),
+    0 1px 2px rgba(0, 0, 0, 0.03);
 }
 
 .action-pill-card:hover {
-  border-color: #111827;
+  box-shadow: 
+    0 0 0 0.5px #131316,
+    0 6px 16px rgba(0, 0, 0, 0.06);
   transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
 }
 
 .action-icon {
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  background: #f3f4f6;
+  background: #f4f4f5;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -637,21 +627,21 @@ button {
 
 .action-text span {
   font-size: 0.775rem;
-  color: #6b7280;
+  color: #71717a;
 }
 
 .action-arrow {
-  color: #9ca3af;
+  color: #a1a1aa;
   font-size: 1.1rem;
   transition: transform 0.2s ease, color 0.2s ease;
 }
 
 .action-pill-card:hover .action-arrow {
   transform: translateX(3px);
-  color: #111827;
+  color: #131316;
 }
 
-/* ── Content Pages Layout & Modern Forms/Tables ─────────────── */
+/* ── Content Pages Layout ───────────────────────────────────── */
 .site-content {
   width: 100%;
   max-width: 1200px;
@@ -666,13 +656,13 @@ button {
   font-size: 2rem;
   font-weight: 800;
   letter-spacing: -0.03em;
-  color: #111827;
+  color: #131316;
   margin-bottom: 0.5rem;
 }
 
 .page-subtitle {
   font-size: 1rem;
-  color: #6b7280;
+  color: #71717a;
   margin-bottom: 2rem;
 }
 
@@ -682,15 +672,16 @@ button {
 .candidate-card,
 .job-card {
   background: #ffffff;
-  border: 1px solid #e5e7eb;
   border-radius: 14px;
   padding: 1.5rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  box-shadow: 
+    0 0 0 0.5px rgba(19, 19, 22, 0.12),
+    0 1px 3px rgba(0, 0, 0, 0.04);
 }
 
 /* Standard buttons */
 .btn-primary {
-  background-color: #111827;
+  background-color: #131316;
   color: #ffffff;
   padding: 0.6rem 1.25rem;
   border-radius: 8px;
@@ -705,12 +696,12 @@ button {
 
 .btn-secondary {
   background-color: #ffffff;
-  color: #374151;
-  border: 1px solid #d1d5db;
+  color: #3f3f46;
   padding: 0.6rem 1.25rem;
   border-radius: 8px;
   font-size: 0.875rem;
   font-weight: 500;
+  box-shadow: 0 0 0 0.5px rgba(19, 19, 22, 0.18);
   transition: background 0.15s ease;
 }
 
@@ -730,20 +721,20 @@ th {
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #6b7280;
-  border-bottom: 1px solid #e5e7eb;
-  background-color: #f9fafb;
+  color: #71717a;
+  border-bottom: 1px solid rgba(19, 19, 22, 0.08);
+  background-color: #fafafa;
 }
 
 td {
   padding: 1rem;
-  border-bottom: 1px solid #f3f4f6;
+  border-bottom: 1px solid rgba(19, 19, 22, 0.05);
   font-size: 0.875rem;
-  color: #1f2937;
+  color: #18181b;
 }
 
 tr:hover td {
-  background-color: #f9fafb;
+  background-color: #fafafa;
 }
 
 /* Inputs & Form controls */
@@ -753,10 +744,10 @@ select,
 textarea {
   width: 100%;
   padding: 0.6rem 0.85rem;
-  border: 1px solid #d1d5db;
+  border: 1px solid #d4d4d8;
   border-radius: 8px;
   font-size: 0.875rem;
-  color: #111827;
+  color: #131316;
   background-color: #ffffff;
   outline: none;
   font-family: inherit;
@@ -766,23 +757,23 @@ textarea {
 input:focus,
 select:focus,
 textarea:focus {
-  border-color: #111827;
-  box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.08);
+  border-color: #131316;
+  box-shadow: 0 0 0 3px rgba(19, 19, 22, 0.08);
 }
 
 /* Dropzone styling */
 .dropzone-container {
-  border: 2px dashed #cbd5e1;
+  border: 2px dashed #d4d4d8;
   border-radius: 16px;
   padding: 3rem 2rem;
   text-align: center;
-  background: #f9fafb;
+  background: #fafafa;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .dropzone-container:hover {
-  border-color: #111827;
+  border-color: #131316;
   background: #ffffff;
 }
 
@@ -794,22 +785,119 @@ textarea:focus {
   border-radius: 9999px;
   font-size: 0.75rem;
   font-weight: 500;
-  background: #f3f4f6;
-  color: #374151;
+  background: #f4f4f5;
+  color: #3f3f46;
+}
+
+/* ── Clerk-Style Footer ─────────────────────────────────────── */
+.clerk-footer {
+  position: relative;
+  width: 100%;
+  margin-top: 6rem;
+  padding-top: 3.5rem;
+  padding-bottom: 4rem;
+  background-color: #ffffff;
+}
+
+.clerk-footer-border-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(19, 19, 22, 0.12) 15%, rgba(19, 19, 22, 0.12) 85%, transparent);
+}
+
+.clerk-footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.clerk-footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 3.5rem;
+}
+
+@media (max-width: 840px) {
+  .clerk-footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .clerk-footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.clerk-footer-logo {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #131316;
+  letter-spacing: -0.03em;
+  display: inline-block;
+  margin-bottom: 0.75rem;
+}
+
+.clerk-footer-tagline {
+  font-size: 0.875rem;
+  color: #71717a;
+  max-width: 280px;
+  line-height: 1.5;
+}
+
+.clerk-footer-heading {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #131316;
+  letter-spacing: -0.01em;
+  margin-bottom: 1rem;
+}
+
+.clerk-footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.clerk-footer-links a {
+  font-size: 0.8125rem;
+  color: #71717a;
+  transition: color 0.15s ease;
+}
+
+.clerk-footer-links a:hover {
+  color: #131316;
+}
+
+.clerk-footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(19, 19, 22, 0.06);
+  font-size: 0.75rem;
+  color: #a1a1aa;
 }
 
 /* Responsive adjustments */
 @media (max-width: 900px) {
-  .header-container {
-    padding: 0.75rem 1rem;
+  .clerk-navbar {
+    height: auto;
+    padding: 0.6rem 0.85rem;
     flex-wrap: wrap;
     gap: 0.75rem;
   }
-  .header-nav {
+  .clerk-nav {
     order: 3;
     width: 100%;
     overflow-x: auto;
     padding-bottom: 0.25rem;
-    gap: 1rem;
+    gap: 0.85rem;
   }
 }

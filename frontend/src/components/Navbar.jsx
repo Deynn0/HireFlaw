@@ -84,77 +84,94 @@ export default function Navbar() {
   };
 
   return (
-    <header className="header-wrapper" ref={navRef}>
-      <div className="header-container px-8 py-4 border-b border-gray-100">
-        {/* Left Logo */}
-        <div className="header-logo-area">
-          <Link to="/" className="header-logo text-xl font-bold">
-            HireFlow
-          </Link>
-        </div>
+    <header className="clerk-header-sticky" ref={navRef}>
+      <div className="clerk-header-shell">
+        <div className="clerk-navbar">
+          {/* Left Logo */}
+          <div className="clerk-brand">
+            <Link to="/" className="clerk-logo">
+              HireFlow
+            </Link>
+          </div>
 
-        {/* Center Navigation Items */}
-        <nav className="header-nav flex space-x-6 text-sm text-gray-700 font-medium" aria-label="Main Navigation">
-          {NAV_ITEMS.map((item) => {
-            const isActive = location.pathname === item.path;
-            const isOpen = openDropdown === item.key;
+          {/* Center Navigation Dropdowns */}
+          <nav className="clerk-nav" aria-label="Main Navigation">
+            {NAV_ITEMS.map((item) => {
+              const isActive = location.pathname === item.path;
+              const isOpen = openDropdown === item.key;
 
-            return (
-              <div 
-                key={item.key} 
-                className="nav-dropdown-wrapper"
-                onMouseEnter={() => setOpenDropdown(item.key)}
-                onMouseLeave={() => setOpenDropdown(null)}
-              >
-                <button
-                  type="button"
-                  className={`nav-item-btn ${isActive ? 'nav-item-active' : ''}`}
-                  onClick={() => handleDropdownToggle(item.key)}
-                  aria-expanded={isOpen}
+              return (
+                <div 
+                  key={item.key} 
+                  className="clerk-nav-item"
+                  onMouseEnter={() => setOpenDropdown(item.key)}
+                  onMouseLeave={() => setOpenDropdown(null)}
                 >
-                  <Link to={item.path} className="nav-item-link" onClick={(e) => e.stopPropagation()}>
-                    {item.label}
-                  </Link>
-                  <span className={`dropdown-chevron ${isOpen ? 'rotate-180' : ''}`}>▾</span>
-                </button>
+                  <button
+                    type="button"
+                    className={`clerk-nav-btn ${isActive ? 'active' : ''}`}
+                    onClick={() => handleDropdownToggle(item.key)}
+                    aria-expanded={isOpen}
+                  >
+                    <Link to={item.path} className="clerk-nav-link" onClick={(e) => e.stopPropagation()}>
+                      {item.label}
+                    </Link>
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 8 4"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className={`clerk-chevron ${isOpen ? 'rotate' : ''}`}
+                    >
+                      <path d="M 7.04 0.604 L 4.537 3.107 C 4.240 3.404 3.759 3.404 3.463 3.107 L 0.96 0.604" />
+                    </svg>
+                  </button>
 
-                {isOpen && (
-                  <div className="dropdown-menu">
-                    <div className="dropdown-menu-inner">
-                      {item.children.map((child, idx) => (
-                        <Link
-                          key={idx}
-                          to={child.path}
-                          className="dropdown-item"
-                          onClick={() => setOpenDropdown(null)}
-                        >
-                          {child.label}
-                        </Link>
-                      ))}
+                  {isOpen && (
+                    <div className="clerk-dropdown-panel">
+                      <div className="clerk-dropdown-inner">
+                        {item.children.map((child, idx) => (
+                          <Link
+                            key={idx}
+                            to={child.path}
+                            className="clerk-dropdown-link"
+                            onClick={() => setOpenDropdown(null)}
+                          >
+                            {child.label}
+                          </Link>
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </nav>
+                  )}
+                </div>
+              );
+            })}
+          </nav>
 
-        {/* Right Auth Section */}
-        <div className="header-auth flex items-center space-x-4">
-          <button 
-            type="button" 
-            className="auth-signin-btn text-sm font-medium hover:text-black"
-            onClick={() => alert('Sign In dialog')}
-          >
-            Sign In
-          </button>
-          <button 
-            type="button" 
-            className="auth-signup-btn border border-gray-200 rounded-full px-4 py-1.5 text-sm font-medium"
-            onClick={() => alert('Sign Up dialog')}
-          >
-            Sign up
-          </button>
+          {/* Right Auth Section with Divider */}
+          <div className="clerk-auth-cluster">
+            <button 
+              type="button" 
+              className="clerk-signin-btn"
+              onClick={() => alert('Sign In dialog')}
+            >
+              Sign In
+            </button>
+
+            {/* Vertical Divider matching Clerk and screenshot */}
+            <div className="clerk-auth-divider" aria-hidden="true" />
+
+            <button 
+              type="button" 
+              className="clerk-signup-btn"
+              onClick={() => alert('Sign Up dialog')}
+            >
+              Sign up
+            </button>
+          </div>
         </div>
       </div>
     </header>
