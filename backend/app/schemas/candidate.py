@@ -18,6 +18,7 @@ class CandidateResponse(BaseModel):
     name: str
     email: str
     phone: Optional[str] = None
+    linkedin: Optional[str] = None
     location: Optional[LocationSchema] = None
     summary: Optional[str] = None
     years_experience: Optional[float] = None
@@ -25,6 +26,7 @@ class CandidateResponse(BaseModel):
     skills: Optional[List[str]] = None
     experience: Optional[List[dict]] = None
     education: Optional[List[dict]] = None
+    validation: Optional[dict] = None
 
     model_config = {"from_attributes": True}
 

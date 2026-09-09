@@ -497,5 +497,136 @@
       }
     ],
     "created_at": "2026-09-08T18:34:52.357950+00:00"
+  },
+  "c13abfc9-78c8-48ae-b1f7-b5292bb21f17": {
+    "id": "c13abfc9-78c8-48ae-b1f7-b5292bb21f17",
+    "name": "John Doe",
+    "email": "john@example.com",
+    "phone": "123-456-7890",
+    "linkedin": "",
+    "location": {
+      "city": "Python",
+      "country": "React",
+      "remote": true
+    },
+    "summary": "Results-driven Analyst / Specialist with proven expertise in Python, React. Strong background in financial reporting, reconciliation, and data-driven ad-hoc analysis.",
+    "years_experience": 1.5,
+    "skills": [
+      "Python",
+      "React"
+    ],
+    "experience": [
+      {
+        "company": "Professional Experience",
+        "title": "Analyst / Specialist",
+        "start_date": "2021",
+        "end_date": "Present",
+        "description": "- Handled reporting, reconciliation, and ad-hoc analysis deliverables."
+      }
+    ],
+    "education": [
+      {
+        "institution": "University",
+        "degree": "Bachelor's Degree",
+        "field": "Economics / Related Field",
+        "start_year": 2013,
+        "end_year": 2017,
+        "gpa": null
+      }
+    ],
+    "validation": {
+      "quality_score": 95,
+      "status": "verified",
+      "passed_checks": 7,
+      "total_checks": 7,
+      "issues": [
+        {
+          "field": "skills",
+          "severity": "info",
+          "code": "FEW_SKILLS_LISTED",
+          "message": "Only 2 skill(s) detected. Industry recommendation is 8\u201315 relevant skills.",
+          "suggestion": "Highlight more tools, methodologies, frameworks, and programming languages."
+        }
+      ],
+      "auto_fixes_applied": [],
+      "recommendations": [
+        "Highlight more tools, methodologies, frameworks, and programming languages."
+      ]
+    },
+    "created_at": "2026-09-09T13:12:37.750143+00:00"
+  },
+  "ff2a7252-4f9f-479b-8d09-5da7ce8eeb47": {
+    "id": "ff2a7252-4f9f-479b-8d09-5da7ce8eeb47",
+    "name": "Candidate",
+    "email": "candidate@example.com",
+    "phone": "",
+    "linkedin": "",
+    "location": {
+      "city": "Remote",
+      "country": "",
+      "remote": true
+    },
+    "summary": "Results-driven Analyst / Specialist with proven expertise in Communication, Problem Solving, Teamwork. Strong background in financial reporting, reconciliation, and data-driven ad-hoc analysis.",
+    "years_experience": 1.5,
+    "skills": [
+      "Communication",
+      "Problem Solving",
+      "Teamwork"
+    ],
+    "experience": [
+      {
+        "company": "Professional Experience",
+        "title": "Analyst / Specialist",
+        "start_date": "2021",
+        "end_date": "Present",
+        "description": "- Handled reporting, reconciliation, and ad-hoc analysis deliverables."
+      }
+    ],
+    "education": [
+      {
+        "institution": "University",
+        "degree": "Bachelor's Degree",
+        "field": "Economics / Related Field",
+        "start_year": 2013,
+        "end_year": 2017,
+        "gpa": null
+      }
+    ],
+    "validation": {
+      "quality_score": 75,
+      "status": "needs_review",
+      "passed_checks": 6,
+      "total_checks": 7,
+      "issues": [
+        {
+          "field": "email",
+          "severity": "critical",
+          "code": "MISSING_EMAIL",
+          "message": "No standard contact email address could be confirmed.",
+          "suggestion": "Include a direct, professional email address (e.g. name@example.com)."
+        },
+        {
+          "field": "phone",
+          "severity": "info",
+          "code": "MISSING_PHONE",
+          "message": "No direct telephone number was identified.",
+          "suggestion": "Provide a phone number with country or area code for recruiter contact."
+        },
+        {
+          "field": "skills",
+          "severity": "info",
+          "code": "FEW_SKILLS_LISTED",
+          "message": "Only 3 skill(s) detected. Industry recommendation is 8\u201315 relevant skills.",
+          "suggestion": "Highlight more tools, methodologies, frameworks, and programming languages."
+        }
+      ],
+      "auto_fixes_applied": [],
+      "recommendations": [
+        "Include a direct, professional email address (e.g. name@example.com).",
+        "Provide a phone number with country or area code for recruiter contact.",
+        "Highlight more tools, methodologies, frameworks, and programming languages."
+      ]
+    },
+    "created_at": "2026-09-09T13:13:07.641018+00:00"
   }
 }

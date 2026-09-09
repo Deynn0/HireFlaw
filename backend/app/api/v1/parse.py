@@ -55,6 +55,9 @@ async def upload_resume(
     _: str = Depends(verify_api_key),
 ) -> ParseJobResponse:
     """Upload a resume for async parsing."""
+    from app.security.validation import validate_resume_file
+    await validate_resume_file(file)
+    await file.seek(0)
     service = ResumeService(db)
     job = await service.enqueue_parse(file, webhook_url=webhook_url, priority=priority)
     return job

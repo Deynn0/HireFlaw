@@ -24,23 +24,28 @@ async def verify_api_key(api_key: str = Security(api_key_header)) -> str:
 
 # ── Database Session ──────────────────────────────────────────────────────────
 async def get_db() -> AsyncGenerator[Optional[AsyncSession], None]:
+    has_yielded = False
     try:
         async with async_session_factory() as session:
             try:
+                has_yielded = True
                 yield session
                 try:
                     await session.commit()
                 except Exception:
                     await session.rollback()
             except Exception:
-                await session.rollback()
-                raise
-            finally:
                 try:
-                    await session.close()
+                    await session.rollback()
                 except Exception:
                     pass
+                raise
     except Exception as exc:
+        if has_yielded:
+            # We already yielded; an exception was thrown into this generator from the request.
+            # We MUST re-raise so FastAPI/Starlette receives the authentic exception,
+            # and we MUST NOT yield again (which causes 'RuntimeError: generator didn't stop after athrow()').
+            raise
         import logging
         logging.warning(f"Database session unavailable, continuing with store fallback: {exc}")
         yield None
@@ -51,21 +56,23 @@ async def get_db_optional() -> AsyncGenerator[Optional[AsyncSession], None]:
     Use this only for endpoints that can gracefully degrade without a DB connection
     (e.g. the stats / dashboard endpoint).
     """
+    has_yielded = False
     try:
         async with async_session_factory() as session:
             try:
+                has_yielded = True
                 yield session
                 try:
                     await session.commit()
                 except Exception:
                     await session.rollback()
             except Exception:
-                await session.rollback()
-                raise
-            finally:
                 try:
-                    await session.close()
+                    await session.rollback()
                 except Exception:
                     pass
+                raise
     except Exception:
+        if has_yielded:
+            raise
         yield None

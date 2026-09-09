@@ -78,12 +78,14 @@ async def persist_node(state: AgentState) -> AgentState:
         "name": parsed.get("name") or "Candidate Profile",
         "email": parsed.get("email") or f"candidate-{cid.hex[:6]}@example.com",
         "phone": parsed.get("phone") or "",
+        "linkedin": parsed.get("linkedin") or "",
         "location": parsed.get("location") or {"city": "Remote", "country": "", "remote": True},
         "summary": parsed.get("summary") or "Parsed candidate resume profile.",
         "years_experience": float(len(parsed.get("experience", [])) * 1.5) if parsed.get("experience") else 1.0,
         "skills": skills,
         "experience": parsed.get("experience", []),
         "education": parsed.get("education", []),
+        "validation": parsed.get("validation") or {},
     }
     store.add_candidate(candidate_record)
 

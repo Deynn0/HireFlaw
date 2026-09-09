@@ -17,6 +17,7 @@ import {
   RefreshCw,
 } from 'lucide-react';
 import { useResumeUpload } from '../hooks/useResumeUpload';
+import ResumeValidationReport from './ResumeValidationReport';
 
 export default function ResumeUploader() {
   const { upload, uploading, job, candidate, error, reset } = useResumeUpload();
@@ -688,6 +689,13 @@ B.S. in Computer Science — University of California, Berkeley
                 })}
               </div>
             </div>
+          )}
+
+          {/* Resume Quality & ATS Validation Audit Report */}
+          {(job?.validation || candidate?.validation || job?.parsed_data?.validation) && (
+            <ResumeValidationReport
+              validation={job?.validation || candidate?.validation || job?.parsed_data?.validation}
+            />
           )}
 
           {/* Actions */}

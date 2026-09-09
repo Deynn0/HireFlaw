@@ -82,13 +82,16 @@ class ResumeService:
             candidate_id = final_state.get("candidate_id")
             status = final_state.get("status", "completed")
             error_msg = final_state.get("error")
+            parsed_resume = final_state.get("parsed_resume") or {}
+            validation = parsed_resume.get("validation") or {}
 
             store.set_job(job_id, {
                 "status": status,
                 "candidate_id": candidate_id,
                 "processing_time_ms": elapsed_ms,
                 "error": error_msg,
-                "parsed_data": final_state.get("parsed_resume"),
+                "parsed_data": parsed_resume,
+                "validation": validation,
             })
             logger.info("resume_parsed_successfully", job_id=str(job_id), candidate_id=candidate_id)
 
@@ -113,6 +116,9 @@ class ResumeService:
             except Exception:
                 cid = None
 
+        parsed_data = job_data.get("parsed_data")
+        validation = job_data.get("validation") or (parsed_data.get("validation") if isinstance(parsed_data, dict) else None)
+
         return ParseJobResponse(
             job_id=job_id,
             status=job_data.get("status", "processing"),
@@ -120,7 +126,8 @@ class ResumeService:
             processing_time_ms=job_data.get("processing_time_ms"),
             estimated_seconds=job_data.get("estimated_seconds"),
             error=job_data.get("error"),
-            parsed_data=job_data.get("parsed_data"),
+            parsed_data=parsed_data,
+            validation=validation,
         )
 
     async def enqueue_batch(self, files: list, webhook_url: Optional[str] = None) -> BatchJobResponse:

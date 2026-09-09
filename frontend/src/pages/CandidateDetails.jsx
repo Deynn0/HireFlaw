@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { useCandidate } from '../hooks/useCandidate';
 import Loading from '../components/Loading';
+import ResumeValidationReport from '../components/ResumeValidationReport';
 
 export default function CandidateDetails() {
   const { id } = useParams();
@@ -123,6 +124,13 @@ export default function CandidateDetails() {
           </div>
         )}
       </div>
+
+      {/* ── Resume Quality & ATS Validation Report ─────────────── */}
+      {candidate.validation && (
+        <div style={{ marginBottom: '1.75rem' }}>
+          <ResumeValidationReport validation={candidate.validation} />
+        </div>
+      )}
 
       {/* ── Extracted Skills Showcase ───────────────────────────── */}
       {skills.length > 0 && (

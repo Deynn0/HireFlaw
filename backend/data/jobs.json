@@ -192,5 +192,230 @@
     "file_path": "data\\resumes\\ed6e22fd-7704-4c57-aa5e-abce672182ad_Denisha_Babariya_cv.pdf",
     "file_type": "pdf",
     "webhook_url": null
+  },
+  "b914072d-d377-41c2-b393-6618c35586da": {
+    "job_id": "b914072d-d377-41c2-b393-6618c35586da",
+    "status": "processing",
+    "candidate_id": null,
+    "processing_time_ms": null,
+    "estimated_seconds": 5,
+    "error": null,
+    "parsed_data": null,
+    "created_at": "2026-09-09T13:12:23.576499+00:00",
+    "filename": "resume.pdf",
+    "file_path": "data\\resumes\\b914072d-d377-41c2-b393-6618c35586da_resume.pdf",
+    "file_type": "pdf",
+    "webhook_url": null
+  },
+  "83e201dd-1928-4b1a-bfc9-fa475b5a2946": {
+    "job_id": "83e201dd-1928-4b1a-bfc9-fa475b5a2946",
+    "status": "completed",
+    "candidate_id": "c13abfc9-78c8-48ae-b1f7-b5292bb21f17",
+    "processing_time_ms": 3783,
+    "estimated_seconds": 5,
+    "error": null,
+    "parsed_data": {
+      "name": "John Doe",
+      "email": "john@example.com",
+      "phone": "123-456-7890",
+      "linkedin": "",
+      "location": {
+        "city": "Python",
+        "country": "React",
+        "remote": true
+      },
+      "summary": "Results-driven Analyst / Specialist with proven expertise in Python, React. Strong background in financial reporting, reconciliation, and data-driven ad-hoc analysis.",
+      "experience": [
+        {
+          "company": "Professional Experience",
+          "title": "Analyst / Specialist",
+          "start_date": "2021",
+          "end_date": "Present",
+          "description": "- Handled reporting, reconciliation, and ad-hoc analysis deliverables."
+        }
+      ],
+      "education": [
+        {
+          "institution": "University",
+          "degree": "Bachelor's Degree",
+          "field": "Economics / Related Field",
+          "start_year": 2013,
+          "end_year": 2017,
+          "gpa": null
+        }
+      ],
+      "skills": [
+        "Python",
+        "React"
+      ],
+      "certifications": [],
+      "projects": [],
+      "publications": [],
+      "validation": {
+        "quality_score": 95,
+        "status": "verified",
+        "passed_checks": 7,
+        "total_checks": 7,
+        "issues": [
+          {
+            "field": "skills",
+            "severity": "info",
+            "code": "FEW_SKILLS_LISTED",
+            "message": "Only 2 skill(s) detected. Industry recommendation is 8\u201315 relevant skills.",
+            "suggestion": "Highlight more tools, methodologies, frameworks, and programming languages."
+          }
+        ],
+        "auto_fixes_applied": [],
+        "recommendations": [
+          "Highlight more tools, methodologies, frameworks, and programming languages."
+        ]
+      }
+    },
+    "created_at": "2026-09-09T13:12:33.961827+00:00",
+    "filename": "resume.txt",
+    "file_path": "data\\resumes\\83e201dd-1928-4b1a-bfc9-fa475b5a2946_resume.txt",
+    "file_type": "txt",
+    "webhook_url": null,
+    "validation": {
+      "quality_score": 95,
+      "status": "verified",
+      "passed_checks": 7,
+      "total_checks": 7,
+      "issues": [
+        {
+          "field": "skills",
+          "severity": "info",
+          "code": "FEW_SKILLS_LISTED",
+          "message": "Only 2 skill(s) detected. Industry recommendation is 8\u201315 relevant skills.",
+          "suggestion": "Highlight more tools, methodologies, frameworks, and programming languages."
+        }
+      ],
+      "auto_fixes_applied": [],
+      "recommendations": [
+        "Highlight more tools, methodologies, frameworks, and programming languages."
+      ]
+    }
+  },
+  "ceafbe2b-51c7-4501-8683-6bd4c318bcef": {
+    "job_id": "ceafbe2b-51c7-4501-8683-6bd4c318bcef",
+    "status": "completed",
+    "candidate_id": "ff2a7252-4f9f-479b-8d09-5da7ce8eeb47",
+    "processing_time_ms": 14443,
+    "estimated_seconds": 5,
+    "error": null,
+    "parsed_data": {
+      "name": "Candidate",
+      "email": "candidate@example.com",
+      "phone": "",
+      "linkedin": "",
+      "location": {
+        "city": "Remote",
+        "country": "",
+        "remote": true
+      },
+      "summary": "Results-driven Analyst / Specialist with proven expertise in Communication, Problem Solving, Teamwork. Strong background in financial reporting, reconciliation, and data-driven ad-hoc analysis.",
+      "experience": [
+        {
+          "company": "Professional Experience",
+          "title": "Analyst / Specialist",
+          "start_date": "2021",
+          "end_date": "Present",
+          "description": "- Handled reporting, reconciliation, and ad-hoc analysis deliverables."
+        }
+      ],
+      "education": [
+        {
+          "institution": "University",
+          "degree": "Bachelor's Degree",
+          "field": "Economics / Related Field",
+          "start_year": 2013,
+          "end_year": 2017,
+          "gpa": null
+        }
+      ],
+      "skills": [
+        "Communication",
+        "Problem Solving",
+        "Teamwork"
+      ],
+      "certifications": [],
+      "projects": [],
+      "publications": [],
+      "validation": {
+        "quality_score": 75,
+        "status": "needs_review",
+        "passed_checks": 6,
+        "total_checks": 7,
+        "issues": [
+          {
+            "field": "email",
+            "severity": "critical",
+            "code": "MISSING_EMAIL",
+            "message": "No standard contact email address could be confirmed.",
+            "suggestion": "Include a direct, professional email address (e.g. name@example.com)."
+          },
+          {
+            "field": "phone",
+            "severity": "info",
+            "code": "MISSING_PHONE",
+            "message": "No direct telephone number was identified.",
+            "suggestion": "Provide a phone number with country or area code for recruiter contact."
+          },
+          {
+            "field": "skills",
+            "severity": "info",
+            "code": "FEW_SKILLS_LISTED",
+            "message": "Only 3 skill(s) detected. Industry recommendation is 8\u201315 relevant skills.",
+            "suggestion": "Highlight more tools, methodologies, frameworks, and programming languages."
+          }
+        ],
+        "auto_fixes_applied": [],
+        "recommendations": [
+          "Include a direct, professional email address (e.g. name@example.com).",
+          "Provide a phone number with country or area code for recruiter contact.",
+          "Highlight more tools, methodologies, frameworks, and programming languages."
+        ]
+      }
+    },
+    "created_at": "2026-09-09T13:12:53.206760+00:00",
+    "filename": "resume.pdf",
+    "file_path": "data\\resumes\\ceafbe2b-51c7-4501-8683-6bd4c318bcef_resume.pdf",
+    "file_type": "pdf",
+    "webhook_url": null,
+    "validation": {
+      "quality_score": 75,
+      "status": "needs_review",
+      "passed_checks": 6,
+      "total_checks": 7,
+      "issues": [
+        {
+          "field": "email",
+          "severity": "critical",
+          "code": "MISSING_EMAIL",
+          "message": "No standard contact email address could be confirmed.",
+          "suggestion": "Include a direct, professional email address (e.g. name@example.com)."
+        },
+        {
+          "field": "phone",
+          "severity": "info",
+          "code": "MISSING_PHONE",
+          "message": "No direct telephone number was identified.",
+          "suggestion": "Provide a phone number with country or area code for recruiter contact."
+        },
+        {
+          "field": "skills",
+          "severity": "info",
+          "code": "FEW_SKILLS_LISTED",
+          "message": "Only 3 skill(s) detected. Industry recommendation is 8\u201315 relevant skills.",
+          "suggestion": "Highlight more tools, methodologies, frameworks, and programming languages."
+        }
+      ],
+      "auto_fixes_applied": [],
+      "recommendations": [
+        "Include a direct, professional email address (e.g. name@example.com).",
+        "Provide a phone number with country or area code for recruiter contact.",
+        "Highlight more tools, methodologies, frameworks, and programming languages."
+      ]
+    }
   }
 }
