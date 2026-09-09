@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import CircuitBackground from '../components/CircuitBackground';
 import { getStats } from '../services/statsApi';
 
 const STAT_META = [
@@ -41,9 +40,6 @@ export default function Dashboard() {
     <main className="dashboard-main flex flex-col items-center justify-center text-center">
       {/* ── Main Hero Section ────────────────────────────── */}
       <section className="hero-section flex flex-col items-center justify-center text-center py-28 px-4">
-        {/* Subtle light-gray tech/circuit vector background overlay */}
-        <CircuitBackground />
-
         <div className="hero-content relative z-10">
           <h1 className="hero-title text-6xl font-extrabold text-black tracking-tight mb-4">
             Welcome Back!

@@ -6,6 +6,7 @@ import Loading from '../components/Loading';
 import { listCandidates } from '../services/candidateApi';
 import api from '../services/api';
 import { matchCandidateToJob } from '../services/matchingApi';
+import { MOCK_JOBS } from '../services/mockCandidates';
 
 export default function JobMatching() {
   const [searchParams] = useSearchParams();
@@ -21,20 +22,25 @@ export default function JobMatching() {
 
   useEffect(() => {
     Promise.all([
-      listCandidates().then(r => r.data.items || []),
-      api.get('/jobs').then(r => r.data.items || [])
-    ]).then(([cList, jList]) => {
-      setCandidates(cList);
-      setJobs(jList);
-      if (initialCandidateId && cList.some(c => c.id === initialCandidateId)) {
-        setSelectedCandidate(initialCandidateId);
-      } else if (cList.length > 0) {
-        setSelectedCandidate(cList[0].id);
-      }
-      if (jList.length > 0) {
-        setSelectedJob(jList[0].id);
-      }
-    }).finally(() => setLoading(false));
+      listCandidates().then((r) => r.data?.items || []),
+      api
+        .get('/jobs')
+        .then((r) => (r.data?.items?.length ? r.data.items : MOCK_JOBS))
+        .catch(() => MOCK_JOBS),
+    ])
+      .then(([cList, jList]) => {
+        setCandidates(cList);
+        setJobs(jList);
+        if (initialCandidateId && cList.some((c) => c.id === initialCandidateId)) {
+          setSelectedCandidate(initialCandidateId);
+        } else if (cList.length > 0) {
+          setSelectedCandidate(cList[0].id);
+        }
+        if (jList.length > 0) {
+          setSelectedJob(jList[0].id);
+        }
+      })
+      .finally(() => setLoading(false));
   }, [initialCandidateId]);
 
   const handleMatch = async (e) => {

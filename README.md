@@ -55,6 +55,49 @@ Upload → Parser Agent → Skill Normaliser Agent → Matcher Agent → Respons
           PostgreSQL          ChromaDB              PostgreSQL
 ```
 
+                         ┌─────────────────────┐
+                         │   START / Entry     │
+                         └──────────┬──────────┘
+                                    │
+                                    ▼
+                         ┌─────────────────────┐
+                         │   parse_resume      │
+                         │   Parse Resume      │
+                         └──────────┬──────────┘
+                                    │
+                         route_after_parse
+                              ┌─────┴─────┐
+                              │           │
+                         Success       Failure
+                              │           │
+                              ▼           ▼
+                  ┌─────────────────┐  ┌─────────────────┐
+                  │ normalize_skills│  │ notify_failure  │
+                  │                 │  │                 │
+                  └────────┬────────┘  └────────┬────────┘
+                           │                    │
+                  route_after_normalize        │
+                       ┌────┴────┐              │
+                       │         │              │
+                   Success    Failure           │
+                       │         │              │
+                       ▼         └──────────────┐│
+             ┌─────────────────────┐            ││
+             │ generate_embeddings │            ││
+             │                     │            ││
+             └──────────┬──────────┘            ││
+                        │                       ││
+                        ▼                       ││
+             ┌─────────────────────┐            ││
+             │       persist       │            ││
+             │   Save to Database  │            ││
+             └──────────┬──────────┘            ││
+                        │                       ││
+                        ▼                       ▼▼
+                    ┌───────┐              ┌─────────┐
+                    │  END  │              │   END   │
+                    └───────┘              └─────────┘
+
 ---
 
 ## 📁 Repository Layout

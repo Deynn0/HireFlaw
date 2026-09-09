@@ -1,6 +1,7 @@
 import React from 'react';
 import { Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
+import CircuitBackground from './components/CircuitBackground';
 import Dashboard from './pages/Dashboard';
 import UploadResume from './pages/UploadResume';
 import Candidates from './pages/Candidates';
@@ -13,6 +14,9 @@ import Footer from './components/Footer';
 export default function App() {
   return (
     <div className="hireflow-root">
+      {/* Global Clerk-style Tech & Circuit Vector Background across all pages */}
+      <CircuitBackground />
+
       {/* Navigation Header */}
       <Navbar />
 

@@ -10,7 +10,190 @@ import structlog
 
 logger = structlog.get_logger(__name__)
 
-DATA_DIR = Path("./data")
+DEFAULT_CANDIDATES = [
+    {
+        "id": "a1111111-1111-1111-1111-111111111111",
+        "name": "Sarah Chen",
+        "email": "sarah.chen@example.com",
+        "phone": "+1 (415) 892-4321",
+        "location": {"city": "San Francisco", "country": "United States", "remote": True},
+        "summary": "Senior Full-Stack Engineer with 6+ years of experience building resilient microservices, high-throughput REST/GraphQL APIs, and reactive web applications with Python, FastAPI, React, and TypeScript.",
+        "years_experience": 6.5,
+        "created_at": "2026-09-01T10:00:00Z",
+        "skills": ["Python", "FastAPI", "React", "TypeScript", "PostgreSQL", "Docker", "Redis", "Tailwind CSS", "GraphQL", "Git"],
+        "experience": [
+            {
+                "title": "Lead Full-Stack Engineer",
+                "company": "Nexus Cloud Labs",
+                "start_date": "2022",
+                "end_date": "Present",
+                "description": "Architected microservices processing 40M+ events/day using FastAPI, Redis, and React 18 dashboards with sub-second response times."
+            },
+            {
+                "title": "Software Engineer",
+                "company": "Aether Systems",
+                "start_date": "2019",
+                "end_date": "2022",
+                "description": "Built RESTful API integrations and customer-facing components in React and TypeScript with 99.98% uptime."
+            }
+        ],
+        "education": [
+            {
+                "degree": "B.S.",
+                "field": "Computer Science",
+                "institution": "University of California, Berkeley",
+                "start_year": 2015,
+                "end_year": 2019
+            }
+        ]
+    },
+    {
+        "id": "a2222222-2222-2222-2222-222222222222",
+        "name": "Marcus Vance",
+        "email": "marcus.vance@example.com",
+        "phone": "+1 (206) 555-0198",
+        "location": {"city": "Seattle", "country": "United States", "remote": True},
+        "summary": "Backend Systems Engineer specializing in distributed databases, asynchronous job queuing, and cloud service architectures using Python, PostgreSQL, Redis, and Docker.",
+        "years_experience": 4.0,
+        "created_at": "2026-09-02T11:30:00Z",
+        "skills": ["Python", "PostgreSQL", "REST APIs", "Docker", "Git", "Redis", "Celery", "Linux", "Microservices"],
+        "experience": [
+            {
+                "title": "Backend Engineer",
+                "company": "OmniScale Data",
+                "start_date": "2021",
+                "end_date": "Present",
+                "description": "Designed event-driven backend pipelines and optimized SQL queries to reduce latency by 45%."
+            },
+            {
+                "title": "Junior Python Developer",
+                "company": "Apex Tech",
+                "start_date": "2019",
+                "end_date": "2021",
+                "description": "Maintained REST API services and implemented automated test coverage with pytest."
+            }
+        ],
+        "education": [
+            {
+                "degree": "B.S.",
+                "field": "Software Engineering",
+                "institution": "University of Washington",
+                "start_year": 2015,
+                "end_year": 2019
+            }
+        ]
+    },
+    {
+        "id": "a3333333-3333-3333-3333-333333333333",
+        "name": "Elena Rostova",
+        "email": "elena.rostova@example.com",
+        "phone": "+1 (312) 774-2109",
+        "location": {"city": "Chicago", "country": "United States", "remote": False},
+        "summary": "Staff Frontend Specialist focused on modern React component design systems, accessibility (WCAG 2.1 AA), state management, and performance-critical web applications.",
+        "years_experience": 5.0,
+        "created_at": "2026-09-03T14:15:00Z",
+        "skills": ["React", "JavaScript", "TypeScript", "HTML", "CSS", "Tailwind CSS", "Next.js", "Vite", "Figma"],
+        "experience": [
+            {
+                "title": "Senior Frontend Engineer",
+                "company": "Vivid Interfaces",
+                "start_date": "2021",
+                "end_date": "Present",
+                "description": "Spearheaded redesign of design system components adopted by 14 product squads, increasing Lighthouse score to 98."
+            },
+            {
+                "title": "Frontend Developer",
+                "company": "Craft UI Studio",
+                "start_date": "2018",
+                "end_date": "2021",
+                "description": "Built responsive interfaces and micro-interactions in React and modern CSS."
+            }
+        ],
+        "education": [
+            {
+                "degree": "B.A.",
+                "field": "Interactive Digital Media",
+                "institution": "Northwestern University",
+                "start_year": 2014,
+                "end_year": 2018
+            }
+        ]
+    },
+    {
+        "id": "a4444444-4444-4444-4444-444444444444",
+        "name": "David Kim",
+        "email": "david.kim@example.com",
+        "phone": "+1 (650) 412-9843",
+        "location": {"city": "Austin", "country": "United States", "remote": True},
+        "summary": "AI & Machine Learning Engineer with deep experience in LLM orchestration, semantic search embeddings, RAG pipelines, and deploying containerized inference servers.",
+        "years_experience": 3.5,
+        "created_at": "2026-09-04T09:20:00Z",
+        "skills": ["Python", "FastAPI", "PyTorch", "LangChain", "Docker", "Vector DBs", "NLP", "Git", "PostgreSQL"],
+        "experience": [
+            {
+                "title": "ML Engineer",
+                "company": "Cortex Intelligence",
+                "start_date": "2022",
+                "end_date": "Present",
+                "description": "Built document extraction and vector search workflows processing over 50,000 PDFs monthly."
+            }
+        ],
+        "education": [
+            {
+                "degree": "M.S.",
+                "field": "Artificial Intelligence",
+                "institution": "UT Austin",
+                "start_year": 2020,
+                "end_year": 2022
+            }
+        ]
+    },
+    {
+        "id": "a5555555-5555-5555-5555-555555555555",
+        "name": "Aisha Patel",
+        "email": "aisha.patel@example.com",
+        "phone": "+1 (404) 931-6780",
+        "location": {"city": "New York", "country": "United States", "remote": True},
+        "summary": "Cloud Infrastructure & DevOps Engineer passionate about Infrastructure as Code, CI/CD automation, Docker/Kubernetes container orchestration, and multi-region AWS cloud security.",
+        "years_experience": 4.5,
+        "created_at": "2026-09-05T16:45:00Z",
+        "skills": ["Docker", "Kubernetes", "AWS", "Terraform", "CI/CD", "Linux", "Python", "Git", "Monitoring"],
+        "experience": [
+            {
+                "title": "DevOps Engineer",
+                "company": "Skyline Cloud Operations",
+                "start_date": "2021",
+                "end_date": "Present",
+                "description": "Automated multi-stage deployment pipelines and managed EKS clusters handling 10k requests/second."
+            }
+        ],
+        "education": [
+            {
+                "degree": "B.S.",
+                "field": "Information Systems",
+                "institution": "Georgia Tech",
+                "start_year": 2016,
+                "end_year": 2020
+            }
+        ]
+    }
+]
+
+
+def _resolve_data_dir() -> Path:
+    p1 = Path("./data")
+    if p1.exists() and p1.is_dir():
+        return p1
+    try:
+        p2 = Path(__file__).resolve().parents[3] / "data"
+        if p2.exists() and p2.is_dir():
+            return p2
+    except Exception:
+        pass
+    return p1
+
+
+DATA_DIR = _resolve_data_dir()
 JOBS_FILE = DATA_DIR / "jobs.json"
 CANDIDATES_FILE = DATA_DIR / "candidates.json"
 
@@ -76,6 +259,11 @@ class AppStore:
                     self._candidates = json.load(f)
         except Exception as exc:
             logger.warning("failed_to_load_store", error=str(exc))
+
+        # Auto-seed fake candidates if store is empty
+        if not self._candidates:
+            self._candidates = {c["id"]: dict(c) for c in DEFAULT_CANDIDATES}
+            self._save()
 
     def _save(self):
         try:

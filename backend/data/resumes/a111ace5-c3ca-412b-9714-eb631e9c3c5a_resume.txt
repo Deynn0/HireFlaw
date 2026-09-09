@@ -1,0 +1,19 @@
+
+Alex Rivera
+alex.rivera@example.com
+(555) 234-5678
+San Francisco, CA
+
+PROFESSIONAL SUMMARY
+Senior Software Engineer with 5+ years of experience in Python, FastAPI, Docker, and React.
+
+EXPERIENCE
+Software Engineer at CloudTech (2021 - Present)
+- Developed REST APIs and microservices using Python and FastAPI.
+- Implemented PostgreSQL database optimizations and Redis caching.
+
+EDUCATION
+B.S. in Computer Science, University of California, Berkeley (2017 - 2021)
+
+SKILLS
+Python, FastAPI, Docker, React, PostgreSQL, Redis, Git, Linux
