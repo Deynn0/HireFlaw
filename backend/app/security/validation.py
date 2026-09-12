@@ -1,17 +1,17 @@
-"""File upload validation with pure-Python header signature verification."""
+"""File upload validation adapter interfacing with FileSecurityValidator."""
 
 from pathlib import Path
-from fastapi import HTTPException, UploadFile, status
-from app.config.settings import settings
+from fastapi import UploadFile
 
-ALLOWED_EXTENSIONS = {"pdf", "docx", "doc", "txt"}
-ALLOWED_MIME_TYPES = {
-    "application/pdf",
-    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-    "application/msword",
-    "text/plain",
-    "application/octet-stream",
-}
+from app.config.settings import settings
+from app.security.file_validator import (
+    DEFAULT_ALLOWED_EXTENSIONS,
+    DEFAULT_ALLOWED_MIME_TYPES,
+    FileSecurityValidator,
+)
+
+ALLOWED_EXTENSIONS = DEFAULT_ALLOWED_EXTENSIONS
+ALLOWED_MIME_TYPES = DEFAULT_ALLOWED_MIME_TYPES
 MAX_BYTES = settings.MAX_FILE_SIZE_MB * 1024 * 1024
 
 
@@ -23,11 +23,9 @@ def detect_file_type_from_bytes(content: bytes, filename: str = "") -> str:
     if content.startswith(b"%PDF-"):
         return "pdf"
     if content.startswith(b"PK\x03\x04"):
-        # Zip container — docx typically has Word XML signatures
         if b"word/" in content[:4096] or ext == "docx":
             return "docx"
     if content.startswith(b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"):
-        # Legacy MS Compound File (doc)
         return "docx"
 
     # Check if plain text
@@ -45,24 +43,15 @@ def detect_file_type_from_bytes(content: bytes, filename: str = "") -> str:
 
 
 async def validate_resume_file(file: UploadFile) -> bytes:
-    """Validate file size and structure safely without native OS dependencies."""
+    """Validate file size, format, signatures, and safety via FileSecurityValidator."""
     content = await file.read()
-    if len(content) > MAX_BYTES:
-        raise HTTPException(
-            status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
-            detail=f"File exceeds maximum allowed size of {settings.MAX_FILE_SIZE_MB} MB.",
-        )
-    if len(content) == 0:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="The uploaded resume file is completely empty.",
-        )
+    filename = file.filename or "resume.pdf"
 
-    file_type = detect_file_type_from_bytes(content, file.filename or "")
-    if file_type not in ALLOWED_EXTENSIONS:
-        raise HTTPException(
-            status_code=status.HTTP_415_UNSUPPORTED_MEDIA_TYPE,
-            detail=f"Unsupported file format: '{file.filename}'. Please upload a PDF, DOCX, or TXT resume.",
-        )
+    # Run comprehensive multi-stage validation
+    FileSecurityValidator.validate(
+        file_bytes=content,
+        filename=filename,
+        max_size_bytes=MAX_BYTES,
+    )
 
     return content

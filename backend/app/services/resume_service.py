@@ -130,11 +130,11 @@ class ResumeService:
             validation=validation,
         )
 
-    async def enqueue_batch(self, files: list, webhook_url: Optional[str] = None) -> BatchJobResponse:
+    async def enqueue_batch(self, files:list[UploadFile], webhook_url: Optional[str] = None) -> BatchJobResponse:
         batch_id = uuid.uuid4()
         for f in files:
             await self.enqueue_parse(f, webhook_url=webhook_url)
         return BatchJobResponse(batch_id=batch_id, file_count=len(files), status="queued")
 
     async def get_batch_status(self, batch_id: uuid.UUID) -> BatchJobResponse:
-        return BatchJobResponse(batch_id=batch_id, file_count=0, status="completed")
+        return BatchJobResponse(batch_id=batch_id, file_count=0, status="completed")
