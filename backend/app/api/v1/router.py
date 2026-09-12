@@ -3,6 +3,7 @@
 from fastapi import APIRouter
 
 from app.api.v1 import (
+    auth,
     parse,
     batch,
     candidates,
@@ -17,6 +18,7 @@ from app.api.v1 import (
 api_router = APIRouter()
 
 api_router.include_router(health.router, prefix="/health", tags=["Health"])
+api_router.include_router(auth.router, prefix="/auth", tags=["Auth"])
 api_router.include_router(stats.router, prefix="/stats", tags=["Stats"])
 api_router.include_router(parse.router, prefix="/parse", tags=["Parse"])
 api_router.include_router(batch.router, prefix="/batch", tags=["Batch"])

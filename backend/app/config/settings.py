@@ -1,7 +1,6 @@
 """Application configuration using pydantic-settings."""
 
 from functools import lru_cache
-from typing import List
 
 from pydantic import AliasChoices, Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -15,7 +14,11 @@ class Settings(BaseSettings):
     APP_SECRET_KEY: str = "change-me"
     API_KEY: str = "dev-api-key"
     LOG_LEVEL: str = "INFO"
-    CORS_ORIGINS: List[str] = ["http://localhost:5173", "http://localhost:3000"]
+    CORS_ORIGINS: list[str] = ["http://localhost:5173", "http://localhost:3000"]
+
+    JWT_SECRET_KEY: str = "ecb29ea54fbe83ab"
+    JWT_ALGORITHM: str = "HS256"
+    JWT_ACCESS_TOKEN_EXPIRE_MINUTES: int = 1440
 
     # Database
     DATABASE_URL: str = "postgresql+asyncpg://resume_user:resume_pass@localhost:5432/resumeparse"

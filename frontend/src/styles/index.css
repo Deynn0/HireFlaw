@@ -361,6 +361,113 @@ button {
   border-color: rgba(19, 19, 22, 0.12);
 }
 
+/* User Avatar & Profile Pill in Clerk Header */
+.clerk-user-avatar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.2rem 0.5rem 0.2rem 0.25rem;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(19, 19, 22, 0.12);
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.clerk-user-avatar-btn:hover {
+  background: #ffffff;
+  border-color: rgba(19, 19, 22, 0.25);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.clerk-user-avatar-circle {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  color: #ffffff;
+  font-size: 0.675rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: -0.02em;
+}
+
+.clerk-user-name-text {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #131316;
+  max-width: 110px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.clerk-user-role-badge {
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  background: rgba(37, 99, 235, 0.08);
+  color: #2563eb;
+}
+
+.clerk-user-dropdown-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 220px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 
+    0 0 0 1px rgba(19, 19, 22, 0.08),
+    0 10px 25px -5px rgba(0, 0, 0, 0.1),
+    0 8px 10px -6px rgba(0, 0, 0, 0.05);
+  padding: 0.35rem;
+  z-index: 150;
+  animation: clerkDropdownFade 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.clerk-user-dropdown-header {
+  padding: 0.6rem 0.75rem 0.5rem;
+}
+
+.clerk-user-dropdown-divider {
+  height: 1px;
+  background: rgba(19, 19, 22, 0.06);
+  margin: 0.35rem 0;
+}
+
+.clerk-user-dropdown-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #3f3f46;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.clerk-user-dropdown-item:hover {
+  background: #f4f4f5;
+  color: #131316;
+}
+
+.clerk-user-dropdown-item.active {
+  background: rgba(37, 99, 235, 0.06);
+  color: #2563eb;
+  font-weight: 600;
+}
+
 /* ── Main Hero Section & Clerk.com Circuit Background ───────── */
 .hireflow-root {
   position: relative;
@@ -3060,4 +3167,607 @@ textarea:focus {
   padding-top: 1.5rem;
   border-top: 1px solid rgba(19, 19, 22, 0.08);
   flex-wrap: wrap;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   CLERK-INSPIRED AUTHENTICATION (LOGIN & SIGNUP)
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+.clerk-auth-container {
+  min-height: calc(100vh - 140px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1rem;
+  position: relative;
+  z-index: 10;
+}
+
+.clerk-auth-glow {
+  position: absolute;
+  width: 550px;
+  height: 550px;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.12) 0%, rgba(139, 92, 246, 0.06) 50%, transparent 70%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: -1;
+  filter: blur(40px);
+}
+
+.clerk-auth-card {
+  width: 100%;
+  max-width: 440px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 16px;
+  padding: 2.25rem 2rem;
+  box-shadow:
+    0 0 0 1px rgba(19, 19, 22, 0.08),
+    0 2px 4px rgba(0, 0, 0, 0.02),
+    0 12px 32px -8px rgba(0, 0, 0, 0.08),
+    0 24px 60px -16px rgba(0, 0, 0, 0.04);
+  animation: clerkCardFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+
+.clerk-auth-card-wide {
+  max-width: 480px;
+}
+
+@keyframes clerkCardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Header */
+.clerk-auth-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.clerk-auth-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.65rem;
+  background: rgba(37, 99, 235, 0.08);
+  border: 1px solid rgba(37, 99, 235, 0.18);
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #2563eb;
+  margin-bottom: 0.75rem;
+}
+
+.clerk-auth-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #131316;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.35rem;
+  line-height: 1.25;
+}
+
+.clerk-auth-subtitle {
+  font-size: 0.825rem;
+  color: #71717a;
+  line-height: 1.45;
+}
+
+/* 1-Click Quick Demo Box */
+.clerk-demo-pills-box {
+  background: linear-gradient(135deg, rgba(239, 246, 255, 0.9), rgba(245, 243, 255, 0.9));
+  border: 1px dashed rgba(59, 130, 246, 0.3);
+  border-radius: 12px;
+  padding: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.clerk-demo-pills-label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.725rem;
+  font-weight: 700;
+  color: #1e40af;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.5rem;
+}
+
+.clerk-demo-pills-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.clerk-demo-pill-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.5rem;
+  background: #ffffff;
+  border: 1px solid rgba(19, 19, 22, 0.1);
+  border-radius: 8px;
+  font-size: 0.775rem;
+  font-weight: 600;
+  color: #1f2937;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+.clerk-demo-pill-btn:hover {
+  background: #f8fafc;
+  border-color: #2563eb;
+  color: #2563eb;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 6px -1px rgba(37, 99, 235, 0.15);
+}
+
+/* Social Buttons */
+.clerk-social-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.clerk-social-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  width: 100%;
+  height: 2.5rem;
+  background: #ffffff;
+  border: 1px solid rgba(19, 19, 22, 0.14);
+  border-radius: 8px;
+  font-size: 0.845rem;
+  font-weight: 500;
+  color: #18181b;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.clerk-social-btn:hover:not(:disabled) {
+  background: #f8fafc;
+  border-color: rgba(19, 19, 22, 0.25);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+  transform: translateY(-1px);
+}
+
+.clerk-social-btn svg {
+  width: 1.125rem !important;
+  height: 1.125rem !important;
+  max-width: 1.125rem !important;
+  max-height: 1.125rem !important;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.clerk-demo-pill-btn svg {
+  width: 0.95rem !important;
+  height: 0.95rem !important;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.clerk-auth-badge svg {
+  width: 0.875rem !important;
+  height: 0.875rem !important;
+  flex-shrink: 0;
+}
+
+.clerk-auth-success-icon svg {
+  width: 3.25rem !important;
+  height: 3.25rem !important;
+}
+
+.clerk-social-btn:hover {
+  background: #fcfcfd;
+  border-color: rgba(19, 19, 22, 0.28);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+}
+
+/* Divider */
+.clerk-divider-row {
+  position: relative;
+  text-align: center;
+  margin: 1.25rem 0;
+}
+
+.clerk-divider-row::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(19, 19, 22, 0.08);
+}
+
+.clerk-divider-text {
+  position: relative;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 0 0.75rem;
+  font-size: 0.75rem;
+  color: #a1a1aa;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+/* Alerts */
+.clerk-alert-danger {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 0.85rem;
+  background: #fef2f2;
+  border: 1px solid #fee2e2;
+  border-radius: 8px;
+  color: #b91c1c;
+  font-size: 0.775rem;
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+
+.clerk-alert-success {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 0.85rem;
+  background: #ecfdf5;
+  border: 1px solid #d1fae5;
+  border-radius: 8px;
+  color: #047857;
+  font-size: 0.775rem;
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+
+/* Form Controls */
+.clerk-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.clerk-field-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.clerk-field-label {
+  font-size: 0.775rem;
+  font-weight: 600;
+  color: #27272a;
+  margin-bottom: 0.35rem;
+  letter-spacing: -0.01em;
+}
+
+.clerk-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.clerk-input-icon {
+  position: absolute;
+  left: 0.75rem;
+  width: 1rem;
+  height: 1rem;
+  color: #a1a1aa;
+  pointer-events: none;
+  transition: color 0.15s ease;
+}
+
+.clerk-input-wrapper:focus-within .clerk-input-icon {
+  color: #2563eb;
+}
+
+.clerk-text-input {
+  width: 100%;
+  height: 2.35rem;
+  padding: 0 0.75rem 0 2.25rem;
+  background: #ffffff;
+  border: 1px solid rgba(19, 19, 22, 0.15);
+  border-radius: 8px;
+  font-size: 0.825rem;
+  color: #18181b;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02) inset;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  outline: none;
+}
+
+.clerk-text-input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.clerk-select-input {
+  width: 100%;
+  height: 2.35rem;
+  padding: 0 0.75rem 0 2.25rem;
+  background: #ffffff;
+  border: 1px solid rgba(19, 19, 22, 0.15);
+  border-radius: 8px;
+  font-size: 0.825rem;
+  color: #18181b;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.clerk-select-input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.clerk-password-toggle {
+  position: absolute;
+  right: 0.75rem;
+  background: transparent;
+  border: none;
+  color: #a1a1aa;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.2rem;
+  border-radius: 4px;
+  transition: color 0.15s ease;
+}
+
+.clerk-password-toggle:hover {
+  color: #3f3f46;
+}
+
+.clerk-forgot-link {
+  background: transparent;
+  border: none;
+  font-size: 0.725rem;
+  font-weight: 500;
+  color: #2563eb;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.clerk-forgot-link:hover {
+  color: #1d4ed8;
+  text-decoration: underline;
+}
+
+/* Checkbox */
+.clerk-checkbox-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.15rem;
+}
+
+.clerk-checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.775rem;
+  color: #52525b;
+  cursor: pointer;
+  user-select: none;
+}
+
+.clerk-checkbox {
+  width: 0.95rem;
+  height: 0.95rem;
+  accent-color: #2563eb;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+/* Submit Button */
+.clerk-submit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 2.5rem;
+  background: #131316;
+  color: #ffffff;
+  font-size: 0.825rem;
+  font-weight: 600;
+  border: 1px solid #131316;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.1),
+    0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.clerk-submit-btn:hover:not(:disabled) {
+  background: #27272a;
+  border-color: #27272a;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px -2px rgba(19, 19, 22, 0.25);
+}
+
+.clerk-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.clerk-submit-btn-sm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 0.95rem;
+  background: #131316;
+  color: #ffffff;
+  font-size: 0.775rem;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  border: none;
+  transition: background 0.15s ease;
+}
+
+.clerk-submit-btn-sm:hover {
+  background: #27272a;
+}
+
+.clerk-primary-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 1.25rem;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 0.825rem;
+  font-weight: 600;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.clerk-primary-action-btn:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.clerk-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 0.85rem;
+  background: #f4f4f5;
+  color: #3f3f46;
+  font-size: 0.775rem;
+  font-weight: 500;
+  border-radius: 6px;
+  border: 1px solid rgba(19, 19, 22, 0.1);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.clerk-secondary-btn:hover {
+  background: #e4e4e7;
+}
+
+/* Spinner */
+.clerk-btn-spinner {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: #ffffff;
+  animation: clerkSpin 0.7s linear infinite;
+}
+
+@keyframes clerkSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Password Strength Indicator */
+.clerk-strength-container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+
+.clerk-strength-bar-bg {
+  flex: 1;
+  height: 4px;
+  background: #e4e4e7;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.clerk-strength-bar-fill {
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.clerk-strength-text {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  min-width: 45px;
+  text-align: right;
+}
+
+/* Footer Switch */
+.clerk-auth-footer {
+  margin-top: 1.5rem;
+  text-align: center;
+  font-size: 0.8125rem;
+  color: #71717a;
+}
+
+.clerk-footer-link {
+  font-weight: 600;
+  color: #131316;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.clerk-footer-link:hover {
+  color: #2563eb;
+  text-decoration: underline;
+}
+
+/* Success State in card */
+.clerk-auth-success-icon {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+/* Modal */
+.clerk-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: 1rem;
+  animation: clerkFade 0.15s ease-out;
+}
+
+.clerk-modal-box {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 1.75rem;
+  max-width: 400px;
+  width: 100%;
+  box-shadow:
+    0 0 0 1px rgba(19, 19, 22, 0.1),
+    0 20px 30px -10px rgba(0, 0, 0, 0.15);
+  animation: clerkCardFadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes clerkFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
