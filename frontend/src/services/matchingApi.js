@@ -28,6 +28,12 @@ export const matchCandidateToJob = async (payload) => {
 
     const overall = (skillScore * 0.5) + (expScore * 0.25) + (eduScore * 0.1) + (semanticScore * 0.15);
 
+    const rawCandidateSkills = candidate?.skills || [];
+    const additional_skills = rawCandidateSkills.filter((s) => {
+      const sLow = (typeof s === 'string' ? s : s.name || '').toLowerCase();
+      return !requiredSkills.some((rs) => rs.includes(sLow) || sLow.includes(rs));
+    });
+
     return {
       data: {
         candidate_id: payload.candidate_id,
@@ -40,7 +46,11 @@ export const matchCandidateToJob = async (payload) => {
         gap_analysis: {
           matched_skills: matched_skills.map((s) => s.charAt(0).toUpperCase() + s.slice(1)),
           missing_skills: missing_skills.map((s) => s.charAt(0).toUpperCase() + s.slice(1)),
-          experience_gap: Math.max(0, reqExp - candExp),
+          additional_skills: additional_skills.slice(0, 8).map((s) => typeof s === 'string' ? s : s.name || s),
+          candidate_exp: candExp,
+          required_exp: reqExp,
+          experience_gap: Math.max(0, Math.round((reqExp - candExp) * 10) / 10),
+          education: candidate?.education || [],
         },
       },
     };

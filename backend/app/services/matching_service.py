@@ -14,8 +14,18 @@ class MatchingService:
         candidate = store.get_candidate(request.candidate_id)
         job = store.get_job_posting(request.job_id)
 
-        c_skills = [s.lower() for s in (candidate.get("skills") if candidate else [])]
+        # Candidate raw skills
+        raw_c_skills = candidate.get("skills") if candidate else []
+        c_skills_clean = []
+        for s in raw_c_skills:
+            if isinstance(s, dict):
+                c_skills_clean.append(s.get("name") or s.get("canonical_name") or "")
+            elif isinstance(s, str):
+                c_skills_clean.append(s)
+
+        c_skills = [s.lower() for s in c_skills_clean if s]
         j_skills = []
+        j_skills_display = {}
         if job and job.get("required_skills"):
             for s in job["required_skills"]:
                 if isinstance(s, dict):
@@ -23,11 +33,29 @@ class MatchingService:
                 else:
                     name = str(s)
                 if name:
-                    j_skills.append(name.lower())
+                    low = name.lower()
+                    j_skills.append(low)
+                    j_skills_display[low] = name
 
         # Skill match
-        matched_skills = [s for s in j_skills if any(s in cs or cs in s for cs in c_skills)]
-        missing_skills = [s for s in j_skills if s not in matched_skills]
+        matched_skills = []
+        for js in j_skills:
+            if any(js in cs or cs in js for cs in c_skills):
+                matched_skills.append(j_skills_display.get(js, js.title()))
+
+        missing_skills = [
+            j_skills_display.get(js, js.title())
+            for js in j_skills
+            if j_skills_display.get(js, js.title()) not in matched_skills
+        ]
+
+        # Additional candidate skills that aren't strictly required
+        additional_skills = []
+        for cs_name in c_skills_clean:
+            cs_low = cs_name.lower()
+            if not any(cs_low in js or js in cs_low for js in j_skills):
+                additional_skills.append(cs_name)
+
         skill_score = len(matched_skills) / max(len(j_skills), 1) if j_skills else 0.85
 
         # Experience match
@@ -35,7 +63,8 @@ class MatchingService:
         j_exp = float(job.get("min_experience_years") or 2.0) if job else 2.0
         exp_score = min(c_exp / max(j_exp, 1.0), 1.0)
 
-        edu_score = 0.9 if candidate and candidate.get("education") else 0.7
+        edu_list = candidate.get("education") if candidate else []
+        edu_score = 0.95 if edu_list else 0.70
         semantic_score = (skill_score * 0.7) + (exp_score * 0.3)
 
         w = request.weights
@@ -49,7 +78,11 @@ class MatchingService:
         gap_analysis = {
             "missing_skills": missing_skills,
             "matched_skills": matched_skills,
-            "experience_gap": max(0.0, j_exp - c_exp),
+            "additional_skills": additional_skills[:8],
+            "candidate_exp": c_exp,
+            "required_exp": j_exp,
+            "experience_gap": max(0.0, round(j_exp - c_exp, 1)),
+            "education": edu_list,
         }
 
         return MatchResponse(
