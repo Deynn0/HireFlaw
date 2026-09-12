@@ -417,5 +417,690 @@
         "Highlight more tools, methodologies, frameworks, and programming languages."
       ]
     }
+  },
+  "a081c365-faf1-42c6-8805-3d5d63239ca8": {
+    "job_id": "a081c365-faf1-42c6-8805-3d5d63239ca8",
+    "status": "completed",
+    "candidate_id": "0208a4b7-dd09-4210-a62e-fbaaeb5098cf",
+    "processing_time_ms": 6451,
+    "estimated_seconds": 5,
+    "error": null,
+    "parsed_data": {
+      "name": "Adarsh Singh",
+      "email": "anexus5919@gmail.com",
+      "phone": "",
+      "linkedin": "",
+      "location": {
+        "city": "Remote",
+        "country": "",
+        "remote": true
+      },
+      "summary": "Results-driven Analyst / Specialist with proven expertise in Programming: Java, Python, TypeScript, Frameworks & Libraries: ReactJS. Strong background in financial reporting, reconciliation, and data-driven ad-hoc analysis.",
+      "experience": [
+        {
+          "company": "Professional Experience",
+          "title": "Analyst / Specialist",
+          "start_date": "2021",
+          "end_date": "Present",
+          "description": "- Handled reporting, reconciliation, and ad-hoc analysis deliverables."
+        }
+      ],
+      "education": [
+        {
+          "institution": "State University",
+          "degree": "Bachelor of Arts (B.A.)",
+          "field": "Economics",
+          "start_year": 2020,
+          "end_year": 2024,
+          "gpa": "9.51"
+        }
+      ],
+      "skills": [
+        "Programming: Java",
+        "Python",
+        "TypeScript",
+        "Frameworks & Libraries: ReactJS",
+        "NextJS",
+        "WebGL",
+        "Backend & Databases: NodeJS",
+        "ExpressJS",
+        "NoSQL",
+        "SQL",
+        "JWT",
+        "Styling & UI: Tailwind V4",
+        "Shadcn UI",
+        "GSAP",
+        "Dev Tools & Platforms: Git"
+      ],
+      "certifications": [],
+      "projects": [],
+      "publications": [],
+      "validation": {
+        "quality_score": 90,
+        "status": "verified",
+        "passed_checks": 7,
+        "total_checks": 7,
+        "issues": [
+          {
+            "field": "email",
+            "severity": "info",
+            "code": "OBFUSCATED_EMAIL_SANITIZED",
+            "message": "Email contained anti-spam obfuscation and was auto-sanitized to 'anexus5919@gmail.com'.",
+            "suggestion": "Use standard '@' and '.' characters for reliable automated ATS ingestion."
+          },
+          {
+            "field": "phone",
+            "severity": "info",
+            "code": "MISSING_PHONE",
+            "message": "No direct telephone number was identified.",
+            "suggestion": "Provide a phone number with country or area code for recruiter contact."
+          }
+        ],
+        "auto_fixes_applied": [],
+        "recommendations": [
+          "Use standard '@' and '.' characters for reliable automated ATS ingestion.",
+          "Provide a phone number with country or area code for recruiter contact."
+        ]
+      }
+    },
+    "created_at": "2026-09-12T04:12:35.498246+00:00",
+    "filename": "Adarsh_Singh_SDE_Resume.pdf",
+    "file_path": "data\\resumes\\a081c365-faf1-42c6-8805-3d5d63239ca8_Adarsh_Singh_SDE_Resume.pdf",
+    "file_type": "pdf",
+    "webhook_url": null,
+    "validation": {
+      "quality_score": 90,
+      "status": "verified",
+      "passed_checks": 7,
+      "total_checks": 7,
+      "issues": [
+        {
+          "field": "email",
+          "severity": "info",
+          "code": "OBFUSCATED_EMAIL_SANITIZED",
+          "message": "Email contained anti-spam obfuscation and was auto-sanitized to 'anexus5919@gmail.com'.",
+          "suggestion": "Use standard '@' and '.' characters for reliable automated ATS ingestion."
+        },
+        {
+          "field": "phone",
+          "severity": "info",
+          "code": "MISSING_PHONE",
+          "message": "No direct telephone number was identified.",
+          "suggestion": "Provide a phone number with country or area code for recruiter contact."
+        }
+      ],
+      "auto_fixes_applied": [],
+      "recommendations": [
+        "Use standard '@' and '.' characters for reliable automated ATS ingestion.",
+        "Provide a phone number with country or area code for recruiter contact."
+      ]
+    }
+  },
+  "6785661d-b5d4-4139-81a8-22f7240eed84": {
+    "job_id": "6785661d-b5d4-4139-81a8-22f7240eed84",
+    "status": "completed",
+    "candidate_id": "0f41ca94-50e3-4e32-a4db-8f04b0dae994",
+    "processing_time_ms": 1160,
+    "estimated_seconds": 5,
+    "error": null,
+    "parsed_data": {
+      "name": "Adarsh Singh",
+      "email": "anexus5919@gmail.com",
+      "phone": "",
+      "linkedin": "",
+      "location": {
+        "city": "Remote",
+        "country": "",
+        "remote": true
+      },
+      "summary": "Results-driven Analyst / Specialist with proven expertise in Programming: Java, Python, TypeScript, Frameworks & Libraries: ReactJS. Strong background in financial reporting, reconciliation, and data-driven ad-hoc analysis.",
+      "experience": [
+        {
+          "company": "Professional Experience",
+          "title": "Analyst / Specialist",
+          "start_date": "2021",
+          "end_date": "Present",
+          "description": "- Handled reporting, reconciliation, and ad-hoc analysis deliverables."
+        }
+      ],
+      "education": [
+        {
+          "institution": "State University",
+          "degree": "Bachelor of Arts (B.A.)",
+          "field": "Economics",
+          "start_year": 2020,
+          "end_year": 2024,
+          "gpa": "9.51"
+        }
+      ],
+      "skills": [
+        "Programming: Java",
+        "Python",
+        "TypeScript",
+        "Frameworks & Libraries: ReactJS",
+        "NextJS",
+        "WebGL",
+        "Backend & Databases: NodeJS",
+        "ExpressJS",
+        "NoSQL",
+        "SQL",
+        "JWT",
+        "Styling & UI: Tailwind V4",
+        "Shadcn UI",
+        "GSAP",
+        "Dev Tools & Platforms: Git"
+      ],
+      "certifications": [],
+      "projects": [],
+      "publications": [],
+      "validation": {
+        "quality_score": 95,
+        "status": "verified",
+        "passed_checks": 7,
+        "total_checks": 7,
+        "issues": [
+          {
+            "field": "phone",
+            "severity": "info",
+            "code": "MISSING_PHONE",
+            "message": "No direct telephone number was identified.",
+            "suggestion": "Provide a phone number with country or area code for recruiter contact."
+          }
+        ],
+        "auto_fixes_applied": [],
+        "recommendations": [
+          "Provide a phone number with country or area code for recruiter contact."
+        ]
+      }
+    },
+    "created_at": "2026-09-12T04:28:50.237642+00:00",
+    "filename": "Adarsh_Singh_SDE_Resume (1).pdf",
+    "file_path": "data\\resumes\\6785661d-b5d4-4139-81a8-22f7240eed84_Adarsh_Singh_SDE_Resume (1).pdf",
+    "file_type": "pdf",
+    "webhook_url": null,
+    "validation": {
+      "quality_score": 95,
+      "status": "verified",
+      "passed_checks": 7,
+      "total_checks": 7,
+      "issues": [
+        {
+          "field": "phone",
+          "severity": "info",
+          "code": "MISSING_PHONE",
+          "message": "No direct telephone number was identified.",
+          "suggestion": "Provide a phone number with country or area code for recruiter contact."
+        }
+      ],
+      "auto_fixes_applied": [],
+      "recommendations": [
+        "Provide a phone number with country or area code for recruiter contact."
+      ]
+    }
+  },
+  "42d3c8c4-e11c-4301-aa5d-616894b407d8": {
+    "job_id": "42d3c8c4-e11c-4301-aa5d-616894b407d8",
+    "status": "completed",
+    "candidate_id": "9d4f4407-f815-4c13-b21f-a6fb6f8e83aa",
+    "processing_time_ms": 5010,
+    "estimated_seconds": 5,
+    "error": null,
+    "parsed_data": {
+      "name": "Adarsh Singh",
+      "email": "anexus5919@gmail.com",
+      "phone": "",
+      "linkedin": "",
+      "location": {
+        "city": "Remote",
+        "country": "",
+        "remote": true
+      },
+      "summary": "Results-driven Analyst / Specialist with proven expertise in Programming: Java, Python, TypeScript, Frameworks & Libraries: ReactJS. Strong background in financial reporting, reconciliation, and data-driven ad-hoc analysis.",
+      "experience": [
+        {
+          "company": "Professional Experience",
+          "title": "Analyst / Specialist",
+          "start_date": "2021",
+          "end_date": "Present",
+          "description": "- Handled reporting, reconciliation, and ad-hoc analysis deliverables."
+        }
+      ],
+      "education": [
+        {
+          "institution": "State University",
+          "degree": "Bachelor of Arts (B.A.)",
+          "field": "Economics",
+          "start_year": 2020,
+          "end_year": 2024,
+          "gpa": "9.51"
+        }
+      ],
+      "skills": [
+        "Programming: Java",
+        "Python",
+        "TypeScript",
+        "Frameworks & Libraries: ReactJS",
+        "NextJS",
+        "WebGL",
+        "Backend & Databases: NodeJS",
+        "ExpressJS",
+        "NoSQL",
+        "SQL",
+        "JWT",
+        "Styling & UI: Tailwind V4",
+        "Shadcn UI",
+        "GSAP",
+        "Dev Tools & Platforms: Git"
+      ],
+      "certifications": [],
+      "projects": [],
+      "publications": [],
+      "validation": {
+        "quality_score": 95,
+        "status": "verified",
+        "passed_checks": 7,
+        "total_checks": 7,
+        "issues": [
+          {
+            "field": "phone",
+            "severity": "info",
+            "code": "MISSING_PHONE",
+            "message": "No direct telephone number was identified.",
+            "suggestion": "Provide a phone number with country or area code for recruiter contact."
+          }
+        ],
+        "auto_fixes_applied": [],
+        "recommendations": [
+          "Provide a phone number with country or area code for recruiter contact."
+        ]
+      }
+    },
+    "created_at": "2026-09-12T05:18:11.277657+00:00",
+    "filename": "Adarsh_Singh_SDE_Resume (1).pdf",
+    "file_path": "data\\resumes\\42d3c8c4-e11c-4301-aa5d-616894b407d8_Adarsh_Singh_SDE_Resume (1).pdf",
+    "file_type": "pdf",
+    "webhook_url": null,
+    "validation": {
+      "quality_score": 95,
+      "status": "verified",
+      "passed_checks": 7,
+      "total_checks": 7,
+      "issues": [
+        {
+          "field": "phone",
+          "severity": "info",
+          "code": "MISSING_PHONE",
+          "message": "No direct telephone number was identified.",
+          "suggestion": "Provide a phone number with country or area code for recruiter contact."
+        }
+      ],
+      "auto_fixes_applied": [],
+      "recommendations": [
+        "Provide a phone number with country or area code for recruiter contact."
+      ]
+    }
+  },
+  "073e8256-3c2b-472b-b699-9b608084b0cf": {
+    "job_id": "073e8256-3c2b-472b-b699-9b608084b0cf",
+    "status": "completed",
+    "candidate_id": "09328dc1-f6de-4579-a93f-ae755aa33a78",
+    "processing_time_ms": 1176,
+    "estimated_seconds": 5,
+    "error": null,
+    "parsed_data": {
+      "name": "Adarsh Singh",
+      "email": "anexus5919@gmail.com",
+      "phone": "",
+      "linkedin": "",
+      "location": {
+        "city": "Remote",
+        "country": "",
+        "remote": true
+      },
+      "summary": "Results-driven Analyst / Specialist with proven expertise in Programming: Java, Python, TypeScript, Frameworks & Libraries: ReactJS. Strong background in financial reporting, reconciliation, and data-driven ad-hoc analysis.",
+      "experience": [
+        {
+          "company": "Professional Experience",
+          "title": "Analyst / Specialist",
+          "start_date": "2021",
+          "end_date": "Present",
+          "description": "- Handled reporting, reconciliation, and ad-hoc analysis deliverables."
+        }
+      ],
+      "education": [
+        {
+          "institution": "State University",
+          "degree": "Bachelor of Arts (B.A.)",
+          "field": "Economics",
+          "start_year": 2020,
+          "end_year": 2024,
+          "gpa": "9.51"
+        }
+      ],
+      "skills": [
+        "Programming: Java",
+        "Python",
+        "TypeScript",
+        "Frameworks & Libraries: ReactJS",
+        "NextJS",
+        "WebGL",
+        "Backend & Databases: NodeJS",
+        "ExpressJS",
+        "NoSQL",
+        "SQL",
+        "JWT",
+        "Styling & UI: Tailwind V4",
+        "Shadcn UI",
+        "GSAP",
+        "Dev Tools & Platforms: Git"
+      ],
+      "certifications": [],
+      "projects": [],
+      "publications": [],
+      "validation": {
+        "quality_score": 90,
+        "status": "verified",
+        "passed_checks": 7,
+        "total_checks": 7,
+        "issues": [
+          {
+            "field": "email",
+            "severity": "info",
+            "code": "OBFUSCATED_EMAIL_SANITIZED",
+            "message": "Email contained anti-spam obfuscation and was auto-sanitized to 'anexus5919@gmail.com'.",
+            "suggestion": "Use standard '@' and '.' characters for reliable automated ATS ingestion."
+          },
+          {
+            "field": "phone",
+            "severity": "info",
+            "code": "MISSING_PHONE",
+            "message": "No direct telephone number was identified.",
+            "suggestion": "Provide a phone number with country or area code for recruiter contact."
+          }
+        ],
+        "auto_fixes_applied": [],
+        "recommendations": [
+          "Use standard '@' and '.' characters for reliable automated ATS ingestion.",
+          "Provide a phone number with country or area code for recruiter contact."
+        ]
+      }
+    },
+    "created_at": "2026-09-12T05:23:19.515810+00:00",
+    "filename": "Adarsh_Singh_SDE_Resume.pdf",
+    "file_path": "data\\resumes\\073e8256-3c2b-472b-b699-9b608084b0cf_Adarsh_Singh_SDE_Resume.pdf",
+    "file_type": "pdf",
+    "webhook_url": null,
+    "validation": {
+      "quality_score": 90,
+      "status": "verified",
+      "passed_checks": 7,
+      "total_checks": 7,
+      "issues": [
+        {
+          "field": "email",
+          "severity": "info",
+          "code": "OBFUSCATED_EMAIL_SANITIZED",
+          "message": "Email contained anti-spam obfuscation and was auto-sanitized to 'anexus5919@gmail.com'.",
+          "suggestion": "Use standard '@' and '.' characters for reliable automated ATS ingestion."
+        },
+        {
+          "field": "phone",
+          "severity": "info",
+          "code": "MISSING_PHONE",
+          "message": "No direct telephone number was identified.",
+          "suggestion": "Provide a phone number with country or area code for recruiter contact."
+        }
+      ],
+      "auto_fixes_applied": [],
+      "recommendations": [
+        "Use standard '@' and '.' characters for reliable automated ATS ingestion.",
+        "Provide a phone number with country or area code for recruiter contact."
+      ]
+    }
+  },
+  "5c64daf5-7e5a-4136-a01a-818fda4a2a32": {
+    "job_id": "5c64daf5-7e5a-4136-a01a-818fda4a2a32",
+    "status": "completed",
+    "candidate_id": "fcf51217-b377-4031-8ae4-32c02767b723",
+    "processing_time_ms": 1346,
+    "estimated_seconds": 5,
+    "error": null,
+    "parsed_data": {
+      "name": "Adarsh Singh",
+      "email": "anexus5919@gmail.com",
+      "phone": "",
+      "linkedin": "",
+      "location": {
+        "city": "Remote",
+        "country": "",
+        "remote": true
+      },
+      "summary": "Results-driven Analyst / Specialist with proven expertise in Programming: Java, Python, TypeScript, Frameworks & Libraries: ReactJS. Strong background in financial reporting, reconciliation, and data-driven ad-hoc analysis.",
+      "experience": [
+        {
+          "company": "Professional Experience",
+          "title": "Analyst / Specialist",
+          "start_date": "2021",
+          "end_date": "Present",
+          "description": "- Handled reporting, reconciliation, and ad-hoc analysis deliverables."
+        }
+      ],
+      "education": [
+        {
+          "institution": "State University",
+          "degree": "Bachelor of Arts (B.A.)",
+          "field": "Economics",
+          "start_year": 2020,
+          "end_year": 2024,
+          "gpa": "9.51"
+        }
+      ],
+      "skills": [
+        "Programming: Java",
+        "Python",
+        "TypeScript",
+        "Frameworks & Libraries: ReactJS",
+        "NextJS",
+        "WebGL",
+        "Backend & Databases: NodeJS",
+        "ExpressJS",
+        "NoSQL",
+        "SQL",
+        "JWT",
+        "Styling & UI: Tailwind V4",
+        "Shadcn UI",
+        "GSAP",
+        "Dev Tools & Platforms: Git"
+      ],
+      "certifications": [],
+      "projects": [],
+      "publications": [],
+      "validation": {
+        "quality_score": 90,
+        "status": "verified",
+        "passed_checks": 7,
+        "total_checks": 7,
+        "issues": [
+          {
+            "field": "email",
+            "severity": "info",
+            "code": "OBFUSCATED_EMAIL_SANITIZED",
+            "message": "Email contained anti-spam obfuscation and was auto-sanitized to 'anexus5919@gmail.com'.",
+            "suggestion": "Use standard '@' and '.' characters for reliable automated ATS ingestion."
+          },
+          {
+            "field": "phone",
+            "severity": "info",
+            "code": "MISSING_PHONE",
+            "message": "No direct telephone number was identified.",
+            "suggestion": "Provide a phone number with country or area code for recruiter contact."
+          }
+        ],
+        "auto_fixes_applied": [],
+        "recommendations": [
+          "Use standard '@' and '.' characters for reliable automated ATS ingestion.",
+          "Provide a phone number with country or area code for recruiter contact."
+        ]
+      }
+    },
+    "created_at": "2026-09-12T05:23:41.559257+00:00",
+    "filename": "Adarsh_Singh_SDE_Resume.pdf",
+    "file_path": "data\\resumes\\5c64daf5-7e5a-4136-a01a-818fda4a2a32_Adarsh_Singh_SDE_Resume.pdf",
+    "file_type": "pdf",
+    "webhook_url": null,
+    "validation": {
+      "quality_score": 90,
+      "status": "verified",
+      "passed_checks": 7,
+      "total_checks": 7,
+      "issues": [
+        {
+          "field": "email",
+          "severity": "info",
+          "code": "OBFUSCATED_EMAIL_SANITIZED",
+          "message": "Email contained anti-spam obfuscation and was auto-sanitized to 'anexus5919@gmail.com'.",
+          "suggestion": "Use standard '@' and '.' characters for reliable automated ATS ingestion."
+        },
+        {
+          "field": "phone",
+          "severity": "info",
+          "code": "MISSING_PHONE",
+          "message": "No direct telephone number was identified.",
+          "suggestion": "Provide a phone number with country or area code for recruiter contact."
+        }
+      ],
+      "auto_fixes_applied": [],
+      "recommendations": [
+        "Use standard '@' and '.' characters for reliable automated ATS ingestion.",
+        "Provide a phone number with country or area code for recruiter contact."
+      ]
+    }
+  },
+  "a427f129-5af7-49bf-926d-d57db0dbc6ed": {
+    "job_id": "a427f129-5af7-49bf-926d-d57db0dbc6ed",
+    "status": "completed",
+    "candidate_id": "805df71e-84b4-47b6-8002-e7ae8f9b19f1",
+    "processing_time_ms": 9421,
+    "estimated_seconds": 5,
+    "error": null,
+    "parsed_data": {
+      "name": "Adarsh Singh",
+      "email": "anexus5919@gmail.com",
+      "phone": "+91 93244 49044",
+      "linkedin": "https://linkedin.com/in/adarsh",
+      "location": {
+        "city": "Remote",
+        "country": "",
+        "remote": true
+      },
+      "summary": "Results-driven SDE Intern with proven expertise in Java, Python, TypeScript, ReactJS. Demonstrated track record of delivering scalable applications, clean frontend interfaces, and reliable backend systems.",
+      "years_experience": 0.3,
+      "experience": [
+        {
+          "company": "Sports Reconnect Internship Programme Mumbai",
+          "title": "SDE Intern",
+          "start_date": "Dec 2025",
+          "end_date": "Mar 2026",
+          "description": "- [Github Link | Preview]\n- Accomplished streamlined athlete profile management as measured by reducing manual resume updates by ~70% and improving media\n- load efficiency, by engineering structured MongoDB schemas, a dynamic Next.js 16 frontend, and an optimized Cloudinary-based media\n- pipeline for images and videos."
+        }
+      ],
+      "education": [
+        {
+          "institution": "Vivekanand Education Society\u2019s Institute of Technology",
+          "degree": "BE",
+          "field": "Information Technology June 2024 - May 2028",
+          "start_year": 2024,
+          "end_year": 2028,
+          "gpa": "9.51"
+        }
+      ],
+      "skills": [
+        "Java",
+        "Python",
+        "TypeScript",
+        "ReactJS",
+        "NextJS",
+        "WebGL",
+        "NodeJS",
+        "ExpressJS",
+        "NoSQL",
+        "SQL",
+        "JWT",
+        "Tailwind V4",
+        "Shadcn UI",
+        "GSAP",
+        "Git",
+        "Jenkins",
+        "Apache Ant",
+        "Selenium",
+        "Firebase",
+        "Vercel"
+      ],
+      "certifications": [],
+      "projects": [
+        {
+          "name": "Foodie",
+          "description": "\u25cf Delivered an end-to-end food ordering experience as measured by simulating the complete order lifecycle from placement to delivery across multiple application states, by implementing AI-assisted ordering and real-time order tracking in a Next.js 15 stack. \u25cf Led a 2-member team at StackHack 3.0 (Mercer | Mettl) as measured by successful end-to-end project submission within hackathon timelines, by coordinating feature development, task allocation, and final integration.",
+          "technologies": [
+            "Next.js"
+          ]
+        },
+        {
+          "name": "RoamIQ",
+          "description": "\u25cf Developed an intelligent, end-to-end travel itinerary generator as measured by producing 100% real and verifiable locations across multi-day plans with real-time streamed responses, by building a Next.js 15 application that integrates local Llama 3 models with TomTom and SerpAPI and leverages React Server Components for streaming and a custom reasoning-visualization UI. \u25cf Delivered this project as a technical assignment for the GradGuide Internship by Computrain, measured by meeting functional, accurate, and architectural needs within the evaluation timeline, by independently designing and implementing the complete system. EduSchedulAI Smart India Hackathon 2025 \u25cf Developed a smart academic scheduling system measured by alignment with NEP 2020 guidelines, by implementing constraint-driven, conflict-free schedule generation and secure distribution using Next.js 15, MongoDB, JWT-based authentication, and jsPDF exports. \u25cf Led a 5-member team in Smart India Hackathon 2025, by coordinating problem analysis, task allocation, and end-to-end solution development under competitive timelines. ACTIVITIES AND LEADERSHIP \u25cf Open-source contributor to Sugar Labs (sugarlabs/www.v2) with 2 merged pull requests, delivering production-grade frontend improvements through UI standardization, enhanced user interactions, and maintainer-approved UX features including bento-style layouts, 3D interactions, and media controls. \u25cf Open-source contributor to Cal.com (calcom/cal.com), delivering reviewed and accepted frontend improvements by enhancing in- app focus through modal-based content restructuring and resolving layout and usability issues in line with project contribution standards.",
+          "technologies": [
+            "Next.js",
+            "React",
+            "JWT",
+            "MongoDB",
+            "Leadership"
+          ]
+        }
+      ],
+      "publications": [],
+      "validation": {
+        "quality_score": 95,
+        "status": "verified",
+        "passed_checks": 7,
+        "total_checks": 7,
+        "issues": [
+          {
+            "field": "email",
+            "severity": "info",
+            "code": "OBFUSCATED_EMAIL_SANITIZED",
+            "message": "Email contained anti-spam obfuscation and was auto-sanitized to 'anexus5919@gmail.com'.",
+            "suggestion": "Use standard '@' and '.' characters for reliable automated ATS ingestion."
+          }
+        ],
+        "auto_fixes_applied": [],
+        "recommendations": [
+          "Use standard '@' and '.' characters for reliable automated ATS ingestion."
+        ]
+      }
+    },
+    "created_at": "2026-09-12T05:37:33.097293+00:00",
+    "filename": "Adarsh_Singh_SDE_Resume.pdf",
+    "file_path": "data\\resumes\\a427f129-5af7-49bf-926d-d57db0dbc6ed_Adarsh_Singh_SDE_Resume.pdf",
+    "file_type": "pdf",
+    "webhook_url": null,
+    "validation": {
+      "quality_score": 95,
+      "status": "verified",
+      "passed_checks": 7,
+      "total_checks": 7,
+      "issues": [
+        {
+          "field": "email",
+          "severity": "info",
+          "code": "OBFUSCATED_EMAIL_SANITIZED",
+          "message": "Email contained anti-spam obfuscation and was auto-sanitized to 'anexus5919@gmail.com'.",
+          "suggestion": "Use standard '@' and '.' characters for reliable automated ATS ingestion."
+        }
+      ],
+      "auto_fixes_applied": [],
+      "recommendations": [
+        "Use standard '@' and '.' characters for reliable automated ATS ingestion."
+      ]
+    }
   }
 }

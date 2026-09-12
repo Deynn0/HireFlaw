@@ -72,6 +72,13 @@ async def persist_node(state: AgentState) -> AgentState:
     if isinstance(skills, list) and skills and isinstance(skills[0], dict):
         skills = [s.get("canonical_name") or s.get("raw") for s in skills]
 
+    from app.agents.parser.extraction import calculate_years_experience
+
+    exp_data = parsed.get("experience") or []
+    years_exp = parsed.get("years_experience")
+    if years_exp is None or not isinstance(years_exp, (int, float)):
+        years_exp = calculate_years_experience(exp_data)
+
     cid = uuid.uuid4()
     candidate_record = {
         "id": cid,
@@ -81,10 +88,11 @@ async def persist_node(state: AgentState) -> AgentState:
         "linkedin": parsed.get("linkedin") or "",
         "location": parsed.get("location") or {"city": "Remote", "country": "", "remote": True},
         "summary": parsed.get("summary") or "Parsed candidate resume profile.",
-        "years_experience": float(len(parsed.get("experience", [])) * 1.5) if parsed.get("experience") else 1.0,
+        "years_experience": years_exp,
         "skills": skills,
-        "experience": parsed.get("experience", []),
+        "experience": exp_data,
         "education": parsed.get("education", []),
+        "projects": parsed.get("projects", []),
         "validation": parsed.get("validation") or {},
     }
     store.add_candidate(candidate_record)

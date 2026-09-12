@@ -3,7 +3,7 @@
 from functools import lru_cache
 from typing import List
 
-from pydantic import Field
+from pydantic import AliasChoices, Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -34,7 +34,10 @@ class Settings(BaseSettings):
     CHROMA_COLLECTION_JOBS: str = "jobs"
 
     # LLM
-    OPENAI_API_KEY: str = Field(default="", alias="OPENAI_API_KEY")
+    OPENAI_API_KEY: str = Field(
+        default="",
+        validation_alias=AliasChoices("OPENAI_API_KEY", "OPEN_API_KEY"),
+    )
     OPENAI_MODEL: str = "gpt-4o"
     OPENAI_TEMPERATURE: float = 0.0
 
