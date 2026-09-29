@@ -105,7 +105,7 @@ export default function Dashboard() {
               <span className="action-icon">⬡</span>
               <div className="action-text">
                 <strong>Job Matching</strong>
-                <span>Calculate candidate fit scores</span>
+                <span>Semantic candidate-job matching</span>
               </div>
               <span className="action-arrow">→</span>
             </Link>

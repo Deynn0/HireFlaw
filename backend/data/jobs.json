@@ -1102,5 +1102,97 @@
         "Use standard '@' and '.' characters for reliable automated ATS ingestion."
       ]
     }
+  },
+  "f898763a-e3b2-4d2d-9094-7ae2c2c6c417": {
+    "job_id": "f898763a-e3b2-4d2d-9094-7ae2c2c6c417",
+    "status": "completed",
+    "candidate_id": "7a069729-c51e-48ff-a2e6-ab20a00c29c6",
+    "processing_time_ms": 11099,
+    "estimated_seconds": 5,
+    "error": null,
+    "parsed_data": {
+      "name": "Adarsh Singh",
+      "email": "anexus5919@gmail.com",
+      "phone": "+91 93244 49044",
+      "linkedin": "https://linkedin.com/in/adarsh",
+      "location": {
+        "city": "Remote",
+        "country": "",
+        "remote": true
+      },
+      "summary": "Results-driven SDE Intern with proven expertise in Java, Python, TypeScript, ReactJS. Demonstrated track record of delivering scalable applications, clean frontend interfaces, and reliable backend systems.",
+      "years_experience": 0.3,
+      "experience": [
+        {
+          "company": "Sports Reconnect Internship Programme Mumbai",
+          "title": "SDE Intern",
+          "start_date": "Dec 2025",
+          "end_date": "Mar 2026",
+          "description": "- (cid:127) Accomplished streamlined athlete profile management as measured by reducing manual resume updates by ~70% and\n- improving media load efficiency, by engineering structured MongoDB schemas, a dynamic Next.js 16 frontend, and an optimized\n- Cloudinary-based media pipeline for images and videos.\n- ACTIVITIES AND LEADERSHIP\n- (cid:127) Open-source contributor to Sugar Labs (sugarlabs/www.v2) with 2 merged pull requests, delivering production-grade frontend\n- improvements through UI standardization, enhanced user interactions, and maintainer-approved UX features including bento-style\n- layouts, 3D interactions, and media controls.\n- (cid:127) Open-source contributor to Cal.com (calcom/cal.com), delivering reviewed and accepted frontend improvements by enhancing\n- in-app focus through modal-based content restructuring and resolving layout and usability issues in line with project contribution\n- standards."
+        }
+      ],
+      "education": [
+        {
+          "institution": "Vivekanand Education Society's Institute of Technology",
+          "degree": "BE",
+          "field": "Information Technology June 2024 - May 2028",
+          "start_year": 2024,
+          "end_year": 2028,
+          "gpa": "9.51"
+        }
+      ],
+      "skills": [
+        "Java",
+        "Python",
+        "TypeScript",
+        "ReactJS",
+        "NextJS",
+        "WebGL",
+        "NodeJS",
+        "ExpressJS",
+        "NoSQL",
+        "SQL",
+        "JWT",
+        "Tailwind V4",
+        "Shadcn UI",
+        "GSAP",
+        "Git",
+        "Jenkins",
+        "Apache Ant",
+        "Selenium",
+        "Firebase",
+        "Vercel"
+      ],
+      "certifications": [],
+      "projects": [],
+      "publications": [],
+      "validation": {
+        "quality_score": 100,
+        "status": "verified",
+        "passed_checks": 7,
+        "total_checks": 7,
+        "issues": [],
+        "auto_fixes_applied": [],
+        "recommendations": [
+          "Resume layout is well-structured and optimized for automated ATS systems."
+        ]
+      }
+    },
+    "created_at": "2026-09-29T04:24:54.256017+00:00",
+    "filename": "Adarsh_Singh_SDE_Resume (1).pdf",
+    "file_path": "data\\resumes\\f898763a-e3b2-4d2d-9094-7ae2c2c6c417_Adarsh_Singh_SDE_Resume (1).pdf",
+    "file_type": "pdf",
+    "webhook_url": null,
+    "validation": {
+      "quality_score": 100,
+      "status": "verified",
+      "passed_checks": 7,
+      "total_checks": 7,
+      "issues": [],
+      "auto_fixes_applied": [],
+      "recommendations": [
+        "Resume layout is well-structured and optimized for automated ATS systems."
+      ]
+    }
   }
 }

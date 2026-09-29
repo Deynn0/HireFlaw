@@ -24,25 +24,56 @@ async def list_parse_jobs(
     res = []
     for j in reversed(jobs):
         cid = None
+        cand_name = j.get("candidate_name")
         if j.get("candidate_id"):
             try:
                 cid = uuid.UUID(str(j["candidate_id"]))
+                if not cand_name:
+                    cand = store.get_candidate(str(cid))
+                    if cand:
+                        cand_name = cand.get("name")
             except Exception:
                 cid = None
+        
+        parsed_data = j.get("parsed_data")
+        if not cand_name and isinstance(parsed_data, dict):
+            cand_name = parsed_data.get("name")
+
         try:
             jid = uuid.UUID(str(j["job_id"]))
         except Exception:
             jid = uuid.uuid4()
+
+        validation = j.get("validation") or (parsed_data.get("validation") if isinstance(parsed_data, dict) else None)
+
         res.append(ParseJobResponse(
             job_id=jid,
             status=j.get("status", "queued"),
             candidate_id=cid,
+            candidate_name=cand_name,
+            filename=j.get("filename"),
+            file_type=j.get("file_type"),
+            created_at=j.get("created_at"),
             processing_time_ms=j.get("processing_time_ms"),
             estimated_seconds=j.get("estimated_seconds"),
             error=j.get("error"),
-            parsed_data=j.get("parsed_data"),
+            parsed_data=parsed_data,
+            validation=validation,
         ))
     return res
+
+
+@router.delete("/{job_id}", status_code=status.HTTP_204_NO_CONTENT)
+async def delete_parse_job(
+    job_id: uuid.UUID,
+    _: str = Depends(verify_api_key),
+):
+    """Delete or cancel a parsing job from history."""
+    key = str(job_id)
+    if key in store._jobs:
+        del store._jobs[key]
+        store._save()
+    return None
 
 
 

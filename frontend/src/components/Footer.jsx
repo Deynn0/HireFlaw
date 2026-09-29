@@ -25,7 +25,7 @@ export default function Footer() {
             <ul className="clerk-footer-links">
               <li><Link to="/">Dashboard</Link></li>
               <li><Link to="/upload">Upload Resume</Link></li>
-              <li><Link to="/candidates">Candidates Directory</Link></li>
+              <li><Link to="/candidates">Candidates</Link></li>
               <li><Link to="/matching">Job Matching</Link></li>
             </ul>
           </div>
@@ -34,7 +34,6 @@ export default function Footer() {
           <div className="clerk-footer-col">
             <div className="clerk-footer-heading">Resources</div>
             <ul className="clerk-footer-links">
-              <li><Link to="/skills">Skill Taxonomy</Link></li>
               <li><Link to="/jobs">Processing Pipeline</Link></li>
               <li><a href="#api" onClick={(e) => e.preventDefault()}>API Documentation</a></li>
               <li><a href="#status" onClick={(e) => e.preventDefault()}>System Status</a></li>

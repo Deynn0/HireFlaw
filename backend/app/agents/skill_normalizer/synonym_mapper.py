@@ -8,9 +8,32 @@ from rapidfuzz import fuzz, process
 class SynonymMapper:
     """Multi-strategy skill matching: exact → alias → fuzzy → embedding."""
 
-    def __init__(self) -> None:
-        # Loaded lazily from DB / cache in production
+    def __init__(self, auto_load: bool = False) -> None:
         self._alias_index: Dict[str, Dict] = {}
+        if auto_load:
+            self.load_taxonomy()
+
+    def load_taxonomy(self) -> None:
+        """Populate alias index from the canonical taxonomy service."""
+        try:
+            from app.services.taxonomy_service import TaxonomyService
+            skills = TaxonomyService.load_skills()
+            for s in skills:
+                name = s.get("name", "")
+                sid = s.get("id")
+                node_info = {
+                    "skill_id": sid,
+                    "canonical_name": name,
+                    "category": s.get("category"),
+                    "domain": s.get("domain"),
+                }
+                self._alias_index[name.lower().strip()] = node_info
+                for a in s.get("aliases", []):
+                    clean_a = str(a).lower().strip()
+                    if clean_a:
+                        self._alias_index[clean_a] = node_info
+        except Exception:
+            pass
 
     async def map(self, raw_skill: str) -> Optional[Dict]:
         """Return best taxonomy match or None if confidence < threshold."""

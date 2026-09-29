@@ -63,7 +63,7 @@ export default function Candidates() {
         <div className="talent-header-left">
           <div className="talent-header-badge">
             <Users size={14} />
-            <span>Talent Pool Directory</span>
+            <span>Candidate Pool</span>
           </div>
           <h1 className="talent-page-title">Candidates</h1>
           <p className="talent-page-subtitle">

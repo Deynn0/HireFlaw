@@ -119,10 +119,18 @@ class ResumeService:
         parsed_data = job_data.get("parsed_data")
         validation = job_data.get("validation") or (parsed_data.get("validation") if isinstance(parsed_data, dict) else None)
 
+        cand_name = job_data.get("candidate_name")
+        if not cand_name and isinstance(parsed_data, dict):
+            cand_name = parsed_data.get("name")
+
         return ParseJobResponse(
             job_id=job_id,
             status=job_data.get("status", "processing"),
             candidate_id=cid,
+            candidate_name=cand_name,
+            filename=job_data.get("filename"),
+            file_type=job_data.get("file_type"),
+            created_at=job_data.get("created_at"),
             processing_time_ms=job_data.get("processing_time_ms"),
             estimated_seconds=job_data.get("estimated_seconds"),
             error=job_data.get("error"),

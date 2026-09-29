@@ -11,6 +11,10 @@ class ParseJobResponse(BaseModel):
     job_id: uuid.UUID
     status: str
     candidate_id: Optional[uuid.UUID] = None
+    candidate_name: Optional[str] = None
+    filename: Optional[str] = None
+    file_type: Optional[str] = None
+    created_at: Optional[str] = None
     processing_time_ms: Optional[int] = None
     estimated_seconds: Optional[int] = None
     error: Optional[str] = None

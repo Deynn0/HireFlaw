@@ -1,1 +1,77 @@
-{}
+{
+  "ef7d6cbc-0bdc-4693-a3ba-8ee64053bb6a": {
+    "job_id": "ef7d6cbc-0bdc-4693-a3ba-8ee64053bb6a",
+    "status": "completed",
+    "candidate_id": "a1111111-1111-1111-1111-111111111111",
+    "candidate_name": "Sarah Chen",
+    "filename": "sarah_chen_lead_fullstack.pdf",
+    "file_type": "pdf",
+    "processing_time_ms": 1420,
+    "estimated_seconds": 5,
+    "created_at": "2026-09-28T14:32:00Z",
+    "error": null,
+    "parsed_data": {
+      "name": "Sarah Chen",
+      "email": "sarah.chen@example.com",
+      "phone": "+1 (415) 892-4321",
+      "skills": ["Python", "FastAPI", "React", "TypeScript", "PostgreSQL", "Docker", "Redis"],
+      "years_experience": 6.5,
+      "location": {"city": "San Francisco", "country": "United States", "remote": true}
+    },
+    "validation": {
+      "overall_score": 96,
+      "ocr_confidence": 98.4,
+      "entity_completeness": 95.0
+    }
+  },
+  "e1e67ee9-b7bc-4c97-84ab-6427c91e11ee": {
+    "job_id": "e1e67ee9-b7bc-4c97-84ab-6427c91e11ee",
+    "status": "completed",
+    "candidate_id": "b2222222-2222-2222-2222-222222222222",
+    "candidate_name": "Marcus Vance",
+    "filename": "marcus_vance_staff_devops.docx",
+    "file_type": "docx",
+    "processing_time_ms": 1150,
+    "estimated_seconds": 5,
+    "created_at": "2026-09-28T16:15:20Z",
+    "error": null,
+    "parsed_data": {
+      "name": "Marcus Vance",
+      "email": "marcus.vance@example.com",
+      "phone": "+1 (206) 555-0192",
+      "skills": ["Kubernetes", "AWS", "Terraform", "Docker", "CI/CD", "Prometheus"],
+      "years_experience": 7.0,
+      "location": {"city": "Seattle", "country": "United States", "remote": true}
+    },
+    "validation": {
+      "overall_score": 94,
+      "ocr_confidence": 96.2,
+      "entity_completeness": 92.5
+    }
+  },
+  "f2c99b81-d41a-4788-b223-31f08832a101": {
+    "job_id": "f2c99b81-d41a-4788-b223-31f08832a101",
+    "status": "completed",
+    "candidate_id": "c3333333-3333-3333-3333-333333333333",
+    "candidate_name": "Elena Rostova",
+    "filename": "elena_rostova_ai_engineer.pdf",
+    "file_type": "pdf",
+    "processing_time_ms": 1840,
+    "estimated_seconds": 5,
+    "created_at": "2026-09-29T08:10:15Z",
+    "error": null,
+    "parsed_data": {
+      "name": "Elena Rostova",
+      "email": "elena.rostova@example.com",
+      "phone": "+1 (617) 555-0144",
+      "skills": ["PyTorch", "Transformers", "LangChain", "Vector DBs", "Python", "FastAPI"],
+      "years_experience": 5.0,
+      "location": {"city": "Boston", "country": "United States", "remote": false}
+    },
+    "validation": {
+      "overall_score": 98,
+      "ocr_confidence": 99.1,
+      "entity_completeness": 97.0
+    }
+  }
+}

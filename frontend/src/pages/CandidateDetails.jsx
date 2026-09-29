@@ -35,7 +35,7 @@ export default function CandidateDetails() {
           <h3>Candidate Profile Not Found</h3>
           <p>We couldn't retrieve profile details for this candidate ID.</p>
           <Link to="/candidates" className="btn-clerk-primary" style={{ marginTop: '1rem' }}>
-            <ArrowLeft size={16} /> Back to Talent Directory
+            <ArrowLeft size={16} /> Back to Candidates
           </Link>
         </div>
       </div>

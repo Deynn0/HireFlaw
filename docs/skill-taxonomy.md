@@ -1,44 +1,63 @@
-# Skill Taxonomy
+# Skill Taxonomy & Knowledge Graph
 
-## Structure
+## Architecture & Hierarchy
 
-The taxonomy follows a 3-level hierarchy aligned with ESCO and O*NET:
+The taxonomy follows a standardized 3-level hierarchy aligned with European ESCO and US O*NET frameworks:
 
 ```
-Level 0: Domain          (e.g., "Software Engineering")
-Level 1: Subdomain       (e.g., "Backend Development")
-Level 2: Skill           (e.g., "Python", "FastAPI", "asyncio")
+Level 0: Domain          (e.g., "Software Engineering", "Cloud & DevOps", "Data Science & AI")
+Level 1: Subdomain       (e.g., "Backend Development", "Generative AI & LLMs", "Containers & Orchestration")
+Level 2: Skill Node      (e.g., "Python", "FastAPI", "Kubernetes", "LangChain")
 ```
 
-Each skill node contains:
-- `id`: UUID
-- `name`: Canonical name
-- `taxonomy_id`: External ID (ESCO URI or O*NET code)
-- `aliases`: List of known synonyms
-- `parent_id`: Reference to parent node
-- `embedding`: Dense vector representation
+### Node Schema
+Each canonical skill node in the knowledge graph contains:
+- `id`: Stable UUID
+- `name`: Official canonical name (e.g. "Kubernetes")
+- `taxonomy_id`: Standard classification identifier (e.g. `esco:S0031`)
+- `domain`: Level-0 domain
+- `category`: Level-1 subdomain
+- `aliases`: Curated list of synonyms, acronyms, and variants (e.g. `["k8s", "kube", "kubernetes cluster"]`)
+- `description`: 1-sentence technical definition of competency
 
 ---
 
-## Synonym Mapping
+## Domains & Subdomains
 
-Matching strategy (in order):
-
-1. **Exact match** on canonical name (case-insensitive)
-2. **Alias lookup** in `aliases[]`
-3. **Fuzzy match** (Levenshtein distance ≤ 2)
-4. **Embedding similarity** (cosine > 0.85)
-5. **LLM disambiguation** for ambiguous cases
+| Domain | Key Subdomains | Sample Canonical Skills |
+|--------|----------------|--------------------------|
+| **Software Engineering** | Backend, Frontend, Mobile, Distributed Systems | Python, Java, Go, Rust, FastAPI, React, Next.js, Flutter, gRPC, Kafka |
+| **Cloud & DevOps** | Cloud Platforms, Containers, IaC, CI/CD, Observability | AWS, Azure, GCP, Docker, Kubernetes, Terraform, GitHub Actions, Prometheus |
+| **Data Science & AI** | ML/DL, Generative AI & LLMs, Data Engineering, Analytics | PyTorch, TensorFlow, LangChain, RAG, Spark, Airflow, dbt, SQL, Snowflake |
+| **Databases & Storage** | Relational, NoSQL, Cache, Search & Vector DBs | PostgreSQL, MySQL, MongoDB, DynamoDB, Redis, Elasticsearch, ChromaDB |
+| **Cybersecurity & Identity** | AppSec, IAM, Security Engineering | OWASP, Penetration Testing, OAuth 2.0, OpenID Connect, JWT |
+| **Architecture & QA** | System Design, Testing & QA, Methodologies | System Design, DDD, Event-Driven Architecture, PyTest, Jest, Git, Agile |
 
 ---
 
-## Emerging Skill Detection
+## Normalization & Matching Pipeline
 
-Skills that cannot be matched to any taxonomy node at confidence > 0.70 are flagged as **emerging skills**:
+When candidate resumes or job postings are ingested, raw skill phrases are matched in order:
 
-- Stored in a staging table for human review
-- Auto-promoted after 50+ candidate occurrences
-- Sent to `emerging_skill_detector.py` for periodic batch promotion
+1. **Exact Canonical Match**: Case-insensitive match on canonical names (confidence = 1.0).
+2. **Alias Dictionary Lookup**: Fast hash lookup against 230+ pre-indexed aliases (confidence = 0.98).
+3. **Fuzzy Token Ratio**: RapidFuzz token sort ratio (threshold ≥ 75, confidence = 0.75 - 0.95).
+4. **Vector Embedding Cosine Similarity**: Sentence-transformer dense vector search (threshold > 0.85).
+5. **Emerging Skill Interception**: Terms below confidence threshold are flagged into the staging queue.
+
+---
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| `GET` | `/api/v1/skills` | List canonical skills with pagination, search, domain & category filtering |
+| `GET` | `/api/v1/skills/hierarchy` | Full 3-level nested hierarchy tree (Domain → Subdomain → Skills) |
+| `GET` | `/api/v1/skills/stats` | High-level metrics: total skills, domains, categories, aliases, ESCO coverage % |
+| `POST` | `/api/v1/skills/match` | Real-time normalization sandbox (strategy, canonical node, confidence score) |
+| `GET` | `/api/v1/skills/emerging` | Staged queue of unmapped/emerging competencies from resume parser |
+| `POST` | `/api/v1/skills/emerging/approve` | Promote an emerging skill into active canonical taxonomy |
+| `GET` | `/api/v1/skills/{skill_id}` | Retrieve individual skill node details and taxonomy metadata |
 
 ---
 
@@ -46,13 +65,13 @@ Skills that cannot be matched to any taxonomy node at confidence > 0.70 are flag
 
 | File | Description |
 |------|-------------|
-| `data/taxonomy/skills.json` | Flat list of all skill nodes |
-| `data/taxonomy/skill_hierarchy.json` | Parent-child edge list |
+| `data/taxonomy/skills.json` | 96+ canonical skill nodes with ESCO IDs and aliases |
+| `data/taxonomy/skill_hierarchy.json` | 3-level domain and subdomain graph edge structure |
 
 ---
 
-## Seeding
+## Seeding Database
 
 ```bash
-make seed   # runs scripts/seed_skills.py
+python backend/scripts/seed_skills.py
 ```

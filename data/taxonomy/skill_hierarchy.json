@@ -1,13 +1,154 @@
-﻿{
+{
   "Software Engineering": {
-    "Backend Development": ["Python", "Java", "Go", "FastAPI", "Django"],
-    "Frontend Development": ["JavaScript", "TypeScript", "React"],
-    "DevOps": ["Docker", "Kubernetes", "Linux", "Git"],
-    "Databases": ["PostgreSQL", "MySQL", "Redis"],
-    "Cloud": ["AWS", "GCP", "Azure"]
+    "Backend Development": [
+      "Python",
+      "Java",
+      "Go",
+      "Rust",
+      "C#",
+      "C++",
+      "Node.js",
+      "FastAPI",
+      "Django",
+      "Spring Boot",
+      "Express.js",
+      "Ruby on Rails",
+      "PHP"
+    ],
+    "Frontend Development": [
+      "JavaScript",
+      "TypeScript",
+      "React",
+      "Next.js",
+      "Vue.js",
+      "Angular",
+      "Svelte",
+      "Tailwind CSS",
+      "HTML5",
+      "CSS3",
+      "Redux"
+    ],
+    "Mobile Development": [
+      "React Native",
+      "Flutter",
+      "Swift",
+      "Kotlin"
+    ],
+    "Distributed Systems & APIs": [
+      "REST APIs",
+      "GraphQL",
+      "gRPC",
+      "Apache Kafka",
+      "RabbitMQ",
+      "Microservices"
+    ]
   },
-  "Data Science": {
-    "Machine Learning": ["PyTorch", "TensorFlow", "LangChain"],
-    "Languages": ["Python", "Rust"]
+  "Cloud & DevOps": {
+    "Cloud Platforms": [
+      "AWS",
+      "Google Cloud Platform",
+      "Microsoft Azure"
+    ],
+    "Containers & Orchestration": [
+      "Docker",
+      "Kubernetes",
+      "Helm",
+      "Docker Compose"
+    ],
+    "Infrastructure as Code (IaC)": [
+      "Terraform",
+      "Ansible",
+      "CloudFormation"
+    ],
+    "CI/CD & Automation": [
+      "GitHub Actions",
+      "GitLab CI",
+      "Jenkins"
+    ],
+    "Observability & Reliability": [
+      "Prometheus",
+      "Grafana",
+      "Datadog",
+      "OpenTelemetry"
+    ]
+  },
+  "Data Science & AI": {
+    "Machine Learning & Deep Learning": [
+      "PyTorch",
+      "TensorFlow",
+      "Scikit-Learn",
+      "Hugging Face",
+      "OpenCV"
+    ],
+    "Generative AI & LLMs": [
+      "LangChain",
+      "LlamaIndex",
+      "Retrieval-Augmented Generation",
+      "Prompt Engineering"
+    ],
+    "Data Engineering & Big Data": [
+      "Apache Spark",
+      "Apache Airflow",
+      "dbt",
+      "Pandas",
+      "NumPy"
+    ],
+    "Data Analytics & BI": [
+      "SQL",
+      "Tableau",
+      "Power BI",
+      "Snowflake"
+    ]
+  },
+  "Databases & Storage": {
+    "Relational Databases": [
+      "PostgreSQL",
+      "MySQL",
+      "SQLite",
+      "Microsoft SQL Server"
+    ],
+    "NoSQL & Document Databases": [
+      "MongoDB",
+      "Cassandra",
+      "DynamoDB"
+    ],
+    "In-Memory & Caching": [
+      "Redis"
+    ],
+    "Search & Vector Databases": [
+      "Elasticsearch",
+      "Pinecone",
+      "ChromaDB"
+    ]
+  },
+  "Cybersecurity & Identity": {
+    "Application & Network Security": [
+      "OWASP",
+      "Penetration Testing",
+      "Cryptography"
+    ],
+    "Identity & Access Management": [
+      "OAuth 2.0",
+      "OpenID Connect",
+      "JWT"
+    ]
+  },
+  "Architecture, Testing & Quality": {
+    "Software Architecture": [
+      "System Design",
+      "Domain-Driven Design",
+      "Event-Driven Architecture"
+    ],
+    "Testing & QA": [
+      "PyTest",
+      "Jest",
+      "Cypress",
+      "Playwright"
+    ],
+    "Tools & Methodologies": [
+      "Git",
+      "Linux",
+      "Agile & Scrum"
+    ]
   }
 }

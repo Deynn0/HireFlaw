@@ -182,7 +182,7 @@ export default function JobMatching() {
       {/* ── Top Header ────────────────────────────────────────── */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '1rem' }}>
         <Link to="/candidates" className="btn-clerk-secondary">
-          <ArrowLeft size={16} /> Talent Directory
+          <ArrowLeft size={16} /> Candidates
         </Link>
         {currentCandidate && (
           <Link to={`/candidates/${currentCandidate.id}`} className="btn-clerk-secondary">

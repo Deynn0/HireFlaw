@@ -6,57 +6,28 @@ import { useAuth } from '../context/AuthContext';
 const NAV_ITEMS = [
   {
     key: 'dashboard',
-    label: 'DashBoard',
+    label: 'Dashboard',
     path: '/',
-    children: [
-      { label: 'Overview', path: '/' },
-      { label: 'Metrics & Stats', path: '/' },
-    ],
   },
   {
     key: 'upload',
-    label: 'uploadResume',
+    label: 'Upload Resume',
     path: '/upload',
-    children: [
-      { label: 'Upload New Resume', path: '/upload' },
-      { label: 'Batch Processing', path: '/upload' },
-    ],
   },
   {
     key: 'candidates',
-    label: 'candidates',
+    label: 'Candidates',
     path: '/candidates',
-    children: [
-      { label: 'Candidate Directory', path: '/candidates' },
-      { label: 'Talent Pipeline', path: '/candidates' },
-    ],
   },
   {
     key: 'matching',
-    label: 'jobMatching',
+    label: 'Job Matching',
     path: '/matching',
-    children: [
-      { label: 'Match Resumes to Jobs', path: '/matching' },
-      { label: 'Fit Score Engine', path: '/matching' },
-    ],
-  },
-  {
-    key: 'skills',
-    label: 'skill Taxonomy',
-    path: '/skills',
-    children: [
-      { label: 'Taxonomy Hierarchy', path: '/skills' },
-      { label: 'Skill Normalization', path: '/skills' },
-    ],
   },
   {
     key: 'jobs',
-    label: 'processing jobs',
+    label: 'Processing Jobs',
     path: '/jobs',
-    children: [
-      { label: 'Active Pipeline Jobs', path: '/jobs' },
-      { label: 'Parsing Logs & History', path: '/jobs' },
-    ],
   },
 ];
 
@@ -126,39 +97,49 @@ export default function Navbar() {
             <nav className="clerk-nav" aria-label="Main Navigation">
               {NAV_ITEMS.map((item) => {
                 const isActive = location.pathname === item.path;
-                const isOpen = openDropdown === item.key;
+                const hasChildren = Boolean(item.children && item.children.length > 0);
+                const isOpen = hasChildren && openDropdown === item.key;
 
                 return (
                   <div 
                     key={item.key} 
                     className="clerk-nav-item"
-                    onMouseEnter={() => setOpenDropdown(item.key)}
-                    onMouseLeave={() => setOpenDropdown(null)}
+                    onMouseEnter={() => hasChildren && setOpenDropdown(item.key)}
+                    onMouseLeave={() => hasChildren && setOpenDropdown(null)}
                   >
-                    <button
-                      type="button"
-                      className={`clerk-nav-btn ${isActive ? 'active' : ''}`}
-                      onClick={() => handleDropdownToggle(item.key)}
-                      aria-expanded={isOpen}
-                    >
-                      <Link to={item.path} className="clerk-nav-link" onClick={(e) => e.stopPropagation()}>
+                    {hasChildren ? (
+                      <button
+                        type="button"
+                        className={`clerk-nav-btn ${isActive ? 'active' : ''}`}
+                        onClick={() => handleDropdownToggle(item.key)}
+                        aria-expanded={isOpen}
+                      >
+                        <Link to={item.path} className="clerk-nav-link" onClick={(e) => e.stopPropagation()}>
+                          {item.label}
+                        </Link>
+                        <svg
+                          aria-hidden="true"
+                          viewBox="0 0 8 4"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          className={`clerk-chevron ${isOpen ? 'rotate' : ''}`}
+                        >
+                          <path d="M 7.04 0.604 L 4.537 3.107 C 4.240 3.404 3.759 3.404 3.463 3.107 L 0.96 0.604" />
+                        </svg>
+                      </button>
+                    ) : (
+                      <Link
+                        to={item.path}
+                        className={`clerk-nav-btn clerk-nav-link ${isActive ? 'active' : ''}`}
+                      >
                         {item.label}
                       </Link>
-                      <svg
-                        aria-hidden="true"
-                        viewBox="0 0 8 4"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className={`clerk-chevron ${isOpen ? 'rotate' : ''}`}
-                      >
-                        <path d="M 7.04 0.604 L 4.537 3.107 C 4.240 3.404 3.759 3.404 3.463 3.107 L 0.96 0.604" />
-                      </svg>
-                    </button>
+                    )}
 
-                    {isOpen && (
+                    {isOpen && item.children && (
                       <div className="clerk-dropdown-panel">
                         <div className="clerk-dropdown-inner">
                           {item.children.map((child, idx) => (

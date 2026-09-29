@@ -16,7 +16,7 @@ class SkillAgent(BaseAgent):
 
     def __init__(self, context: AgentContext) -> None:
         super().__init__(context)
-        self._mapper = SynonymMapper()
+        self._mapper = SynonymMapper(auto_load=True)
         self._hierarchy = HierarchyInference()
         self._proficiency = ProficiencyEstimator()
         self._emerging = EmergingSkillDetector()

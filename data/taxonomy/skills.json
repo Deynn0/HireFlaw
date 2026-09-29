@@ -1,24 +1,1198 @@
-﻿[
-  {"name": "Python", "taxonomy_id": "esco:S0001", "category": "Programming Languages", "aliases": ["python3", "py"]},
-  {"name": "JavaScript", "taxonomy_id": "esco:S0002", "category": "Programming Languages", "aliases": ["js", "ecmascript"]},
-  {"name": "TypeScript", "taxonomy_id": "esco:S0003", "category": "Programming Languages", "aliases": ["ts"]},
-  {"name": "Java", "taxonomy_id": "esco:S0004", "category": "Programming Languages", "aliases": []},
-  {"name": "Go", "taxonomy_id": "esco:S0005", "category": "Programming Languages", "aliases": ["golang"]},
-  {"name": "Rust", "taxonomy_id": "esco:S0006", "category": "Programming Languages", "aliases": []},
-  {"name": "FastAPI", "taxonomy_id": "esco:S0010", "category": "Web Frameworks", "aliases": ["fast api"]},
-  {"name": "Django", "taxonomy_id": "esco:S0011", "category": "Web Frameworks", "aliases": []},
-  {"name": "React", "taxonomy_id": "esco:S0012", "category": "Frontend Frameworks", "aliases": ["reactjs", "react.js"]},
-  {"name": "PostgreSQL", "taxonomy_id": "esco:S0020", "category": "Databases", "aliases": ["postgres", "pg"]},
-  {"name": "MySQL", "taxonomy_id": "esco:S0021", "category": "Databases", "aliases": []},
-  {"name": "Redis", "taxonomy_id": "esco:S0022", "category": "Databases", "aliases": []},
-  {"name": "Docker", "taxonomy_id": "esco:S0030", "category": "DevOps", "aliases": []},
-  {"name": "Kubernetes", "taxonomy_id": "esco:S0031", "category": "DevOps", "aliases": ["k8s"]},
-  {"name": "PyTorch", "taxonomy_id": "esco:S0040", "category": "Machine Learning", "aliases": ["pytorch"]},
-  {"name": "TensorFlow", "taxonomy_id": "esco:S0041", "category": "Machine Learning", "aliases": ["tf"]},
-  {"name": "LangChain", "taxonomy_id": "esco:S0042", "category": "Machine Learning", "aliases": []},
-  {"name": "Git", "taxonomy_id": "esco:S0050", "category": "Tools", "aliases": ["github", "gitlab"]},
-  {"name": "Linux", "taxonomy_id": "esco:S0051", "category": "Tools", "aliases": ["unix", "bash"]},
-  {"name": "AWS", "taxonomy_id": "esco:S0060", "category": "Cloud", "aliases": ["amazon web services"]},
-  {"name": "GCP", "taxonomy_id": "esco:S0061", "category": "Cloud", "aliases": ["google cloud platform"]},
-  {"name": "Azure", "taxonomy_id": "esco:S0062", "category": "Cloud", "aliases": ["microsoft azure"]}
+[
+  {
+    "id": "519d445f-4ef7-5d94-8c8a-afc9409bdf5e",
+    "name": "Python",
+    "taxonomy_id": "esco:S0001",
+    "domain": "Software Engineering",
+    "category": "Backend Development",
+    "aliases": [
+      "python3",
+      "py",
+      "cpython"
+    ],
+    "description": "High-level, interpreted programming language widely used in backend, data science, and scripting."
+  },
+  {
+    "id": "957300a1-c059-5d07-ac0a-4af97bdce943",
+    "name": "Java",
+    "taxonomy_id": "esco:S0004",
+    "domain": "Software Engineering",
+    "category": "Backend Development",
+    "aliases": [
+      "java8",
+      "java11",
+      "java17",
+      "java21",
+      "jvm"
+    ],
+    "description": "Object-oriented, class-based programming language for enterprise backend systems."
+  },
+  {
+    "id": "d571d713-b1a6-5af0-864a-38076f664ce2",
+    "name": "Go",
+    "taxonomy_id": "esco:S0005",
+    "domain": "Software Engineering",
+    "category": "Backend Development",
+    "aliases": [
+      "golang",
+      "go-lang"
+    ],
+    "description": "Statically typed, compiled language developed by Google known for concurrency and simplicity."
+  },
+  {
+    "id": "88caaa0a-09a9-54e3-8a21-50536592a946",
+    "name": "Rust",
+    "taxonomy_id": "esco:S0006",
+    "domain": "Software Engineering",
+    "category": "Backend Development",
+    "aliases": [
+      "rust-lang"
+    ],
+    "description": "Systems programming language focused on memory safety, concurrency, and zero-cost abstractions."
+  },
+  {
+    "id": "f8d28c4b-d180-51df-abce-d845fcf5ddc8",
+    "name": "C#",
+    "taxonomy_id": "esco:S0007",
+    "domain": "Software Engineering",
+    "category": "Backend Development",
+    "aliases": [
+      "csharp",
+      "c-sharp",
+      ".net c#"
+    ],
+    "description": "Modern object-oriented language developed by Microsoft for the .NET ecosystem."
+  },
+  {
+    "id": "ed482684-2289-5c08-8b6d-f776732fa964",
+    "name": "C++",
+    "taxonomy_id": "esco:S0008",
+    "domain": "Software Engineering",
+    "category": "Backend Development",
+    "aliases": [
+      "cpp",
+      "cplusplus",
+      "c/c++"
+    ],
+    "description": "High-performance general-purpose systems programming language with low-level memory control."
+  },
+  {
+    "id": "ab86abd2-46f9-5ee8-8dfa-ba09de1fe239",
+    "name": "Node.js",
+    "taxonomy_id": "esco:S0009",
+    "domain": "Software Engineering",
+    "category": "Backend Development",
+    "aliases": [
+      "node",
+      "nodejs",
+      "server-side javascript"
+    ],
+    "description": "Asynchronous event-driven JavaScript runtime built on Chrome's V8 engine."
+  },
+  {
+    "id": "aa906f67-4727-52da-a564-7a6924dc1dd1",
+    "name": "FastAPI",
+    "taxonomy_id": "esco:S0010",
+    "domain": "Software Engineering",
+    "category": "Backend Development",
+    "aliases": [
+      "fast api",
+      "fastapi framework"
+    ],
+    "description": "Modern, high-performance web framework for building APIs with Python and async/await."
+  },
+  {
+    "id": "f850e95e-1740-56d9-a4ef-e7151bf4d3bd",
+    "name": "Django",
+    "taxonomy_id": "esco:S0011",
+    "domain": "Software Engineering",
+    "category": "Backend Development",
+    "aliases": [
+      "django framework",
+      "django rest framework",
+      "drf"
+    ],
+    "description": "High-level Python web framework that encourages rapid development and clean design."
+  },
+  {
+    "id": "39b22859-1694-5f24-8083-7a7f92bd341a",
+    "name": "Spring Boot",
+    "taxonomy_id": "esco:S0013",
+    "domain": "Software Engineering",
+    "category": "Backend Development",
+    "aliases": [
+      "springboot",
+      "spring-boot",
+      "spring framework"
+    ],
+    "description": "Convention-over-configuration Java framework for building microservices and web apps."
+  },
+  {
+    "id": "895c57ec-e007-56bb-958d-117b3477d231",
+    "name": "Express.js",
+    "taxonomy_id": "esco:S0014",
+    "domain": "Software Engineering",
+    "category": "Backend Development",
+    "aliases": [
+      "express",
+      "expressjs"
+    ],
+    "description": "Minimalist web framework for Node.js backend services and REST APIs."
+  },
+  {
+    "id": "ff698934-aee9-51f0-8d00-fcd9bc5172af",
+    "name": "Ruby on Rails",
+    "taxonomy_id": "esco:S0015",
+    "domain": "Software Engineering",
+    "category": "Backend Development",
+    "aliases": [
+      "rails",
+      "ror"
+    ],
+    "description": "Server-side web application framework written in Ruby following the MVC pattern."
+  },
+  {
+    "id": "fdd94337-65e4-5329-9f00-ea305629a4fb",
+    "name": "PHP",
+    "taxonomy_id": "esco:S0016",
+    "domain": "Software Engineering",
+    "category": "Backend Development",
+    "aliases": [
+      "php8",
+      "modern php"
+    ],
+    "description": "Popular general-purpose scripting language suited for web development."
+  },
+  {
+    "id": "05aebbb3-be97-52f8-827e-15d1193bf0fa",
+    "name": "JavaScript",
+    "taxonomy_id": "esco:S0002",
+    "domain": "Software Engineering",
+    "category": "Frontend Development",
+    "aliases": [
+      "js",
+      "ecmascript",
+      "es6",
+      "vanilla js"
+    ],
+    "description": "Core programming language of the modern web for dynamic client-side interactions."
+  },
+  {
+    "id": "41cce110-96b2-5812-82c1-60b66d57084e",
+    "name": "TypeScript",
+    "taxonomy_id": "esco:S0003",
+    "domain": "Software Engineering",
+    "category": "Frontend Development",
+    "aliases": [
+      "ts",
+      "typescript 5"
+    ],
+    "description": "Strict syntactical superset of JavaScript adding static type definitions."
+  },
+  {
+    "id": "2d59f1a1-a6cb-5b18-95f7-72dd824156b6",
+    "name": "React",
+    "taxonomy_id": "esco:S0012",
+    "domain": "Software Engineering",
+    "category": "Frontend Development",
+    "aliases": [
+      "reactjs",
+      "react.js",
+      "react core"
+    ],
+    "description": "Declarative component-based UI library for web interfaces developed by Meta."
+  },
+  {
+    "id": "6cd03433-57e6-5148-bcf6-3c60692000b8",
+    "name": "Next.js",
+    "taxonomy_id": "esco:S0017",
+    "domain": "Software Engineering",
+    "category": "Frontend Development",
+    "aliases": [
+      "nextjs",
+      "next.js",
+      "next 14"
+    ],
+    "description": "Production React framework with SSR, SSG, server components, and API routes."
+  },
+  {
+    "id": "60d2bf69-c7c1-506b-b30b-92e6fd104143",
+    "name": "Vue.js",
+    "taxonomy_id": "esco:S0018",
+    "domain": "Software Engineering",
+    "category": "Frontend Development",
+    "aliases": [
+      "vue",
+      "vuejs",
+      "vue 3"
+    ],
+    "description": "Progressive JavaScript framework for building user interfaces and SPAs."
+  },
+  {
+    "id": "f77ebb5a-a1f5-54c8-960f-b3c498b38186",
+    "name": "Angular",
+    "taxonomy_id": "esco:S0019",
+    "domain": "Software Engineering",
+    "category": "Frontend Development",
+    "aliases": [
+      "angularjs",
+      "angular 17",
+      "ng"
+    ],
+    "description": "TypeScript-based open-source platform for building scalable web applications."
+  },
+  {
+    "id": "976e3694-a508-5d49-af10-9489cd9e5f22",
+    "name": "Svelte",
+    "taxonomy_id": "esco:S0023",
+    "domain": "Software Engineering",
+    "category": "Frontend Development",
+    "aliases": [
+      "sveltejs",
+      "sveltekit"
+    ],
+    "description": "Compiler-based framework that converts declarative components into efficient vanilla JavaScript."
+  },
+  {
+    "id": "85201171-5af7-504e-93a5-1316aa6a7c1c",
+    "name": "Tailwind CSS",
+    "taxonomy_id": "esco:S0024",
+    "domain": "Software Engineering",
+    "category": "Frontend Development",
+    "aliases": [
+      "tailwind",
+      "tailwindcss"
+    ],
+    "description": "Utility-first CSS framework for rapid modern UI development."
+  },
+  {
+    "id": "83e27c7a-3b2d-51c5-b8b6-545b3a9a47b6",
+    "name": "HTML5",
+    "taxonomy_id": "esco:S0025",
+    "domain": "Software Engineering",
+    "category": "Frontend Development",
+    "aliases": [
+      "html",
+      "semantic html"
+    ],
+    "description": "Standard markup language for documents designed to be displayed in web browsers."
+  },
+  {
+    "id": "34b0d832-72c8-5fe2-b274-817361c73468",
+    "name": "CSS3",
+    "taxonomy_id": "esco:S0026",
+    "domain": "Software Engineering",
+    "category": "Frontend Development",
+    "aliases": [
+      "css",
+      "sass",
+      "scss",
+      "modern css"
+    ],
+    "description": "Style sheet language used for describing the presentation of web documents."
+  },
+  {
+    "id": "03fc37f7-b854-5a4a-8f64-0bdd4ab7a366",
+    "name": "Redux",
+    "taxonomy_id": "esco:S0027",
+    "domain": "Software Engineering",
+    "category": "Frontend Development",
+    "aliases": [
+      "redux toolkit",
+      "rtk"
+    ],
+    "description": "Predictable state container for JavaScript applications."
+  },
+  {
+    "id": "148abded-bb52-53c4-a805-10722fe4b737",
+    "name": "React Native",
+    "taxonomy_id": "esco:S0028",
+    "domain": "Software Engineering",
+    "category": "Mobile Development",
+    "aliases": [
+      "rn",
+      "react-native"
+    ],
+    "description": "Cross-platform framework for building native iOS and Android apps with React."
+  },
+  {
+    "id": "ee5902fc-4d7f-5ee3-b438-a62fc161824f",
+    "name": "Flutter",
+    "taxonomy_id": "esco:S0029",
+    "domain": "Software Engineering",
+    "category": "Mobile Development",
+    "aliases": [
+      "flutter/dart",
+      "flutter sdk"
+    ],
+    "description": "Google's UI toolkit for building natively compiled mobile, web, and desktop apps from a single codebase."
+  },
+  {
+    "id": "7ae52c66-fb31-51ff-b840-d63b4fab974f",
+    "name": "Swift",
+    "taxonomy_id": "esco:S0032",
+    "domain": "Software Engineering",
+    "category": "Mobile Development",
+    "aliases": [
+      "swiftui",
+      "apple swift"
+    ],
+    "description": "Modern programming language developed by Apple for iOS and macOS app development."
+  },
+  {
+    "id": "b1bdd93f-5440-555e-a18f-1bbcc62acfc9",
+    "name": "Kotlin",
+    "taxonomy_id": "esco:S0033",
+    "domain": "Software Engineering",
+    "category": "Mobile Development",
+    "aliases": [
+      "kotlin android",
+      "jetpack compose"
+    ],
+    "description": "Modern, expressive language that is the premier choice for native Android development."
+  },
+  {
+    "id": "1f44e8d4-b129-5d3c-93d3-9c0bfea05da4",
+    "name": "REST APIs",
+    "taxonomy_id": "esco:S0034",
+    "domain": "Software Engineering",
+    "category": "Distributed Systems & APIs",
+    "aliases": [
+      "rest",
+      "restful",
+      "restful api",
+      "web api"
+    ],
+    "description": "Architectural style for designing networked applications over HTTP."
+  },
+  {
+    "id": "643bf16e-38f4-5af7-b46c-00848b26f1c8",
+    "name": "GraphQL",
+    "taxonomy_id": "esco:S0035",
+    "domain": "Software Engineering",
+    "category": "Distributed Systems & APIs",
+    "aliases": [
+      "gql",
+      "graphql api",
+      "apollo graphql"
+    ],
+    "description": "Query language and runtime for APIs that lets clients request exactly the data they need."
+  },
+  {
+    "id": "b2a8e499-3a50-5aec-af3b-7e2ef085928d",
+    "name": "gRPC",
+    "taxonomy_id": "esco:S0036",
+    "domain": "Software Engineering",
+    "category": "Distributed Systems & APIs",
+    "aliases": [
+      "grpc",
+      "protobuf",
+      "protocol buffers"
+    ],
+    "description": "High-performance, open-source universal RPC framework developed by Google."
+  },
+  {
+    "id": "c0f7c42e-79b0-58b1-9c74-cfac7bd2aa84",
+    "name": "Apache Kafka",
+    "taxonomy_id": "esco:S0037",
+    "domain": "Software Engineering",
+    "category": "Distributed Systems & APIs",
+    "aliases": [
+      "kafka",
+      "confluent kafka",
+      "event streaming"
+    ],
+    "description": "Distributed event store and stream-processing platform for high-throughput pipelines."
+  },
+  {
+    "id": "8bbcde34-3da1-5eb8-8f59-a46bcc0e87c5",
+    "name": "RabbitMQ",
+    "taxonomy_id": "esco:S0038",
+    "domain": "Software Engineering",
+    "category": "Distributed Systems & APIs",
+    "aliases": [
+      "amqp",
+      "rabbitmq broker"
+    ],
+    "description": "Open-source message broker software implementing the Advanced Message Queuing Protocol."
+  },
+  {
+    "id": "c5a2e4fd-b5e6-51da-a935-0c99b8883165",
+    "name": "Microservices",
+    "taxonomy_id": "esco:S0039",
+    "domain": "Software Engineering",
+    "category": "Distributed Systems & APIs",
+    "aliases": [
+      "microservice architecture",
+      "distributed services"
+    ],
+    "description": "Architectural pattern arranging an application as a collection of loosely coupled services."
+  },
+  {
+    "id": "5a36b4eb-14dd-5ffa-9b24-0c18dbde3df2",
+    "name": "AWS",
+    "taxonomy_id": "esco:S0060",
+    "domain": "Cloud & DevOps",
+    "category": "Cloud Platforms",
+    "aliases": [
+      "amazon web services",
+      "aws cloud",
+      "amazon aws"
+    ],
+    "description": "Comprehensive, evolving cloud computing platform provided by Amazon."
+  },
+  {
+    "id": "c84afc43-8630-5858-a2cc-b0b5f1142044",
+    "name": "Google Cloud Platform",
+    "taxonomy_id": "esco:S0061",
+    "domain": "Cloud & DevOps",
+    "category": "Cloud Platforms",
+    "aliases": [
+      "gcp",
+      "google cloud"
+    ],
+    "description": "Suite of cloud computing services running on the same infrastructure Google uses for end-user products."
+  },
+  {
+    "id": "9d82c796-a5d5-5ecf-a994-6577a8c62534",
+    "name": "Microsoft Azure",
+    "taxonomy_id": "esco:S0062",
+    "domain": "Cloud & DevOps",
+    "category": "Cloud Platforms",
+    "aliases": [
+      "azure",
+      "ms azure"
+    ],
+    "description": "Cloud computing platform and services managed by Microsoft across a global network of data centers."
+  },
+  {
+    "id": "825f866f-e0a6-58e6-946e-26ca6c28db1f",
+    "name": "Docker",
+    "taxonomy_id": "esco:S0030",
+    "domain": "Cloud & DevOps",
+    "category": "Containers & Orchestration",
+    "aliases": [
+      "containerization",
+      "docker engine",
+      "dockerfile"
+    ],
+    "description": "Platform for developing, shipping, and running applications inside isolated containers."
+  },
+  {
+    "id": "72ff25bf-ac09-5a1a-aaba-b7eae946ce8e",
+    "name": "Kubernetes",
+    "taxonomy_id": "esco:S0031",
+    "domain": "Cloud & DevOps",
+    "category": "Containers & Orchestration",
+    "aliases": [
+      "k8s",
+      "kube",
+      "kubernetes cluster"
+    ],
+    "description": "Open-source container orchestration system for automating deployment, scaling, and management."
+  },
+  {
+    "id": "d2364a63-07a5-5f33-ba0d-42d8d01b58c1",
+    "name": "Helm",
+    "taxonomy_id": "esco:S0063",
+    "domain": "Cloud & DevOps",
+    "category": "Containers & Orchestration",
+    "aliases": [
+      "helm charts",
+      "k8s helm"
+    ],
+    "description": "Package manager for Kubernetes that helps define, install, and upgrade complex applications."
+  },
+  {
+    "id": "a19b7a4a-8f32-5ec0-a44d-1e537041579e",
+    "name": "Docker Compose",
+    "taxonomy_id": "esco:S0064",
+    "domain": "Cloud & DevOps",
+    "category": "Containers & Orchestration",
+    "aliases": [
+      "compose",
+      "docker-compose"
+    ],
+    "description": "Tool for defining and running multi-container Docker applications."
+  },
+  {
+    "id": "cfea49a4-8a47-5139-9f1d-bdf87c4315f9",
+    "name": "Terraform",
+    "taxonomy_id": "esco:S0065",
+    "domain": "Cloud & DevOps",
+    "category": "Infrastructure as Code (IaC)",
+    "aliases": [
+      "hcl",
+      "hashicorp terraform"
+    ],
+    "description": "Infrastructure as code tool that lets you provision and manage any cloud or service."
+  },
+  {
+    "id": "bd208834-013d-572f-86ae-74d8bc9d9f87",
+    "name": "Ansible",
+    "taxonomy_id": "esco:S0066",
+    "domain": "Cloud & DevOps",
+    "category": "Infrastructure as Code (IaC)",
+    "aliases": [
+      "ansible playbooks",
+      "red hat ansible"
+    ],
+    "description": "Open-source IT automation tool for configuration management, deployment, and orchestration."
+  },
+  {
+    "id": "c5ea0f9d-340f-5082-9071-4a6c4f20648c",
+    "name": "CloudFormation",
+    "taxonomy_id": "esco:S0067",
+    "domain": "Cloud & DevOps",
+    "category": "Infrastructure as Code (IaC)",
+    "aliases": [
+      "aws cfn",
+      "cloud formation"
+    ],
+    "description": "AWS service for modeling and setting up Amazon Web Services resources with templates."
+  },
+  {
+    "id": "5bb5a030-9482-5429-be54-992943f535ed",
+    "name": "GitHub Actions",
+    "taxonomy_id": "esco:S0068",
+    "domain": "Cloud & DevOps",
+    "category": "CI/CD & Automation",
+    "aliases": [
+      "gh actions",
+      "github ci"
+    ],
+    "description": "Automated continuous integration and continuous delivery platform directly in GitHub."
+  },
+  {
+    "id": "612df856-f15a-5902-81e8-fa4e30ce9b26",
+    "name": "GitLab CI",
+    "taxonomy_id": "esco:S0069",
+    "domain": "Cloud & DevOps",
+    "category": "CI/CD & Automation",
+    "aliases": [
+      "gitlab ci/cd",
+      "gitlab pipelines"
+    ],
+    "description": "Integrated CI/CD platform provided within GitLab repositories."
+  },
+  {
+    "id": "3541725e-696b-59aa-882a-8acb002241a9",
+    "name": "Jenkins",
+    "taxonomy_id": "esco:S0070",
+    "domain": "Cloud & DevOps",
+    "category": "CI/CD & Automation",
+    "aliases": [
+      "jenkins ci",
+      "jenkins pipeline"
+    ],
+    "description": "Extensible open-source automation server for building, testing, and deploying software."
+  },
+  {
+    "id": "e0c6a852-f696-5391-be0c-d839348e85bb",
+    "name": "Prometheus",
+    "taxonomy_id": "esco:S0071",
+    "domain": "Cloud & DevOps",
+    "category": "Observability & Reliability",
+    "aliases": [
+      "promql",
+      "prometheus monitoring"
+    ],
+    "description": "Open-source monitoring system and time series database for cloud-native metrics."
+  },
+  {
+    "id": "f6ffe3a5-d663-57d5-b528-78021bb6ff08",
+    "name": "Grafana",
+    "taxonomy_id": "esco:S0072",
+    "domain": "Cloud & DevOps",
+    "category": "Observability & Reliability",
+    "aliases": [
+      "grafana dashboards",
+      "grafana cloud"
+    ],
+    "description": "Multi-platform analytics and interactive visualization web application for time-series metrics."
+  },
+  {
+    "id": "fdb550c8-0dad-5eaf-9f2e-d03b85c995c6",
+    "name": "Datadog",
+    "taxonomy_id": "esco:S0073",
+    "domain": "Cloud & DevOps",
+    "category": "Observability & Reliability",
+    "aliases": [
+      "datadog apm",
+      "datadog agent"
+    ],
+    "description": "Observability service providing full-stack monitoring of servers, databases, tools, and services."
+  },
+  {
+    "id": "19153e84-d2b8-5e1d-9167-6eab9ebabb84",
+    "name": "OpenTelemetry",
+    "taxonomy_id": "esco:S0074",
+    "domain": "Cloud & DevOps",
+    "category": "Observability & Reliability",
+    "aliases": [
+      "otel",
+      "opentelemetry sdk"
+    ],
+    "description": "Vendor-neutral open standard for collecting distributed traces, metrics, and logs."
+  },
+  {
+    "id": "57c61940-1f47-5afc-861c-321c5df29cb3",
+    "name": "PyTorch",
+    "taxonomy_id": "esco:S0040",
+    "domain": "Data Science & AI",
+    "category": "Machine Learning & Deep Learning",
+    "aliases": [
+      "pytorch",
+      "torch",
+      "libtorch"
+    ],
+    "description": "Open-source machine learning framework based on the Torch library widely used for deep learning and research."
+  },
+  {
+    "id": "1f5919ca-6f26-5e73-95fa-ccc95c0869d1",
+    "name": "TensorFlow",
+    "taxonomy_id": "esco:S0041",
+    "domain": "Data Science & AI",
+    "category": "Machine Learning & Deep Learning",
+    "aliases": [
+      "tf",
+      "tensorflow 2",
+      "keras"
+    ],
+    "description": "End-to-end open-source machine learning platform developed by Google."
+  },
+  {
+    "id": "753e4263-ef71-55cb-a113-12715e695333",
+    "name": "Scikit-Learn",
+    "taxonomy_id": "esco:S0043",
+    "domain": "Data Science & AI",
+    "category": "Machine Learning & Deep Learning",
+    "aliases": [
+      "sklearn",
+      "scikit"
+    ],
+    "description": "Machine learning library for Python featuring classification, regression, and clustering algorithms."
+  },
+  {
+    "id": "220df708-fb4a-53f8-8629-5801c3dd170c",
+    "name": "Hugging Face",
+    "taxonomy_id": "esco:S0044",
+    "domain": "Data Science & AI",
+    "category": "Machine Learning & Deep Learning",
+    "aliases": [
+      "hf",
+      "transformers",
+      "huggingface"
+    ],
+    "description": "AI ecosystem and hub providing thousands of pre-trained transformer models and datasets."
+  },
+  {
+    "id": "4d19f4f9-ed26-5914-82b4-e3778c0a5619",
+    "name": "OpenCV",
+    "taxonomy_id": "esco:S0045",
+    "domain": "Data Science & AI",
+    "category": "Machine Learning & Deep Learning",
+    "aliases": [
+      "cv2",
+      "computer vision"
+    ],
+    "description": "Open-source computer vision and machine learning software library for visual computing."
+  },
+  {
+    "id": "a98b8849-22a2-5740-82aa-c79f361082ff",
+    "name": "LangChain",
+    "taxonomy_id": "esco:S0042",
+    "domain": "Data Science & AI",
+    "category": "Generative AI & LLMs",
+    "aliases": [
+      "langchain framework",
+      "langgraph"
+    ],
+    "description": "Framework designed to simplify the creation of applications using large language models."
+  },
+  {
+    "id": "3363c823-ec3d-5ad5-a3f9-bdab0a7080c7",
+    "name": "LlamaIndex",
+    "taxonomy_id": "esco:S0046",
+    "domain": "Data Science & AI",
+    "category": "Generative AI & LLMs",
+    "aliases": [
+      "gpt index",
+      "llama-index"
+    ],
+    "description": "Data framework for connecting custom data sources to large language models."
+  },
+  {
+    "id": "cd7c652f-2f10-53ee-9478-ae152037eb5e",
+    "name": "Retrieval-Augmented Generation",
+    "taxonomy_id": "esco:S0047",
+    "domain": "Data Science & AI",
+    "category": "Generative AI & LLMs",
+    "aliases": [
+      "rag",
+      "rag pipelines",
+      "vector search rag"
+    ],
+    "description": "Architecture pattern that enhances LLMs by retrieving relevant contextual knowledge from external stores."
+  },
+  {
+    "id": "27a5e379-ed16-5276-9e1f-698e50a0e7d9",
+    "name": "Prompt Engineering",
+    "taxonomy_id": "esco:S0048",
+    "domain": "Data Science & AI",
+    "category": "Generative AI & LLMs",
+    "aliases": [
+      "prompt design",
+      "few-shot prompting",
+      "cot"
+    ],
+    "description": "Discipline of structuring inputs to elicit accurate, desired outputs from generative AI models."
+  },
+  {
+    "id": "9266ae98-6d36-5583-8117-d4bffc4459e8",
+    "name": "Apache Spark",
+    "taxonomy_id": "esco:S0049",
+    "domain": "Data Science & AI",
+    "category": "Data Engineering & Big Data",
+    "aliases": [
+      "spark",
+      "pyspark",
+      "spark sql"
+    ],
+    "description": "Unified analytics engine for large-scale data processing and distributed computing."
+  },
+  {
+    "id": "6cabdbde-8734-52c0-b693-6d5f80abdc90",
+    "name": "Apache Airflow",
+    "taxonomy_id": "esco:S0052",
+    "domain": "Data Science & AI",
+    "category": "Data Engineering & Big Data",
+    "aliases": [
+      "airflow",
+      "airflow dags"
+    ],
+    "description": "Platform created community-wide to programmatically author, schedule, and monitor workflows."
+  },
+  {
+    "id": "f6bb2d12-6a21-563b-a020-99d2c130849a",
+    "name": "dbt",
+    "taxonomy_id": "esco:S0053",
+    "domain": "Data Science & AI",
+    "category": "Data Engineering & Big Data",
+    "aliases": [
+      "data build tool",
+      "dbt core",
+      "dbt cloud"
+    ],
+    "description": "Data transformation tool that enables data analysts and engineers to transform data in warehouse using SQL."
+  },
+  {
+    "id": "01ab6b25-5bc3-5a5a-b926-bdd5db90031c",
+    "name": "Pandas",
+    "taxonomy_id": "esco:S0054",
+    "domain": "Data Science & AI",
+    "category": "Data Engineering & Big Data",
+    "aliases": [
+      "pd",
+      "pandas dataframe"
+    ],
+    "description": "Fast, powerful, flexible, and easy-to-use open-source data analysis and manipulation tool."
+  },
+  {
+    "id": "ab079196-36e1-5f73-a5bd-325d28b26e98",
+    "name": "NumPy",
+    "taxonomy_id": "esco:S0055",
+    "domain": "Data Science & AI",
+    "category": "Data Engineering & Big Data",
+    "aliases": [
+      "np",
+      "numerical python"
+    ],
+    "description": "Fundamental package for scientific computing with Python supporting multi-dimensional arrays."
+  },
+  {
+    "id": "b2226989-2381-57d6-a5ab-8a922459e15b",
+    "name": "SQL",
+    "taxonomy_id": "esco:S0056",
+    "domain": "Data Science & AI",
+    "category": "Data Analytics & BI",
+    "aliases": [
+      "structured query language",
+      "ansi sql",
+      "t-sql"
+    ],
+    "description": "Domain-specific language used in programming and designed for managing data in relational databases."
+  },
+  {
+    "id": "554b792c-7ab8-5c0c-8e7b-d9697cae436b",
+    "name": "Tableau",
+    "taxonomy_id": "esco:S0057",
+    "domain": "Data Science & AI",
+    "category": "Data Analytics & BI",
+    "aliases": [
+      "tableau desktop",
+      "tableau server"
+    ],
+    "description": "Visual analytics platform transforming the way people use data to solve problems."
+  },
+  {
+    "id": "a63cf9d3-0747-56af-87b3-744506c3e732",
+    "name": "Power BI",
+    "taxonomy_id": "esco:S0058",
+    "domain": "Data Science & AI",
+    "category": "Data Analytics & BI",
+    "aliases": [
+      "microsoft power bi",
+      "dax"
+    ],
+    "description": "Business analytics service by Microsoft delivering actionable insights with interactive visualizations."
+  },
+  {
+    "id": "26cceb0f-911e-5d55-80ae-cfdaefb1c329",
+    "name": "Snowflake",
+    "taxonomy_id": "esco:S0059",
+    "domain": "Data Science & AI",
+    "category": "Data Analytics & BI",
+    "aliases": [
+      "snowflake data cloud",
+      "snowflake db"
+    ],
+    "description": "Cloud-based data storage and analytics service commonly referred to as data warehouse-as-a-service."
+  },
+  {
+    "id": "ffce1315-a8a7-5e0b-9bb6-f3be422f3847",
+    "name": "PostgreSQL",
+    "taxonomy_id": "esco:S0020",
+    "domain": "Databases & Storage",
+    "category": "Relational Databases",
+    "aliases": [
+      "postgres",
+      "pg",
+      "psql",
+      "postgresql db"
+    ],
+    "description": "Powerful, open-source object-relational database system with strong ACID compliance."
+  },
+  {
+    "id": "f62c579f-da0d-5d13-8af4-c54f36754a6f",
+    "name": "MySQL",
+    "taxonomy_id": "esco:S0021",
+    "domain": "Databases & Storage",
+    "category": "Relational Databases",
+    "aliases": [
+      "mysql server",
+      "mysql 8"
+    ],
+    "description": "Widely used open-source relational database management system powered by Oracle."
+  },
+  {
+    "id": "38b7ead5-8792-59db-9cd9-880b18457b3e",
+    "name": "SQLite",
+    "taxonomy_id": "esco:S0075",
+    "domain": "Databases & Storage",
+    "category": "Relational Databases",
+    "aliases": [
+      "sqlite3",
+      "embedded sql"
+    ],
+    "description": "C-language library implementing a small, fast, self-contained, high-reliability SQL database engine."
+  },
+  {
+    "id": "2b1c8327-ba6e-526a-9b0a-1d88e87778ea",
+    "name": "Microsoft SQL Server",
+    "taxonomy_id": "esco:S0076",
+    "domain": "Databases & Storage",
+    "category": "Relational Databases",
+    "aliases": [
+      "mssql",
+      "sql server"
+    ],
+    "description": "Relational database management system developed by Microsoft for enterprise storage."
+  },
+  {
+    "id": "c99905bf-45a2-548e-af08-7a3213183616",
+    "name": "MongoDB",
+    "taxonomy_id": "esco:S0077",
+    "domain": "Databases & Storage",
+    "category": "NoSQL & Document Databases",
+    "aliases": [
+      "mongo",
+      "mongodb atlas"
+    ],
+    "description": "Source-available cross-platform document-oriented database program classified as NoSQL."
+  },
+  {
+    "id": "f385ae05-0b99-5d3e-8d4f-a0e281c139b1",
+    "name": "Cassandra",
+    "taxonomy_id": "esco:S0078",
+    "domain": "Databases & Storage",
+    "category": "NoSQL & Document Databases",
+    "aliases": [
+      "apache cassandra",
+      "cql"
+    ],
+    "description": "Free and open-source, distributed, wide-column store NoSQL database management system."
+  },
+  {
+    "id": "abafbf58-3a0a-523c-9ff2-6879ef7ff8a3",
+    "name": "DynamoDB",
+    "taxonomy_id": "esco:S0079",
+    "domain": "Databases & Storage",
+    "category": "NoSQL & Document Databases",
+    "aliases": [
+      "amazon dynamodb",
+      "aws dynamodb"
+    ],
+    "description": "Fully managed proprietary NoSQL database service that supports key-value and document data structures."
+  },
+  {
+    "id": "e5616de4-bdf6-51dc-a119-4eae04538460",
+    "name": "Redis",
+    "taxonomy_id": "esco:S0022",
+    "domain": "Databases & Storage",
+    "category": "In-Memory & Caching",
+    "aliases": [
+      "redis cache",
+      "redis cluster"
+    ],
+    "description": "Open-source, in-memory data structure store used as a database, cache, message broker, and streaming engine."
+  },
+  {
+    "id": "dac34e02-c4d9-5322-9ea9-ad79bc970005",
+    "name": "Elasticsearch",
+    "taxonomy_id": "esco:S0080",
+    "domain": "Databases & Storage",
+    "category": "Search & Vector Databases",
+    "aliases": [
+      "elastic",
+      "es",
+      "elk search"
+    ],
+    "description": "Distributed, JSON-based search and analytics engine designed for horizontal scalability and high reliability."
+  },
+  {
+    "id": "d3e7eec9-648c-5da0-9e6d-be2aeabaafb6",
+    "name": "Pinecone",
+    "taxonomy_id": "esco:S0081",
+    "domain": "Databases & Storage",
+    "category": "Search & Vector Databases",
+    "aliases": [
+      "pinecone vector db",
+      "pinecone io"
+    ],
+    "description": "Managed, cloud-native vector database designed for high-performance vector search and semantic retrieval."
+  },
+  {
+    "id": "c9472bf3-5c4d-5c64-8ad0-ee9f76f9a363",
+    "name": "ChromaDB",
+    "taxonomy_id": "esco:S0082",
+    "domain": "Databases & Storage",
+    "category": "Search & Vector Databases",
+    "aliases": [
+      "chroma",
+      "chroma vector database"
+    ],
+    "description": "Open-source AI-native embedding database used for building LLM applications with embeddings."
+  },
+  {
+    "id": "470acd7e-ce5e-54fa-abea-7047e831aa9a",
+    "name": "OWASP",
+    "taxonomy_id": "esco:S0083",
+    "domain": "Cybersecurity & Identity",
+    "category": "Application & Network Security",
+    "aliases": [
+      "owasp top 10",
+      "appsec"
+    ],
+    "description": "Global standard and community guidelines for secure web application development and vulnerability prevention."
+  },
+  {
+    "id": "b3fc0183-1b3e-5fe3-9973-bccb006f8ea9",
+    "name": "Penetration Testing",
+    "taxonomy_id": "esco:S0084",
+    "domain": "Cybersecurity & Identity",
+    "category": "Application & Network Security",
+    "aliases": [
+      "pen testing",
+      "ethical hacking",
+      "red teaming"
+    ],
+    "description": "Authorized simulated cyberattack on a computer system performed to evaluate security."
+  },
+  {
+    "id": "38530411-fe97-5328-b848-1900eb2b2759",
+    "name": "Cryptography",
+    "taxonomy_id": "esco:S0085",
+    "domain": "Cybersecurity & Identity",
+    "category": "Application & Network Security",
+    "aliases": [
+      "encryption",
+      "tls/ssl",
+      "public key cryptography"
+    ],
+    "description": "Practice and study of techniques for secure communication in the presence of adversarial third parties."
+  },
+  {
+    "id": "13c7893d-7cb9-5f1d-83d8-364c9e843465",
+    "name": "OAuth 2.0",
+    "taxonomy_id": "esco:S0086",
+    "domain": "Cybersecurity & Identity",
+    "category": "Identity & Access Management",
+    "aliases": [
+      "oauth2",
+      "oauth"
+    ],
+    "description": "Industry-standard protocol for authorization providing specific authorization flows for web, desktop, and mobile."
+  },
+  {
+    "id": "ba4ec2ef-8658-519e-b0c3-b9d5fb2cc24e",
+    "name": "OpenID Connect",
+    "taxonomy_id": "esco:S0087",
+    "domain": "Cybersecurity & Identity",
+    "category": "Identity & Access Management",
+    "aliases": [
+      "oidc",
+      "openid"
+    ],
+    "description": "Simple identity layer on top of the OAuth 2.0 protocol enabling client applications to verify user identity."
+  },
+  {
+    "id": "f43d05aa-e619-57d8-8028-efe19ef5b75e",
+    "name": "JWT",
+    "taxonomy_id": "esco:S0088",
+    "domain": "Cybersecurity & Identity",
+    "category": "Identity & Access Management",
+    "aliases": [
+      "json web tokens",
+      "jwt tokens"
+    ],
+    "description": "Compact, URL-safe means of representing claims to be transferred between two parties."
+  },
+  {
+    "id": "47ce1233-f596-59b3-8e72-886116dc0176",
+    "name": "System Design",
+    "taxonomy_id": "esco:S0089",
+    "domain": "Architecture, Testing & Quality",
+    "category": "Software Architecture",
+    "aliases": [
+      "high-level design",
+      "hld",
+      "scalability"
+    ],
+    "description": "Process of defining architecture, modules, interfaces, and data for a system to satisfy specified requirements."
+  },
+  {
+    "id": "eb61ccf5-fc30-5296-96f2-45e509ac656b",
+    "name": "Domain-Driven Design",
+    "taxonomy_id": "esco:S0090",
+    "domain": "Architecture, Testing & Quality",
+    "category": "Software Architecture",
+    "aliases": [
+      "ddd",
+      "strategic design"
+    ],
+    "description": "Software design approach focusing on modeling software to match a domain according to input from domain experts."
+  },
+  {
+    "id": "8b87ef31-d3df-5f0e-bb4c-458fa889ee9e",
+    "name": "Event-Driven Architecture",
+    "taxonomy_id": "esco:S0091",
+    "domain": "Architecture, Testing & Quality",
+    "category": "Software Architecture",
+    "aliases": [
+      "eda",
+      "event sourcing",
+      "cqrs"
+    ],
+    "description": "Software architecture pattern promoting the production, detection, consumption of, and reaction to events."
+  },
+  {
+    "id": "b42447b2-366a-5946-aab1-9788bced6d03",
+    "name": "PyTest",
+    "taxonomy_id": "esco:S0092",
+    "domain": "Architecture, Testing & Quality",
+    "category": "Testing & QA",
+    "aliases": [
+      "pytest framework",
+      "python testing"
+    ],
+    "description": "Robust testing framework that makes it easy to write small, readable tests in Python."
+  },
+  {
+    "id": "e9d759c5-e35e-5830-9900-4e77ad9cc227",
+    "name": "Jest",
+    "taxonomy_id": "esco:S0093",
+    "domain": "Architecture, Testing & Quality",
+    "category": "Testing & QA",
+    "aliases": [
+      "jestjs",
+      "javascript testing"
+    ],
+    "description": "Delightful JavaScript testing framework with a focus on simplicity and support for Babel, TypeScript, Node, React."
+  },
+  {
+    "id": "24b39c8c-4381-5098-b1c6-170c7e5dcd7d",
+    "name": "Cypress",
+    "taxonomy_id": "esco:S0094",
+    "domain": "Architecture, Testing & Quality",
+    "category": "Testing & QA",
+    "aliases": [
+      "cypress.io",
+      "cypress e2e"
+    ],
+    "description": "Next-generation front-end testing tool built for the modern web for unit, integration, and E2E tests."
+  },
+  {
+    "id": "28670140-19f7-5b55-aab6-7e74030606d7",
+    "name": "Playwright",
+    "taxonomy_id": "esco:S0095",
+    "domain": "Architecture, Testing & Quality",
+    "category": "Testing & QA",
+    "aliases": [
+      "playwright e2e",
+      "microsoft playwright"
+    ],
+    "description": "Cross-language library to automate Chromium, Firefox, and WebKit with a single API for end-to-end testing."
+  },
+  {
+    "id": "0b06e730-1189-550c-a513-8ff86fe00c5a",
+    "name": "Git",
+    "taxonomy_id": "esco:S0050",
+    "domain": "Architecture, Testing & Quality",
+    "category": "Tools & Methodologies",
+    "aliases": [
+      "git vcs",
+      "version control",
+      "github",
+      "gitlab"
+    ],
+    "description": "Distributed version control system designed to handle everything from small to very large projects with speed and efficiency."
+  },
+  {
+    "id": "1f242449-2a55-5b69-9655-98cb377c2807",
+    "name": "Linux",
+    "taxonomy_id": "esco:S0051",
+    "domain": "Architecture, Testing & Quality",
+    "category": "Tools & Methodologies",
+    "aliases": [
+      "unix",
+      "bash",
+      "linux shell",
+      "ubuntu"
+    ],
+    "description": "Open-source Unix-like operating system kernel powering the vast majority of server infrastructure."
+  },
+  {
+    "id": "63430fcf-f632-5a1d-b487-3605aa4b3e05",
+    "name": "Agile & Scrum",
+    "taxonomy_id": "esco:S0096",
+    "domain": "Architecture, Testing & Quality",
+    "category": "Tools & Methodologies",
+    "aliases": [
+      "scrum",
+      "sprints",
+      "agile development"
+    ],
+    "description": "Iterative approach to project management and software development that helps teams deliver value faster."
+  }
 ]
