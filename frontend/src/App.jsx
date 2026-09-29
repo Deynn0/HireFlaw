@@ -13,13 +13,15 @@ import Login from './pages/Login';
 import Signup from './pages/Signup';
 import Footer from './components/Footer';
 import { AuthProvider } from './context/AuthContext';
+import { ThemeProvider, useTheme } from './context/ThemeContext';
 
-export default function App() {
+function AppContent() {
+  const { theme } = useTheme();
+
   return (
-    <AuthProvider>
-      <div className="hireflow-root">
-        {/* Global Clerk-style Tech & Circuit Vector Background across all pages */}
-        <CircuitBackground />
+    <div className={`hireflow-root ${theme}`}>
+      {/* Global Clerk-style Tech & Circuit Vector Background across all pages */}
+      <CircuitBackground />
 
         {/* Navigation Header */}
         <Navbar />
@@ -42,6 +44,15 @@ export default function App() {
         {/* Footer */}
         <Footer />
       </div>
-    </AuthProvider>
+  );
+}
+
+export default function App() {
+  return (
+    <ThemeProvider>
+      <AuthProvider>
+        <AppContent />
+      </AuthProvider>
+    </ThemeProvider>
   );
 }

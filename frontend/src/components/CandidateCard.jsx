@@ -1,8 +1,8 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin, Mail, Briefcase, ChevronRight, Sparkles } from 'lucide-react';
 
-export default function CandidateCard({ candidate }) {
+export default function CandidateCard({ candidate, highlightSkills = [] }) {
   // Compute initials (e.g., Sarah Chen -> SC)
   const nameParts = (candidate.name || 'Candidate').trim().split(/\s+/);
   const initials = nameParts.length >= 2 
@@ -13,6 +13,23 @@ export default function CandidateCard({ candidate }) {
   const locationStr = candidate.location?.city
     ? `${candidate.location.city}${candidate.location.country ? `, ${candidate.location.country}` : ''}`
     : null;
+
+  // Reorder skills so any selected filter skills appear first in the card preview
+  const displaySkills = useMemo(() => {
+    if (!skills || skills.length === 0) return [];
+    if (!highlightSkills || highlightSkills.length === 0) return skills;
+
+    const lowerHighlights = highlightSkills.map((s) => s.toLowerCase());
+    return [...skills].sort((a, b) => {
+      const nameA = (typeof a === 'string' ? a : a.name || a.canonical_name || '').toLowerCase();
+      const nameB = (typeof b === 'string' ? b : b.name || b.canonical_name || '').toLowerCase();
+      const aMatches = lowerHighlights.includes(nameA);
+      const bMatches = lowerHighlights.includes(nameB);
+      if (aMatches && !bMatches) return -1;
+      if (!aMatches && bMatches) return 1;
+      return 0;
+    });
+  }, [skills, highlightSkills]);
 
   return (
     <Link to={`/candidates/${candidate.id}`} className="talent-card-clerk">
@@ -58,16 +75,25 @@ export default function CandidateCard({ candidate }) {
         )}
       </div>
 
-      {skills.length > 0 && (
+      {displaySkills.length > 0 && (
         <div className="talent-skills-preview">
-          {skills.slice(0, 4).map((skill, idx) => (
-            <span key={idx} className="talent-skill-tag">
-              {typeof skill === 'string' ? skill : skill.name || skill.canonical_name}
-            </span>
-          ))}
-          {skills.length > 4 && (
+          {displaySkills.slice(0, 4).map((skill, idx) => {
+            const skillName = typeof skill === 'string' ? skill : skill.name || skill.canonical_name;
+            const isHighlighted = highlightSkills.some(
+              (hs) => hs.toLowerCase() === (skillName || '').toLowerCase()
+            );
+            return (
+              <span
+                key={idx}
+                className={`talent-skill-tag ${isHighlighted ? 'highlighted' : ''}`}
+              >
+                {skillName}
+              </span>
+            );
+          })}
+          {displaySkills.length > 4 && (
             <span className="talent-skill-tag more">
-              +{skills.length - 4} more
+              +{displaySkills.length - 4} more
             </span>
           )}
         </div>

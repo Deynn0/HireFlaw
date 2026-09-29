@@ -11,9 +11,6 @@ import {
   Sparkles,
   Layers,
   X,
-  Zap,
-  Target,
-  ShieldCheck,
   RefreshCw,
 } from 'lucide-react';
 import { useResumeUpload } from '../hooks/useResumeUpload';
@@ -181,10 +178,6 @@ B.S. in Computer Science — University of California, Berkeley
     <div className="resume-upload-shell">
       {/* ── Hero Overview Header ─────────────────────────────── */}
       <div className="resume-upload-hero">
-        <div className="resume-upload-badge">
-          <span className="resume-pulse-dot" />
-          <span>AI Candidate Intelligence Engine v2.4</span>
-        </div>
         <h1 className="resume-upload-title">Upload & Analyze Resumes</h1>
         <p className="resume-upload-subtitle">
           Transform raw PDF and Word CVs into structured candidate profiles, normalized skills, and instant job match scores.
@@ -324,49 +317,24 @@ B.S. in Computer Science — University of California, Berkeley
           )}
 
           {activeTab === 'url' && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+            <div className="resume-url-section">
               <div>
-                <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: '#131316', marginBottom: '0.35rem' }}>
+                <h3 className="resume-sub-heading">
                   Import Candidate Resume from Public URL
                 </h3>
-                <p style={{ fontSize: '0.85rem', color: '#71717a' }}>
+                <p className="resume-sub-desc">
                   Paste a direct link to a hosted resume PDF, Google Drive public file, or portfolio document.
                 </p>
               </div>
 
-              <form onSubmit={handleUrlSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    border: '1px solid #d4d4d8',
-                    borderRadius: '12px',
-                    overflow: 'hidden',
-                    background: '#ffffff',
-                  }}
-                >
-                  <span
-                    style={{
-                      padding: '0.75rem 1rem',
-                      background: '#f4f4f5',
-                      borderRight: '1px solid #e5e7eb',
-                      fontSize: '0.85rem',
-                      fontWeight: 500,
-                      color: '#71717a',
-                    }}
-                  >
+              <form onSubmit={handleUrlSubmit} className="resume-url-form">
+                <div className="resume-url-input-wrap">
+                  <span className="resume-url-prefix">
                     https://
                   </span>
                   <input
                     type="text"
-                    style={{
-                      flex: 1,
-                      border: 'none',
-                      outline: 'none',
-                      padding: '0.75rem 1rem',
-                      fontSize: '0.875rem',
-                      color: '#131316',
-                    }}
+                    className="resume-url-input"
                     placeholder="example.com/resumes/candidate-cv.pdf"
                     value={urlInput}
                     onChange={(e) => setUrlInput(e.target.value)}
@@ -374,7 +342,7 @@ B.S. in Computer Science — University of California, Berkeley
                 </div>
 
                 {urlError && (
-                  <span style={{ fontSize: '0.8rem', color: '#dc2626' }}>{urlError}</span>
+                  <span className="resume-url-error">{urlError}</span>
                 )}
 
                 <button
@@ -390,12 +358,12 @@ B.S. in Computer Science — University of California, Berkeley
           )}
 
           {activeTab === 'batch' && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+            <div className="resume-batch-section">
               <div>
-                <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: '#131316', marginBottom: '0.35rem' }}>
+                <h3 className="resume-sub-heading">
                   Bulk Candidate Queue
                 </h3>
-                <p style={{ fontSize: '0.85rem', color: '#71717a' }}>
+                <p className="resume-sub-desc">
                   Upload multiple resumes simultaneously to populate your candidate directory in bulk.
                 </p>
               </div>
@@ -407,46 +375,34 @@ B.S. in Computer Science — University of California, Berkeley
               >
                 <input {...getInputProps()} />
                 <Layers size={28} color="#2563eb" style={{ marginBottom: '0.5rem' }} />
-                <p style={{ fontWeight: 600, fontSize: '0.9rem', color: '#131316', marginBottom: '0.2rem' }}>
+                <p className="resume-batch-drop-title">
                   Drop multiple PDF/Word resumes here
                 </p>
-                <span style={{ fontSize: '0.775rem', color: '#71717a' }}>
+                <span className="resume-batch-drop-sub">
                   Select or drag 2 to 50 resumes at once
                 </span>
               </div>
 
               {batchFiles.length > 0 && (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#131316' }}>
+                <div className="resume-batch-queue-wrap">
+                  <div className="resume-batch-queue-header">
+                    <span className="resume-batch-queue-title">
                       Queued Files ({batchFiles.length})
                     </span>
                     <button
                       type="button"
                       onClick={() => setBatchFiles([])}
-                      style={{ fontSize: '0.775rem', color: '#dc2626' }}
+                      className="resume-batch-clear-btn"
                     >
                       Clear Queue
                     </button>
                   </div>
 
-                  <div style={{ maxHeight: '180px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+                  <div className="resume-batch-list">
                     {batchFiles.map((file, idx) => (
-                      <div
-                        key={idx}
-                        style={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'space-between',
-                          padding: '0.5rem 0.75rem',
-                          background: '#f9fafb',
-                          borderRadius: '8px',
-                          border: '1px solid #e5e7eb',
-                          fontSize: '0.825rem',
-                        }}
-                      >
-                        <span style={{ fontWeight: 500, color: '#131316' }}>{file.name}</span>
-                        <span style={{ color: '#71717a' }}>{formatFileSize(file.size)}</span>
+                      <div key={idx} className="resume-batch-item">
+                        <span className="resume-batch-filename">{file.name}</span>
+                        <span className="resume-batch-filesize">{formatFileSize(file.size)}</span>
                       </div>
                     ))}
                   </div>
@@ -520,113 +476,36 @@ B.S. in Computer Science — University of California, Berkeley
                   style={{ width: `${uploadProgress}%` }}
                 />
               </div>
+
+              {/* Active Pipeline Stepper when uploading */}
+              {isProcessing && (
+                <div className="resume-pipeline-stepper-wrap">
+                  <div className="resume-stepper-title">
+                    <RefreshCw size={16} className="upload-spin-glyph" color="#2563eb" />
+                    <span>Processing Pipeline</span>
+                  </div>
+                  <div className="stepper">
+                    <div className="step-row">
+                      <span className="step-indicator step-done">✓</span>
+                      <span className="step-text">File received & scanned</span>
+                    </div>
+                    <div className="step-row">
+                      <span className="step-indicator step-active">●</span>
+                      <span className="step-text">Extracting structured text & layout</span>
+                    </div>
+                    <div className="step-row">
+                      <span className="step-indicator step-pending">3</span>
+                      <span className="step-text pending">Normalizing skills against taxonomy</span>
+                    </div>
+                    <div className="step-row">
+                      <span className="step-indicator step-pending">4</span>
+                      <span className="step-text pending">Generating candidate profile & scoring</span>
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
           )}
-        </div>
-
-        {/* Right Column: AI Extraction Intelligence & Live Status */}
-        <div className="resume-side-panel">
-          {/* Active Pipeline Stepper when uploading */}
-          {isProcessing ? (
-            <div className="resume-ai-card">
-              <div className="resume-ai-card-title">
-                <RefreshCw size={18} className="upload-spin-glyph" color="#2563eb" />
-                <span>Processing Pipeline</span>
-              </div>
-              <p className="resume-ai-card-sub">
-                Parsing structured text, normalizing skill entities, and computing embeddings.
-              </p>
-
-              <div className="stepper" style={{ marginTop: '1rem' }}>
-                <div className="step-row">
-                  <span className="step-indicator step-done">✓</span>
-                  <span className="step-text">File received & scanned</span>
-                </div>
-                <div className="step-row">
-                  <span className="step-indicator step-active">●</span>
-                  <span className="step-text">Extracting structured text & layout</span>
-                </div>
-                <div className="step-row">
-                  <span className="step-indicator step-pending">3</span>
-                  <span className="step-text pending">Normalizing skills against taxonomy</span>
-                </div>
-                <div className="step-row">
-                  <span className="step-indicator step-pending">4</span>
-                  <span className="step-text pending">Generating candidate profile & scoring</span>
-                </div>
-              </div>
-            </div>
-          ) : (
-            /* AI Engine Features Showcase */
-            <div className="resume-ai-card">
-              <div className="resume-ai-card-title">
-                <Sparkles size={18} color="#2563eb" />
-                <span>AI Parsing Engine Features</span>
-              </div>
-              <p className="resume-ai-card-sub">
-                Our intelligence pipeline automates candidate intake with enterprise accuracy.
-              </p>
-
-              <div className="resume-pipeline-features">
-                <div className="resume-feature-item">
-                  <div className="resume-feature-icon-box">
-                    <Zap size={16} color="#d97706" />
-                  </div>
-                  <div className="resume-feature-content">
-                    <strong>Instant Layout Extraction</strong>
-                    <p>Accurately maps contact info, work timelines, roles, and degrees.</p>
-                  </div>
-                </div>
-
-                <div className="resume-feature-item">
-                  <div className="resume-feature-icon-box">
-                    <Target size={16} color="#2563eb" />
-                  </div>
-                  <div className="resume-feature-content">
-                    <strong>5,000+ Normalized Skills</strong>
-                    <p>Canonicalizes variations (e.g. React.js, ReactJS) against industry ontologies.</p>
-                  </div>
-                </div>
-
-                <div className="resume-feature-item">
-                  <div className="resume-feature-icon-box">
-                    <ShieldCheck size={16} color="#16a34a" />
-                  </div>
-                  <div className="resume-feature-content">
-                    <strong>Enterprise Privacy Protection</strong>
-                    <p>Zero model retention, SOC-2 compliant, and strict GDPR adherence.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* Quick Metrics / Reassurance */}
-          <div
-            style={{
-              padding: '1.25rem',
-              background: '#f9fafb',
-              borderRadius: '16px',
-              border: '1px solid #e5e7eb',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-            }}
-          >
-            <div>
-              <span style={{ display: 'block', fontSize: '1.15rem', fontWeight: 800, color: '#131316' }}>
-                99.4%
-              </span>
-              <span style={{ fontSize: '0.75rem', color: '#71717a' }}>Field Extraction Accuracy</span>
-            </div>
-            <div style={{ width: '1px', height: '32px', background: '#e5e7eb' }} />
-            <div>
-              <span style={{ display: 'block', fontSize: '1.15rem', fontWeight: 800, color: '#131316' }}>
-                &lt; 2.5s
-              </span>
-              <span style={{ fontSize: '0.75rem', color: '#71717a' }}>Average Parsing Speed</span>
-            </div>
-          </div>
         </div>
       </div>
 
@@ -643,7 +522,7 @@ B.S. in Computer Science — University of California, Berkeley
                 <p>
                   {candidate?.email || job?.parsed_data?.email || 'parsed.candidate@talent.co'}
                   {(candidate?.years_experience || job?.parsed_data?.experience?.length) ? (
-                    <span style={{ marginLeft: '0.75rem', color: '#2563eb', fontWeight: 600 }}>
+                    <span className="resume-exp-badge">
                       • {candidate?.years_experience || (job?.parsed_data?.experience?.length * 1.5)} Years Experience
                     </span>
                   ) : null}
@@ -651,7 +530,7 @@ B.S. in Computer Science — University of California, Berkeley
               </div>
             </div>
 
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: '#dcfce7', color: '#15803d', padding: '0.35rem 0.85rem', borderRadius: '9999px', fontSize: '0.8rem', fontWeight: 600 }}>
+            <div className="resume-parsed-badge">
               <CheckCircle2 size={16} />
               <span>Parsed & Indexed Successfully</span>
             </div>
@@ -660,10 +539,10 @@ B.S. in Computer Science — University of California, Berkeley
           {/* Executive Summary */}
           {(candidate?.summary || job?.parsed_data?.summary) && (
             <div>
-              <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#71717a', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+              <span className="resume-section-eyebrow">
                 Executive Summary
               </span>
-              <p style={{ fontSize: '0.9rem', color: '#3f3f46', marginTop: '0.4rem', lineHeight: 1.55 }}>
+              <p className="resume-summary-text">
                 {candidate?.summary || job?.parsed_data?.summary}
               </p>
             </div>
@@ -672,7 +551,7 @@ B.S. in Computer Science — University of California, Berkeley
           {/* Extracted Normalized Skills */}
           {(candidate?.skills || job?.parsed_data?.skills)?.length > 0 && (
             <div>
-              <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#71717a', textTransform: 'uppercase', letterSpacing: '0.04em', display: 'block', marginBottom: '0.5rem' }}>
+              <span className="resume-section-eyebrow" style={{ display: 'block', marginBottom: '0.5rem' }}>
                 Extracted & Normalized Skills
               </span>
               <div className="resume-skills-chips-cloud">
@@ -725,20 +604,8 @@ B.S. in Computer Science — University of California, Berkeley
 
       {/* Error state alert */}
       {error && (
-        <div
-          style={{
-            marginTop: '1.5rem',
-            padding: '1rem 1.25rem',
-            borderRadius: '12px',
-            background: '#fef2f2',
-            border: '1px solid #fee2e2',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '1rem',
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', color: '#991b1b', fontSize: '0.875rem' }}>
+        <div className="resume-error-banner">
+          <div className="resume-error-left">
             <AlertCircle size={18} />
             <span>{error}</span>
           </div>

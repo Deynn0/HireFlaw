@@ -1,7 +1,8 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { User, LogOut, Shield, ChevronDown, Check } from 'lucide-react';
+import { User, LogOut, Shield, ChevronDown, Check, Sun, Moon, UploadCloud } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 
 const NAV_ITEMS = [
   {
@@ -38,6 +39,7 @@ export default function Navbar() {
   const navigate = useNavigate();
   const navRef = useRef(null);
   const { user, isAuthenticated, logout, quickDemoLogin } = useAuth();
+  const { theme, toggleTheme, isDark } = useTheme();
 
   // Close dropdown on outside click
   useEffect(() => {
@@ -163,6 +165,27 @@ export default function Navbar() {
 
           {/* Right Auth Section */}
           <div className="clerk-auth-cluster">
+            {/* Quick Upload Resume Button (Visible across all pages) */}
+            <Link to="/upload" className="clerk-navbar-upload-btn" title="Upload Resume">
+              <UploadCloud size={14} />
+              <span>Upload Resume</span>
+            </Link>
+
+            {/* Theme Toggle Button */}
+            <button
+              type="button"
+              className="clerk-theme-toggle"
+              onClick={toggleTheme}
+              title={isDark ? "Switch to Light mode" : "Switch to Dark mode"}
+              aria-label={isDark ? "Switch to Light mode" : "Switch to Dark mode"}
+            >
+              {isDark ? (
+                <Sun className="clerk-theme-icon sun-icon" size={16} />
+              ) : (
+                <Moon className="clerk-theme-icon moon-icon" size={16} />
+              )}
+            </button>
+
             {isAuthenticated && user ? (
               <div className="relative">
                 <button

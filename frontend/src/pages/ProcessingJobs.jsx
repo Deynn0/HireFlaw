@@ -267,10 +267,6 @@ export default function ProcessingJobs() {
       {/* ── Top Header & Telemetry Bar ────────────────────────────── */}
       <div className="jobs-header-top">
         <div>
-          <div className="jobs-title-badge">
-            <span className="pulse-dot" />
-            <span>FastAPI & Celery Task Worker Engine</span>
-          </div>
           <h1 className="jobs-title">Processing Jobs & Pipeline</h1>
           <p className="jobs-subtitle">
             Live telemetry of asynchronous resume parsing, multi-pass OCR extraction, normalized skill tagging, and vector embedding pipelines.
@@ -326,7 +322,7 @@ export default function ProcessingJobs() {
               {metrics.active > 0 ? <Loader2 className="w-4 h-4 animate-spin text-blue-600" /> : <Clock className="w-4 h-4" />}
             </div>
           </div>
-          <div className="jobs-stat-value" style={{ color: metrics.active > 0 ? '#2563eb' : '#09090b' }}>
+          <div className="jobs-stat-value" style={{ color: metrics.active > 0 ? '#2563eb' : undefined }}>
             {metrics.active}
           </div>
           <div className="jobs-stat-sub">
@@ -648,7 +644,7 @@ export default function ProcessingJobs() {
             </div>
 
             {/* Modal Tab Switcher */}
-            <div className="flex items-center border-b border-zinc-200 px-6 bg-zinc-50/70 gap-2 pt-2">
+            <div className="jobs-inspector-tab-bar flex items-center border-b border-zinc-200 px-6 bg-zinc-50/70 gap-2 pt-2">
               <button
                 type="button"
                 className={`jobs-tab-button ${modalTab === 'trace' ? 'active' : ''}`}
@@ -778,7 +774,7 @@ export default function ProcessingJobs() {
               {/* TAB 2: CANDIDATE ENTITIES */}
               {modalTab === 'candidate' && (
                 <div>
-                  <div className="bg-zinc-50 border border-zinc-200 rounded-xl p-4 mb-4">
+                  <div className="jobs-inspector-entity-card bg-zinc-50 border border-zinc-200 rounded-xl p-4 mb-4">
                     <div className="flex items-center justify-between mb-3">
                       <div>
                         <h4 className="font-bold text-zinc-900 text-base">
@@ -800,7 +796,7 @@ export default function ProcessingJobs() {
                     </div>
 
                     {activeJobModal.parsed_data?.summary && (
-                      <p className="text-xs text-zinc-600 mb-3 bg-white p-2.5 rounded border border-zinc-200/80 leading-relaxed">
+                      <p className="jobs-inspector-summary text-xs text-zinc-600 mb-3 bg-white p-2.5 rounded border border-zinc-200/80 leading-relaxed">
                         {activeJobModal.parsed_data.summary}
                       </p>
                     )}
@@ -825,7 +821,7 @@ export default function ProcessingJobs() {
               {modalTab === 'validation' && (
                 <div>
                   <div className="grid grid-cols-3 gap-3 mb-4">
-                    <div className="p-3 bg-zinc-50 border border-zinc-200 rounded-lg text-center">
+                    <div className="jobs-inspector-metric-card p-3 bg-zinc-50 border border-zinc-200 rounded-lg text-center">
                       <div className="text-2xl font-bold text-emerald-600">
                         {activeJobModal.validation?.overall_score || 95}%
                       </div>
@@ -833,7 +829,7 @@ export default function ProcessingJobs() {
                         Overall Confidence
                       </div>
                     </div>
-                    <div className="p-3 bg-zinc-50 border border-zinc-200 rounded-lg text-center">
+                    <div className="jobs-inspector-metric-card p-3 bg-zinc-50 border border-zinc-200 rounded-lg text-center">
                       <div className="text-2xl font-bold text-blue-600">
                         {activeJobModal.validation?.ocr_confidence || 98.4}%
                       </div>
@@ -841,7 +837,7 @@ export default function ProcessingJobs() {
                         OCR Legibility
                       </div>
                     </div>
-                    <div className="p-3 bg-zinc-50 border border-zinc-200 rounded-lg text-center">
+                    <div className="jobs-inspector-metric-card p-3 bg-zinc-50 border border-zinc-200 rounded-lg text-center">
                       <div className="text-2xl font-bold text-purple-600">
                         {activeJobModal.validation?.entity_completeness || 94}%
                       </div>
@@ -851,7 +847,7 @@ export default function ProcessingJobs() {
                     </div>
                   </div>
 
-                  <div className="text-xs text-zinc-600 bg-zinc-50 p-3 rounded-lg border border-zinc-200 leading-relaxed">
+                  <div className="jobs-inspector-info-box text-xs text-zinc-600 bg-zinc-50 p-3 rounded-lg border border-zinc-200 leading-relaxed">
                     <h5 className="font-semibold text-zinc-800 mb-1">Quality Assurance Summary</h5>
                     <p>
                       The resume was parsed using HireFlow’s multi-stage extraction engine. Contact data, career progression, and technical competencies were validated against the canonical ontology schema with high fidelity.

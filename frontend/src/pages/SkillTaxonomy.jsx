@@ -1,6 +1,8 @@
 import React, { useEffect, useState, useMemo, useCallback } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Layers,
+  Upload,
   Search,
   RefreshCw,
   Download,
@@ -393,13 +395,22 @@ export default function SkillTaxonomy() {
           </button>
           <button
             type="button"
-            className="tax-btn tax-btn-primary"
+            className="tax-btn"
             onClick={handleExportJson}
             title="Download full JSON taxonomy graph"
           >
             <Download size={15} />
             Export JSON
           </button>
+          <Link
+            to="/upload"
+            className="tax-btn tax-btn-primary"
+            style={{ textDecoration: 'none' }}
+            title="Upload candidate resume to map skills"
+          >
+            <Upload size={15} />
+            <span>Upload Resume</span>
+          </Link>
         </div>
       </div>
 

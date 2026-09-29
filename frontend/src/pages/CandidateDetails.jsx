@@ -11,6 +11,7 @@ import {
   Sparkles,
   Layers,
   Calendar,
+  Upload,
 } from 'lucide-react';
 import { useCandidate } from '../hooks/useCandidate';
 import Loading from '../components/Loading';
@@ -63,20 +64,25 @@ export default function CandidateDetails() {
         <Link to="/candidates" className="btn-clerk-secondary">
           <ArrowLeft size={16} /> All Candidates
         </Link>
-        <Link to={`/matching?candidateId=${candidate.id}`} className="btn-clerk-primary">
-          <Target size={16} /> Match With Jobs
-        </Link>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
+          <Link to="/upload" className="btn-clerk-primary">
+            <Upload size={15} /> Upload Resume
+          </Link>
+          <Link to={`/matching?candidateId=${candidate.id}`} className="btn-clerk-primary">
+            <Target size={16} /> Match With Jobs
+          </Link>
+        </div>
       </div>
 
       {/* ── Main Profile Header Card ────────────────────────────── */}
-      <div style={{ background: '#ffffff', border: '1px solid rgba(19, 19, 22, 0.08)', borderRadius: 20, padding: '2.25rem', boxShadow: '0 4px 16px rgba(0,0,0,0.02)', marginBottom: '1.75rem' }}>
+      <div className="candidate-profile-card" style={{ borderRadius: 20, padding: '2.25rem', marginBottom: '1.75rem' }}>
         <div style={{ display: 'flex', alignItems: 'flex-start', gap: '1.5rem', flexWrap: 'wrap' }}>
           <div className="talent-avatar-box" style={{ width: 64, height: 64, fontSize: '1.5rem', borderRadius: 16 }}>
             {initials}
           </div>
           <div style={{ flex: 1, minWidth: 260 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexWrap: 'wrap' }}>
-              <h1 style={{ margin: 0, fontSize: '1.85rem', fontWeight: 800, color: '#131316', letterSpacing: '-0.025em' }}>
+              <h1 className="talent-page-title" style={{ margin: 0 }}>
                 {candidate.name}
               </h1>
               {candidate.is_sample && (
