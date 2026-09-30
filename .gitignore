@@ -91,3 +91,4 @@ logs/
 
 # Alembic
 backend/app/database/migrations/versions/*.pyc
+vercel.js
