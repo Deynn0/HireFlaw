@@ -82,7 +82,7 @@ export default function CandidateDetails() {
           </div>
           <div style={{ flex: 1, minWidth: 260 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexWrap: 'wrap' }}>
-              <h1 className="talent-page-title" style={{ margin: 0 }}>
+              <h1 className="talent-page-title candidate-profile-name" style={{ margin: 0 }}>
                 {candidate.name}
               </h1>
               {candidate.is_sample && (
@@ -140,8 +140,8 @@ export default function CandidateDetails() {
 
       {/* ── Extracted Skills Showcase ───────────────────────────── */}
       {skills.length > 0 && (
-        <div style={{ background: '#ffffff', border: '1px solid rgba(19, 19, 22, 0.08)', borderRadius: 20, padding: '1.75rem', boxShadow: '0 4px 16px rgba(0,0,0,0.02)', marginBottom: '1.75rem' }}>
-          <h3 style={{ fontSize: '1rem', fontWeight: 700, color: '#131316', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+        <div className="candidate-section-card" style={{ marginBottom: '1.75rem' }}>
+          <h3 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             <Layers size={18} color="#2563eb" /> Extracted Skills & Competencies ({skills.length})
           </h3>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
@@ -156,22 +156,22 @@ export default function CandidateDetails() {
 
       {/* ── Work Experience Timeline ────────────────────────────── */}
       {experience.length > 0 && (
-        <div style={{ background: '#ffffff', border: '1px solid rgba(19, 19, 22, 0.08)', borderRadius: 20, padding: '1.75rem', boxShadow: '0 4px 16px rgba(0,0,0,0.02)', marginBottom: '1.75rem' }}>
-          <h3 style={{ fontSize: '1rem', fontWeight: 700, color: '#131316', marginBottom: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <Briefcase size={18} color="#131316" /> Work Experience
+        <div className="candidate-section-card" style={{ marginBottom: '1.75rem' }}>
+          <h3 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <Briefcase size={18} color="#3b82f6" /> Work Experience
           </h3>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
             {experience.map((exp, idx) => (
-              <div key={idx} style={{ borderLeft: '2px solid #131316', paddingLeft: '1.25rem', position: 'relative' }}>
-                <div style={{ position: 'absolute', left: -5, top: 4, width: 8, height: 8, borderRadius: '50%', background: '#131316' }} />
-                <h4 style={{ fontSize: '1rem', fontWeight: 700, color: '#131316', margin: 0 }}>
-                  {exp.title} <span style={{ color: '#71717a', fontWeight: 500 }}>at {exp.company}</span>
+              <div key={idx} style={{ borderLeft: '2px solid #3b82f6', paddingLeft: '1.25rem', position: 'relative' }}>
+                <div style={{ position: 'absolute', left: -5, top: 4, width: 8, height: 8, borderRadius: '50%', background: '#3b82f6' }} />
+                <h4 style={{ fontSize: '1rem', fontWeight: 700, margin: 0 }}>
+                  {exp.title} <span style={{ color: '#94a3b8', fontWeight: 500 }}>at {exp.company}</span>
                 </h4>
-                <p style={{ fontSize: '0.8rem', color: '#a1a1aa', margin: '0.25rem 0 0.5rem', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+                <p style={{ fontSize: '0.8rem', color: '#94a3b8', margin: '0.25rem 0 0.5rem', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
                   <Calendar size={13} /> {exp.start_date} – {exp.end_date || 'Present'}
                 </p>
                 {exp.description && (
-                  <p style={{ fontSize: '0.875rem', color: '#52525b', lineHeight: 1.55 }}>
+                  <p style={{ fontSize: '0.875rem', color: '#cbd5e1', lineHeight: 1.55 }}>
                     {exp.description}
                   </p>
                 )}
@@ -183,18 +183,18 @@ export default function CandidateDetails() {
 
       {/* ── Education Credentials ───────────────────────────────── */}
       {education.length > 0 && (
-        <div style={{ background: '#ffffff', border: '1px solid rgba(19, 19, 22, 0.08)', borderRadius: 20, padding: '1.75rem', boxShadow: '0 4px 16px rgba(0,0,0,0.02)' }}>
-          <h3 style={{ fontSize: '1rem', fontWeight: 700, color: '#131316', marginBottom: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <GraduationCap size={18} color="#16a34a" /> Education & Credentials
+        <div className="candidate-section-card">
+          <h3 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <GraduationCap size={18} color="#10b981" /> Education & Credentials
           </h3>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
             {education.map((edu, idx) => (
-              <div key={idx} style={{ borderLeft: '2px solid #16a34a', paddingLeft: '1.25rem', position: 'relative' }}>
-                <div style={{ position: 'absolute', left: -5, top: 4, width: 8, height: 8, borderRadius: '50%', background: '#16a34a' }} />
-                <h4 style={{ fontSize: '0.975rem', fontWeight: 700, color: '#131316', margin: 0 }}>
+              <div key={idx} style={{ borderLeft: '2px solid #10b981', paddingLeft: '1.25rem', position: 'relative' }}>
+                <div style={{ position: 'absolute', left: -5, top: 4, width: 8, height: 8, borderRadius: '50%', background: '#10b981' }} />
+                <h4 style={{ fontSize: '0.975rem', fontWeight: 700, margin: 0 }}>
                   {edu.degree} in {edu.field}
                 </h4>
-                <p style={{ fontSize: '0.825rem', color: '#71717a', marginTop: '0.2rem' }}>
+                <p style={{ fontSize: '0.825rem', color: '#94a3b8', marginTop: '0.2rem' }}>
                   {edu.institution} {edu.start_year || edu.end_year ? `(${edu.start_year || ''} – ${edu.end_year || ''})` : ''}
                 </p>
               </div>

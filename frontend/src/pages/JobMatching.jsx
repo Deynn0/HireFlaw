@@ -220,23 +220,23 @@ export default function JobMatching() {
   // Verdict style & text
   let verdictClass = 'verdict-strong';
   let verdictLabel = 'Strong Fit';
-  let verdictColor = '#2563eb';
+  let verdictColor = '#3b82f6';
   if (overallPct >= 85) {
     verdictClass = 'verdict-exceptional';
     verdictLabel = 'Exceptional Match';
-    verdictColor = '#16a34a';
+    verdictColor = '#10b981';
   } else if (overallPct >= 70) {
     verdictClass = 'verdict-strong';
     verdictLabel = 'Strong Match';
-    verdictColor = '#2563eb';
+    verdictColor = '#3b82f6';
   } else if (overallPct >= 50) {
     verdictClass = 'verdict-moderate';
     verdictLabel = 'Moderate Match';
-    verdictColor = '#d97706';
+    verdictColor = '#f59e0b';
   } else {
     verdictClass = 'verdict-low';
     verdictLabel = 'Growth Potential';
-    verdictColor = '#dc2626';
+    verdictColor = '#f43f5e';
   }
 
   return (
@@ -584,8 +584,8 @@ export default function JobMatching() {
                   medalColor = '#9a3412';
                 }
 
-                let scoreColor = '#16a34a';
-                if (scorePct < 60) scoreColor = '#dc2626';
+                let scoreColor = '#10b981';
+                if (scorePct < 60) scoreColor = '#f43f5e';
                 else if (scorePct < 75) scoreColor = '#f59e0b';
 
                 return (

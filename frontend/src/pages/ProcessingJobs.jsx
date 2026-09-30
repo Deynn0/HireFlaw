@@ -396,10 +396,13 @@ export default function ProcessingJobs() {
         </div>
 
         <div className="jobs-search-wrap">
-          <Search className="w-4 h-4 jobs-search-icon" />
+          <span className="jobs-search-icon">
+            <Search size={16} />
+          </span>
           <input
             type="text"
             className="jobs-search-input"
+            style={{ paddingLeft: '2.5rem' }}
             placeholder="Search by candidate, filename, or Job ID..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
