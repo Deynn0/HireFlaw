@@ -1,7 +1,9 @@
 """Integration tests for the matching API."""
 
 import uuid
+from collections.abc import AsyncGenerator
 from unittest.mock import patch
+
 import pytest
 from httpx import ASGITransport, AsyncClient
 from sqlalchemy import select
@@ -21,7 +23,7 @@ AUTH_HEADERS = {"X-API-Key": settings.API_KEY}
 
 
 @pytest.fixture(autouse=True)
-def ensure_sample_data():
+def ensure_sample_data() -> None:
     """Ensure at least sample candidates and jobs exist in store."""
     cands = store.list_candidates(page=1, page_size=10)["items"]
     if not cands:
@@ -46,7 +48,7 @@ def valid_job_id() -> str:
 
 
 @pytest.fixture
-async def client():
+async def client() -> AsyncGenerator[AsyncClient, None]:
     """Async HTTP test client."""
     async with AsyncClient(
         transport=ASGITransport(app=app),
@@ -56,7 +58,11 @@ async def client():
 
 
 @pytest.mark.asyncio
-async def test_match_api_success(client: AsyncClient, valid_candidate_id: str, valid_job_id: str):
+async def test_match_api_success(
+    client: AsyncClient,
+    valid_candidate_id: str,
+    valid_job_id: str,
+) -> None:
     """1. Valid request returns a successful response (200 or expected status)."""
     payload = {
         "candidate_id": valid_candidate_id,
@@ -81,7 +87,7 @@ async def test_match_api_success(client: AsyncClient, valid_candidate_id: str, v
 
 
 @pytest.mark.asyncio
-async def test_match_api_empty_request(client: AsyncClient):
+async def test_match_api_empty_request(client: AsyncClient) -> None:
     """2. Empty request body is handled correctly."""
     response = await client.post(
         "/api/v1/matching/match",
@@ -94,7 +100,11 @@ async def test_match_api_empty_request(client: AsyncClient):
 
 
 @pytest.mark.asyncio
-async def test_match_api_missing_required_fields(client: AsyncClient, valid_candidate_id: str, valid_job_id: str):
+async def test_match_api_missing_required_fields(
+    client: AsyncClient,
+    valid_candidate_id: str,
+    valid_job_id: str,
+) -> None:
     """3. Missing required fields return a validation error."""
     # Missing job_id
     response = await client.post(
@@ -118,7 +128,7 @@ async def test_match_api_missing_required_fields(client: AsyncClient, valid_cand
 
 
 @pytest.mark.asyncio
-async def test_match_api_invalid_input_types(client: AsyncClient):
+async def test_match_api_invalid_input_types(client: AsyncClient) -> None:
     """4. Incorrect data types are rejected."""
     payload = {
         "candidate_id": 12345,
@@ -134,7 +144,7 @@ async def test_match_api_invalid_input_types(client: AsyncClient):
 
 
 @pytest.mark.asyncio
-async def test_match_api_invalid_id_format(client: AsyncClient):
+async def test_match_api_invalid_id_format(client: AsyncClient) -> None:
     """5. Invalid candidate/job ID format is handled correctly."""
     payload = {
         "candidate_id": "not-a-uuid",
@@ -149,7 +159,10 @@ async def test_match_api_invalid_id_format(client: AsyncClient):
 
 
 @pytest.mark.asyncio
-async def test_match_api_nonexistent_candidate(client: AsyncClient, valid_job_id: str):
+async def test_match_api_nonexistent_candidate(
+    client: AsyncClient,
+    valid_job_id: str,
+) -> None:
     """6. Request with a candidate ID that does not exist is handled correctly."""
     nonexistent_cid = str(uuid.uuid4())
     payload = {
@@ -167,7 +180,10 @@ async def test_match_api_nonexistent_candidate(client: AsyncClient, valid_job_id
 
 
 @pytest.mark.asyncio
-async def test_match_api_nonexistent_job(client: AsyncClient, valid_candidate_id: str):
+async def test_match_api_nonexistent_job(
+    client: AsyncClient,
+    valid_candidate_id: str,
+) -> None:
     """7. Request with a job ID that does not exist is handled correctly."""
     nonexistent_jid = str(uuid.uuid4())
     payload = {
@@ -185,7 +201,10 @@ async def test_match_api_nonexistent_job(client: AsyncClient, valid_candidate_id
 
 
 @pytest.mark.asyncio
-async def test_match_api_no_matching_results(client: AsyncClient, valid_job_id: str):
+async def test_match_api_no_matching_results(
+    client: AsyncClient,
+    valid_job_id: str,
+) -> None:
     """8. Valid input with no matching results returns the expected empty response."""
     nonexistent_candidates = [str(uuid.uuid4()), str(uuid.uuid4())]
     payload = {
@@ -204,7 +223,10 @@ async def test_match_api_no_matching_results(client: AsyncClient, valid_job_id: 
 
 
 @pytest.mark.asyncio
-async def test_match_api_multiple_matches(client: AsyncClient, valid_job_id: str):
+async def test_match_api_multiple_matches(
+    client: AsyncClient,
+    valid_job_id: str,
+) -> None:
     """9. Multiple matching results are returned correctly."""
     cands = store.list_candidates(page=1, page_size=10)["items"]
     target_cids = [str(cands[0]["id"]), str(cands[1]["id"])]
@@ -226,7 +248,11 @@ async def test_match_api_multiple_matches(client: AsyncClient, valid_job_id: str
 
 
 @pytest.mark.asyncio
-async def test_match_api_match_score_range(client: AsyncClient, valid_candidate_id: str, valid_job_id: str):
+async def test_match_api_match_score_range(
+    client: AsyncClient,
+    valid_candidate_id: str,
+    valid_job_id: str,
+) -> None:
     """10. Match scores stay within the expected range, such as 0–100 (or 0.0–1.0)."""
     payload = {
         "candidate_id": valid_candidate_id,
@@ -252,7 +278,10 @@ async def test_match_api_match_score_range(client: AsyncClient, valid_candidate_
 
 
 @pytest.mark.asyncio
-async def test_match_api_result_ordering(client: AsyncClient, valid_job_id: str):
+async def test_match_api_result_ordering(
+    client: AsyncClient,
+    valid_job_id: str,
+) -> None:
     """11. Results are sorted by score if ranking is part of the API contract."""
     cands = store.list_candidates(page=1, page_size=10)["items"]
     cids = [str(c["id"]) for c in cands[:5]]
@@ -280,7 +309,11 @@ async def test_match_api_result_ordering(client: AsyncClient, valid_job_id: str)
 
 
 @pytest.mark.asyncio
-async def test_match_api_database_error(client: AsyncClient, valid_candidate_id: str, valid_job_id: str):
+async def test_match_api_database_error(
+    client: AsyncClient,
+    valid_candidate_id: str,
+    valid_job_id: str,
+) -> None:
     """12. Database failures are handled without exposing internal error details."""
     payload = {
         "candidate_id": valid_candidate_id,
@@ -308,7 +341,11 @@ async def test_match_api_database_error(client: AsyncClient, valid_candidate_id:
 
 
 @pytest.mark.asyncio
-async def test_match_api_unauthorized(client: AsyncClient, valid_candidate_id: str, valid_job_id: str):
+async def test_match_api_unauthorized(
+    client: AsyncClient,
+    valid_candidate_id: str,
+    valid_job_id: str,
+) -> None:
     """13. Missing or invalid authentication is rejected, if the endpoint requires authentication."""
     payload = {
         "candidate_id": valid_candidate_id,
@@ -330,7 +367,11 @@ async def test_match_api_unauthorized(client: AsyncClient, valid_candidate_id: s
 
 
 @pytest.mark.asyncio
-async def test_match_api_response_schema(client: AsyncClient, valid_candidate_id: str, valid_job_id: str):
+async def test_match_api_response_schema(
+    client: AsyncClient,
+    valid_candidate_id: str,
+    valid_job_id: str,
+) -> None:
     """14. Response fields and data types match the expected schema."""
     payload = {
         "candidate_id": valid_candidate_id,
@@ -360,7 +401,7 @@ async def test_match_api_response_schema(client: AsyncClient, valid_candidate_id
 
 
 @pytest.mark.asyncio
-async def test_match_api_database_integration(client: AsyncClient):
+async def test_match_api_database_integration(client: AsyncClient) -> None:
     """15. Matching results correctly reflect the data stored in the test database."""
     await init_db()
 
@@ -414,4 +455,5 @@ async def test_match_api_database_integration(client: AsyncClient):
         res = await session.execute(match_stmt)
         persisted_match = res.scalar_one_or_none()
         assert persisted_match is not None
+        assert persisted_match.overall_score is not None
         assert float(persisted_match.overall_score) == pytest.approx(data["overall_score"], abs=1e-2)

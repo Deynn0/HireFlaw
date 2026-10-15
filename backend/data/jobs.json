@@ -1194,5 +1194,447 @@
         "Resume layout is well-structured and optimized for automated ATS systems."
       ]
     }
+  },
+  "c0ec3171-e4c0-443a-98c4-0e339ebcb8c2": {
+    "job_id": "c0ec3171-e4c0-443a-98c4-0e339ebcb8c2",
+    "status": "processing",
+    "candidate_id": null,
+    "processing_time_ms": null,
+    "estimated_seconds": 5,
+    "error": null,
+    "parsed_data": null,
+    "created_at": "2026-10-15T10:17:02.639741+00:00",
+    "filename": "resume.txt",
+    "file_path": "data\\resumes\\c0ec3171-e4c0-443a-98c4-0e339ebcb8c2_resume.txt",
+    "file_type": "txt",
+    "webhook_url": null
+  },
+  "36695fbb-7c8c-4348-afd0-c869d40e2b24": {
+    "job_id": "36695fbb-7c8c-4348-afd0-c869d40e2b24",
+    "status": "processing",
+    "candidate_id": null,
+    "processing_time_ms": null,
+    "estimated_seconds": 5,
+    "error": null,
+    "parsed_data": null,
+    "created_at": "2026-10-15T10:17:08.897256+00:00",
+    "filename": "resume.pdf",
+    "file_path": "data\\resumes\\36695fbb-7c8c-4348-afd0-c869d40e2b24_resume.pdf",
+    "file_type": "pdf",
+    "webhook_url": null
+  },
+  "09c92b19-1e85-4c13-b198-d5c601d19a3e": {
+    "job_id": "09c92b19-1e85-4c13-b198-d5c601d19a3e",
+    "status": "processing",
+    "candidate_id": null,
+    "processing_time_ms": null,
+    "estimated_seconds": 5,
+    "error": null,
+    "parsed_data": null,
+    "created_at": "2026-10-15T10:17:09.506601+00:00",
+    "filename": "resume.docx",
+    "file_path": "data\\resumes\\09c92b19-1e85-4c13-b198-d5c601d19a3e_resume.docx",
+    "file_type": "docx",
+    "webhook_url": null
+  },
+  "32cb1cda-cf2a-4ad5-995e-4f30802d0f59": {
+    "job_id": "32cb1cda-cf2a-4ad5-995e-4f30802d0f59",
+    "status": "processing",
+    "candidate_id": null,
+    "processing_time_ms": null,
+    "estimated_seconds": 5,
+    "error": null,
+    "parsed_data": null,
+    "created_at": "2026-10-15T10:17:09.569603+00:00",
+    "filename": "resume.txt",
+    "file_path": "data\\resumes\\32cb1cda-cf2a-4ad5-995e-4f30802d0f59_resume.txt",
+    "file_type": "txt",
+    "webhook_url": null
+  },
+  "8423f74c-34e0-4fd7-bbd2-7409c95d888b": {
+    "job_id": "8423f74c-34e0-4fd7-bbd2-7409c95d888b",
+    "status": "processing",
+    "candidate_id": null,
+    "processing_time_ms": null,
+    "estimated_seconds": 5,
+    "error": null,
+    "parsed_data": null,
+    "created_at": "2026-10-15T10:17:09.694781+00:00",
+    "filename": "resume_unicode.txt",
+    "file_path": "data\\resumes\\8423f74c-34e0-4fd7-bbd2-7409c95d888b_resume_unicode.txt",
+    "file_type": "txt",
+    "webhook_url": null
+  },
+  "7bb2ab54-a55f-491f-8e0a-c8af829155f1": {
+    "job_id": "7bb2ab54-a55f-491f-8e0a-c8af829155f1",
+    "status": "processing",
+    "candidate_id": null,
+    "processing_time_ms": null,
+    "estimated_seconds": 5,
+    "error": null,
+    "parsed_data": null,
+    "created_at": "2026-10-15T10:17:09.763362+00:00",
+    "filename": "scanned_resume.pdf",
+    "file_path": "data\\resumes\\7bb2ab54-a55f-491f-8e0a-c8af829155f1_scanned_resume.pdf",
+    "file_type": "pdf",
+    "webhook_url": null
+  },
+  "25ac0956-c477-431c-bba5-34213138e30f": {
+    "job_id": "25ac0956-c477-431c-bba5-34213138e30f",
+    "status": "processing",
+    "candidate_id": null,
+    "processing_time_ms": null,
+    "estimated_seconds": 5,
+    "error": null,
+    "parsed_data": null,
+    "created_at": "2026-10-15T10:17:09.825190+00:00",
+    "filename": "sparse.txt",
+    "file_path": "data\\resumes\\25ac0956-c477-431c-bba5-34213138e30f_sparse.txt",
+    "file_type": "txt",
+    "webhook_url": null
+  },
+  "94a75b8f-2def-47b4-902a-bc0d5bc47646": {
+    "job_id": "94a75b8f-2def-47b4-902a-bc0d5bc47646",
+    "status": "failed",
+    "candidate_id": null,
+    "processing_time_ms": 14,
+    "estimated_seconds": 5,
+    "error": "Simulated parser crash: GPU OOM error",
+    "parsed_data": null,
+    "created_at": "2026-10-15T10:17:09.896165+00:00",
+    "filename": "resume.txt",
+    "file_path": "data\\resumes\\94a75b8f-2def-47b4-902a-bc0d5bc47646_resume.txt",
+    "file_type": "txt",
+    "webhook_url": null
+  },
+  "4e23d997-f408-40c2-955f-09512ffea882": {
+    "job_id": "4e23d997-f408-40c2-955f-09512ffea882",
+    "status": "processing",
+    "candidate_id": null,
+    "processing_time_ms": null,
+    "estimated_seconds": 5,
+    "error": null,
+    "parsed_data": null,
+    "created_at": "2026-10-15T10:17:10.273685+00:00",
+    "filename": "resume.txt",
+    "file_path": "data\\resumes\\4e23d997-f408-40c2-955f-09512ffea882_resume.txt",
+    "file_type": "txt",
+    "webhook_url": null
+  },
+  "cb425358-04b8-44f9-a0bc-13e4f044a8cf": {
+    "job_id": "cb425358-04b8-44f9-a0bc-13e4f044a8cf",
+    "status": "completed",
+    "candidate_id": "7803b9cc-374c-4076-ba25-a068f62f4b17",
+    "processing_time_ms": 53,
+    "estimated_seconds": 5,
+    "error": null,
+    "parsed_data": {
+      "name": "Bob Builder",
+      "email": "bob@example.com",
+      "phone": "",
+      "linkedin": "",
+      "location": {
+        "city": "Masonry",
+        "country": "CA",
+        "remote": true
+      },
+      "summary": "Results-driven Software Developer with proven expertise in Communication, Problem Solving, Teamwork. Demonstrated track record of delivering scalable applications, clean frontend interfaces, and reliable backend systems.",
+      "years_experience": 0.0,
+      "experience": [],
+      "education": [],
+      "skills": [
+        "Communication",
+        "Problem Solving",
+        "Teamwork"
+      ],
+      "certifications": [],
+      "projects": [],
+      "publications": [],
+      "validation": {
+        "quality_score": 55,
+        "status": "needs_review",
+        "passed_checks": 5,
+        "total_checks": 7,
+        "issues": [
+          {
+            "field": "phone",
+            "severity": "info",
+            "code": "MISSING_PHONE",
+            "message": "No direct telephone number was identified.",
+            "suggestion": "Provide a phone number with country or area code for recruiter contact."
+          },
+          {
+            "field": "experience",
+            "severity": "critical",
+            "code": "NO_EXPERIENCE_FOUND",
+            "message": "No work history or employment entries were detected.",
+            "suggestion": "Add relevant job roles, company names, employment dates, and achievement bullets."
+          },
+          {
+            "field": "skills",
+            "severity": "info",
+            "code": "FEW_SKILLS_LISTED",
+            "message": "Only 3 skill(s) detected. Industry recommendation is 8\u201315 relevant skills.",
+            "suggestion": "Highlight more tools, methodologies, frameworks, and programming languages."
+          },
+          {
+            "field": "education",
+            "severity": "warning",
+            "code": "MISSING_EDUCATION",
+            "message": "No education degree or institution could be confirmed.",
+            "suggestion": "Add degrees, universities, graduation years, or relevant coursework."
+          }
+        ],
+        "auto_fixes_applied": [],
+        "recommendations": [
+          "Provide a phone number with country or area code for recruiter contact.",
+          "Add relevant job roles, company names, employment dates, and achievement bullets.",
+          "Highlight more tools, methodologies, frameworks, and programming languages.",
+          "Add degrees, universities, graduation years, or relevant coursework."
+        ]
+      }
+    },
+    "created_at": "2026-10-15T10:17:10.332155+00:00",
+    "filename": "bob_resume.txt",
+    "file_path": "data\\resumes\\cb425358-04b8-44f9-a0bc-13e4f044a8cf_bob_resume.txt",
+    "file_type": "txt",
+    "webhook_url": null,
+    "validation": {
+      "quality_score": 55,
+      "status": "needs_review",
+      "passed_checks": 5,
+      "total_checks": 7,
+      "issues": [
+        {
+          "field": "phone",
+          "severity": "info",
+          "code": "MISSING_PHONE",
+          "message": "No direct telephone number was identified.",
+          "suggestion": "Provide a phone number with country or area code for recruiter contact."
+        },
+        {
+          "field": "experience",
+          "severity": "critical",
+          "code": "NO_EXPERIENCE_FOUND",
+          "message": "No work history or employment entries were detected.",
+          "suggestion": "Add relevant job roles, company names, employment dates, and achievement bullets."
+        },
+        {
+          "field": "skills",
+          "severity": "info",
+          "code": "FEW_SKILLS_LISTED",
+          "message": "Only 3 skill(s) detected. Industry recommendation is 8\u201315 relevant skills.",
+          "suggestion": "Highlight more tools, methodologies, frameworks, and programming languages."
+        },
+        {
+          "field": "education",
+          "severity": "warning",
+          "code": "MISSING_EDUCATION",
+          "message": "No education degree or institution could be confirmed.",
+          "suggestion": "Add degrees, universities, graduation years, or relevant coursework."
+        }
+      ],
+      "auto_fixes_applied": [],
+      "recommendations": [
+        "Provide a phone number with country or area code for recruiter contact.",
+        "Add relevant job roles, company names, employment dates, and achievement bullets.",
+        "Highlight more tools, methodologies, frameworks, and programming languages.",
+        "Add degrees, universities, graduation years, or relevant coursework."
+      ]
+    }
+  },
+  "1f257f71-482d-4820-9252-a0f16204a785": {
+    "job_id": "1f257f71-482d-4820-9252-a0f16204a785",
+    "status": "processing",
+    "candidate_id": null,
+    "processing_time_ms": null,
+    "estimated_seconds": 5,
+    "error": null,
+    "parsed_data": null,
+    "created_at": "2026-10-15T10:17:10.414881+00:00",
+    "filename": "bob_resume.txt",
+    "file_path": "data\\resumes\\1f257f71-482d-4820-9252-a0f16204a785_bob_resume.txt",
+    "file_type": "txt",
+    "webhook_url": null
+  },
+  "59eb3cb9-21ad-457a-9d94-df247dc27f10": {
+    "job_id": "59eb3cb9-21ad-457a-9d94-df247dc27f10",
+    "status": "processing",
+    "candidate_id": null,
+    "processing_time_ms": null,
+    "estimated_seconds": 5,
+    "error": null,
+    "parsed_data": null,
+    "created_at": "2026-10-15T10:17:10.460095+00:00",
+    "filename": "list_test.txt",
+    "file_path": "data\\resumes\\59eb3cb9-21ad-457a-9d94-df247dc27f10_list_test.txt",
+    "file_type": "txt",
+    "webhook_url": null
+  },
+  "5c3a3bd5-3087-4035-8b66-d348bff514b7": {
+    "job_id": "5c3a3bd5-3087-4035-8b66-d348bff514b7",
+    "status": "processing",
+    "candidate_id": null,
+    "processing_time_ms": null,
+    "estimated_seconds": 5,
+    "error": null,
+    "parsed_data": null,
+    "created_at": "2026-10-15T10:17:10.633418+00:00",
+    "filename": "schema_check.txt",
+    "file_path": "data\\resumes\\5c3a3bd5-3087-4035-8b66-d348bff514b7_schema_check.txt",
+    "file_type": "txt",
+    "webhook_url": null
+  },
+  "07a47873-aead-4040-ac20-ee149a9eefd3": {
+    "job_id": "07a47873-aead-4040-ac20-ee149a9eefd3",
+    "status": "completed",
+    "candidate_id": "141997f8-87ad-42c0-9868-da2531edbe7f",
+    "processing_time_ms": 38,
+    "estimated_seconds": 5,
+    "error": null,
+    "parsed_data": {
+      "name": "Candidate",
+      "email": "candidate@example.com",
+      "phone": "",
+      "linkedin": "",
+      "location": {
+        "city": "Remote",
+        "country": "",
+        "remote": true
+      },
+      "summary": "Results-driven Software Developer with proven expertise in Communication, Problem Solving, Teamwork. Demonstrated track record of delivering scalable applications, clean frontend interfaces, and reliable backend systems.",
+      "years_experience": 0.0,
+      "experience": [],
+      "education": [],
+      "skills": [
+        "Communication",
+        "Problem Solving",
+        "Teamwork"
+      ],
+      "certifications": [],
+      "projects": [],
+      "publications": [],
+      "validation": {
+        "quality_score": 40,
+        "status": "needs_review",
+        "passed_checks": 4,
+        "total_checks": 7,
+        "issues": [
+          {
+            "field": "email",
+            "severity": "critical",
+            "code": "MISSING_EMAIL",
+            "message": "No standard contact email address could be confirmed.",
+            "suggestion": "Include a direct, professional email address (e.g. name@example.com)."
+          },
+          {
+            "field": "phone",
+            "severity": "info",
+            "code": "MISSING_PHONE",
+            "message": "No direct telephone number was identified.",
+            "suggestion": "Provide a phone number with country or area code for recruiter contact."
+          },
+          {
+            "field": "experience",
+            "severity": "critical",
+            "code": "NO_EXPERIENCE_FOUND",
+            "message": "No work history or employment entries were detected.",
+            "suggestion": "Add relevant job roles, company names, employment dates, and achievement bullets."
+          },
+          {
+            "field": "skills",
+            "severity": "info",
+            "code": "FEW_SKILLS_LISTED",
+            "message": "Only 3 skill(s) detected. Industry recommendation is 8\u201315 relevant skills.",
+            "suggestion": "Highlight more tools, methodologies, frameworks, and programming languages."
+          },
+          {
+            "field": "education",
+            "severity": "warning",
+            "code": "MISSING_EDUCATION",
+            "message": "No education degree or institution could be confirmed.",
+            "suggestion": "Add degrees, universities, graduation years, or relevant coursework."
+          }
+        ],
+        "auto_fixes_applied": [],
+        "recommendations": [
+          "Include a direct, professional email address (e.g. name@example.com).",
+          "Provide a phone number with country or area code for recruiter contact.",
+          "Add relevant job roles, company names, employment dates, and achievement bullets.",
+          "Highlight more tools, methodologies, frameworks, and programming languages.",
+          "Add degrees, universities, graduation years, or relevant coursework."
+        ]
+      }
+    },
+    "created_at": "2026-10-15T10:17:10.740513+00:00",
+    "filename": "resume.txt",
+    "file_path": "data\\resumes\\07a47873-aead-4040-ac20-ee149a9eefd3_resume.txt",
+    "file_type": "txt",
+    "webhook_url": null,
+    "validation": {
+      "quality_score": 40,
+      "status": "needs_review",
+      "passed_checks": 4,
+      "total_checks": 7,
+      "issues": [
+        {
+          "field": "email",
+          "severity": "critical",
+          "code": "MISSING_EMAIL",
+          "message": "No standard contact email address could be confirmed.",
+          "suggestion": "Include a direct, professional email address (e.g. name@example.com)."
+        },
+        {
+          "field": "phone",
+          "severity": "info",
+          "code": "MISSING_PHONE",
+          "message": "No direct telephone number was identified.",
+          "suggestion": "Provide a phone number with country or area code for recruiter contact."
+        },
+        {
+          "field": "experience",
+          "severity": "critical",
+          "code": "NO_EXPERIENCE_FOUND",
+          "message": "No work history or employment entries were detected.",
+          "suggestion": "Add relevant job roles, company names, employment dates, and achievement bullets."
+        },
+        {
+          "field": "skills",
+          "severity": "info",
+          "code": "FEW_SKILLS_LISTED",
+          "message": "Only 3 skill(s) detected. Industry recommendation is 8\u201315 relevant skills.",
+          "suggestion": "Highlight more tools, methodologies, frameworks, and programming languages."
+        },
+        {
+          "field": "education",
+          "severity": "warning",
+          "code": "MISSING_EDUCATION",
+          "message": "No education degree or institution could be confirmed.",
+          "suggestion": "Add degrees, universities, graduation years, or relevant coursework."
+        }
+      ],
+      "auto_fixes_applied": [],
+      "recommendations": [
+        "Include a direct, professional email address (e.g. name@example.com).",
+        "Provide a phone number with country or area code for recruiter contact.",
+        "Add relevant job roles, company names, employment dates, and achievement bullets.",
+        "Highlight more tools, methodologies, frameworks, and programming languages.",
+        "Add degrees, universities, graduation years, or relevant coursework."
+      ]
+    }
+  },
+  "5298757e-c311-44fa-b497-e5817c58f6d1": {
+    "job_id": "5298757e-c311-44fa-b497-e5817c58f6d1",
+    "status": "processing",
+    "candidate_id": null,
+    "processing_time_ms": null,
+    "estimated_seconds": 5,
+    "error": null,
+    "parsed_data": null,
+    "created_at": "2026-10-15T10:17:10.808882+00:00",
+    "filename": "resume.txt",
+    "file_path": "data\\resumes\\5298757e-c311-44fa-b497-e5817c58f6d1_resume.txt",
+    "file_type": "txt",
+    "webhook_url": null
   }
 }

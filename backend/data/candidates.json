@@ -1165,5 +1165,145 @@
       ]
     },
     "created_at": "2026-09-29T04:25:05.345711+00:00"
+  },
+  "7803b9cc-374c-4076-ba25-a068f62f4b17": {
+    "id": "7803b9cc-374c-4076-ba25-a068f62f4b17",
+    "name": "Bob Builder",
+    "email": "bob@example.com",
+    "phone": "",
+    "linkedin": "",
+    "location": {
+      "city": "Masonry",
+      "country": "CA",
+      "remote": true
+    },
+    "summary": "Results-driven Software Developer with proven expertise in Communication, Problem Solving, Teamwork. Demonstrated track record of delivering scalable applications, clean frontend interfaces, and reliable backend systems.",
+    "years_experience": 0.0,
+    "skills": [
+      "Communication",
+      "Problem Solving",
+      "Teamwork"
+    ],
+    "experience": [],
+    "education": [],
+    "projects": [],
+    "validation": {
+      "quality_score": 55,
+      "status": "needs_review",
+      "passed_checks": 5,
+      "total_checks": 7,
+      "issues": [
+        {
+          "field": "phone",
+          "severity": "info",
+          "code": "MISSING_PHONE",
+          "message": "No direct telephone number was identified.",
+          "suggestion": "Provide a phone number with country or area code for recruiter contact."
+        },
+        {
+          "field": "experience",
+          "severity": "critical",
+          "code": "NO_EXPERIENCE_FOUND",
+          "message": "No work history or employment entries were detected.",
+          "suggestion": "Add relevant job roles, company names, employment dates, and achievement bullets."
+        },
+        {
+          "field": "skills",
+          "severity": "info",
+          "code": "FEW_SKILLS_LISTED",
+          "message": "Only 3 skill(s) detected. Industry recommendation is 8\u201315 relevant skills.",
+          "suggestion": "Highlight more tools, methodologies, frameworks, and programming languages."
+        },
+        {
+          "field": "education",
+          "severity": "warning",
+          "code": "MISSING_EDUCATION",
+          "message": "No education degree or institution could be confirmed.",
+          "suggestion": "Add degrees, universities, graduation years, or relevant coursework."
+        }
+      ],
+      "auto_fixes_applied": [],
+      "recommendations": [
+        "Provide a phone number with country or area code for recruiter contact.",
+        "Add relevant job roles, company names, employment dates, and achievement bullets.",
+        "Highlight more tools, methodologies, frameworks, and programming languages.",
+        "Add degrees, universities, graduation years, or relevant coursework."
+      ]
+    },
+    "created_at": "2026-10-15T10:17:10.385191+00:00"
+  },
+  "141997f8-87ad-42c0-9868-da2531edbe7f": {
+    "id": "141997f8-87ad-42c0-9868-da2531edbe7f",
+    "name": "Candidate",
+    "email": "candidate@example.com",
+    "phone": "",
+    "linkedin": "",
+    "location": {
+      "city": "Remote",
+      "country": "",
+      "remote": true
+    },
+    "summary": "Results-driven Software Developer with proven expertise in Communication, Problem Solving, Teamwork. Demonstrated track record of delivering scalable applications, clean frontend interfaces, and reliable backend systems.",
+    "years_experience": 0.0,
+    "skills": [
+      "Communication",
+      "Problem Solving",
+      "Teamwork"
+    ],
+    "experience": [],
+    "education": [],
+    "projects": [],
+    "validation": {
+      "quality_score": 40,
+      "status": "needs_review",
+      "passed_checks": 4,
+      "total_checks": 7,
+      "issues": [
+        {
+          "field": "email",
+          "severity": "critical",
+          "code": "MISSING_EMAIL",
+          "message": "No standard contact email address could be confirmed.",
+          "suggestion": "Include a direct, professional email address (e.g. name@example.com)."
+        },
+        {
+          "field": "phone",
+          "severity": "info",
+          "code": "MISSING_PHONE",
+          "message": "No direct telephone number was identified.",
+          "suggestion": "Provide a phone number with country or area code for recruiter contact."
+        },
+        {
+          "field": "experience",
+          "severity": "critical",
+          "code": "NO_EXPERIENCE_FOUND",
+          "message": "No work history or employment entries were detected.",
+          "suggestion": "Add relevant job roles, company names, employment dates, and achievement bullets."
+        },
+        {
+          "field": "skills",
+          "severity": "info",
+          "code": "FEW_SKILLS_LISTED",
+          "message": "Only 3 skill(s) detected. Industry recommendation is 8\u201315 relevant skills.",
+          "suggestion": "Highlight more tools, methodologies, frameworks, and programming languages."
+        },
+        {
+          "field": "education",
+          "severity": "warning",
+          "code": "MISSING_EDUCATION",
+          "message": "No education degree or institution could be confirmed.",
+          "suggestion": "Add degrees, universities, graduation years, or relevant coursework."
+        }
+      ],
+      "auto_fixes_applied": [],
+      "recommendations": [
+        "Include a direct, professional email address (e.g. name@example.com).",
+        "Provide a phone number with country or area code for recruiter contact.",
+        "Add relevant job roles, company names, employment dates, and achievement bullets.",
+        "Highlight more tools, methodologies, frameworks, and programming languages.",
+        "Add degrees, universities, graduation years, or relevant coursework."
+      ]
+    },
+    "created_at": "2026-10-15T10:17:10.780890+00:00"
   }
 }

@@ -59,7 +59,7 @@ class MatchingService:
             raise HTTPException(status_code=404, detail="Job not found.")
 
         # Candidate raw skills
-        raw_c_skills = candidate.get("skills") if candidate else []
+        raw_c_skills = (candidate.get("skills") if candidate else None) or []
         c_skills_clean = []
         for s in raw_c_skills:
             if isinstance(s, dict):
@@ -70,8 +70,8 @@ class MatchingService:
         c_skills = [s.lower() for s in c_skills_clean if s]
         j_skills = []
         j_skills_display = {}
-        if job and job.get("required_skills"):
-            for s in job["required_skills"]:
+        job_req_skills = (job.get("required_skills") if job else None) or []
+        for s in job_req_skills:
                 if isinstance(s, dict):
                     name = s.get("name") or s.get("canonical_name") or ""
                 else:
