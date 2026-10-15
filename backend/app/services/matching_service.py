@@ -1,7 +1,12 @@
 """Matching service."""
 from typing import Optional
 import uuid
+from fastapi import HTTPException
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
+from app.models.candidate import Candidate
+from app.models.job import Job
+from app.models.match import Match
 from app.schemas.matching import MatchRequest, MatchResponse, RankRequest, RankResponse, RankedCandidate
 from app.services.candidate_store import store
 
@@ -11,8 +16,47 @@ class MatchingService:
         self.db = db
 
     async def match(self, request: MatchRequest) -> MatchResponse:
-        candidate = store.get_candidate(request.candidate_id)
-        job = store.get_job_posting(request.job_id)
+        candidate = None
+        job = None
+
+        if self.db is not None:
+            try:
+                cand_res = await self.db.execute(select(Candidate).where(Candidate.id == request.candidate_id))
+                db_cand = cand_res.scalar_one_or_none()
+                if db_cand:
+                    candidate = {
+                        "id": str(db_cand.id),
+                        "name": db_cand.name,
+                        "email": db_cand.email,
+                        "years_experience": float(db_cand.years_experience) if db_cand.years_experience is not None else 1.0,
+                        "skills": getattr(db_cand, "skills", None) or [],
+                        "education": getattr(db_cand, "education", None) or [],
+                    }
+                job_res = await self.db.execute(select(Job).where(Job.id == request.job_id))
+                db_job = job_res.scalar_one_or_none()
+                if db_job:
+                    required_skills = db_job.required_skills or []
+                    if isinstance(required_skills, dict):
+                        required_skills = [required_skills]
+                    job = {
+                        "id": str(db_job.id),
+                        "title": db_job.title,
+                        "company": db_job.company,
+                        "required_skills": required_skills,
+                        "min_experience_years": float(db_job.min_experience_years or 2.0),
+                    }
+            except Exception:
+                pass
+
+        if not candidate:
+            candidate = store.get_candidate(request.candidate_id)
+        if not job:
+            job = store.get_job_posting(request.job_id)
+
+        if not candidate:
+            raise HTTPException(status_code=404, detail="Candidate not found.")
+        if not job:
+            raise HTTPException(status_code=404, detail="Job not found.")
 
         # Candidate raw skills
         raw_c_skills = candidate.get("skills") if candidate else []
@@ -85,6 +129,22 @@ class MatchingService:
             "education": edu_list,
         }
 
+        if self.db is not None:
+            try:
+                db_match = Match(
+                    candidate_id=request.candidate_id,
+                    job_id=request.job_id,
+                    overall_score=round(overall, 4),
+                    skill_score=round(skill_score, 4),
+                    experience_score=round(exp_score, 4),
+                    education_score=round(edu_score, 4),
+                    gap_analysis=gap_analysis,
+                )
+                self.db.add(db_match)
+                await self.db.flush()
+            except Exception:
+                pass
+
         return MatchResponse(
             candidate_id=request.candidate_id,
             job_id=request.job_id,
@@ -97,6 +157,20 @@ class MatchingService:
         )
 
     async def rank(self, request: RankRequest) -> RankResponse:
+        job = None
+        if self.db is not None:
+            try:
+                job_res = await self.db.execute(select(Job).where(Job.id == request.job_id))
+                db_job = job_res.scalar_one_or_none()
+                if db_job:
+                    job = db_job
+            except Exception:
+                pass
+        if not job:
+            job = store.get_job_posting(request.job_id)
+        if not job:
+            raise HTTPException(status_code=404, detail="Job not found.")
+
         c_list = store.list_candidates(page=1, page_size=100)["items"]
         if request.candidate_ids:
             target_ids = {str(cid) for cid in request.candidate_ids}

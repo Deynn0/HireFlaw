@@ -1,40 +1,41 @@
 """Database engine initialisation."""
 
-import os
+import json
+import sqlite3
 from pathlib import Path
+from typing import Any
+
 from sqlalchemy import ARRAY
 from sqlalchemy.dialects.postgresql import JSONB, UUID
-from sqlalchemy.ext.asyncio import create_async_engine, AsyncEngine
+from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
 from sqlalchemy.ext.compiler import compiles
 
 from app.config.settings import settings
 from app.database.base import Base
 
 # Register SQLite DDL compilation fallbacks for PostgreSQL-specific types
-import json
-import sqlite3
-
 sqlite3.register_adapter(list, json.dumps)
 sqlite3.register_adapter(dict, json.dumps)
 
+
 @compiles(JSONB, "sqlite")
-def compile_jsonb_sqlite(type_, compiler, **kw):
+def compile_jsonb_sqlite(_type: Any, _compiler: Any, **_kw: Any) -> str:
     return "JSON"
 
 
 @compiles(UUID, "sqlite")
-def compile_uuid_sqlite(type_, compiler, **kw):
+def compile_uuid_sqlite(_type: Any, _compiler: Any, **_kw: Any) -> str:
     return "CHAR(36)"
 
 
 @compiles(ARRAY, "sqlite")
-def compile_array_sqlite(type_, compiler, **kw):
+def compile_array_sqlite(_type: Any, _compiler: Any, **_kw: Any) -> str:
     return "JSON"
 
 
 def _create_engine() -> AsyncEngine:
     db_url = settings.DATABASE_URL
-    engine_kwargs = {
+    engine_kwargs: dict[str, Any] = {
         "echo": settings.APP_ENV == "development",
     }
 
