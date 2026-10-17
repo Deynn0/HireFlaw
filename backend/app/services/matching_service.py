@@ -1,4 +1,5 @@
 """Matching service."""
+import math
 import uuid
 from typing import Any
 
@@ -81,6 +82,124 @@ def _extract_skill_name(skill: Any) -> str:
     return ""
 
 
+# ---------------------------------------------------------------------------
+# Numeric-safety helpers
+# ---------------------------------------------------------------------------
+
+def _parse_experience(value: Any) -> "float | None":
+    """Convert *value* to a non-negative finite float, or return None.
+
+    Policy:
+    - None / missing key  -> None  (caller treats as "unknown")
+    - bool is rejected             (Python bool is int subclass; True==1
+                                    would be silently valid otherwise)
+    - Negative numbers    -> None  (negative experience is nonsensical)
+    - NaN / Infinity      -> None  (non-finite is not a valid year count)
+    - Numeric string      -> converted only if the *entire* string is a
+                             valid finite non-negative number ("3abc" is
+                             rejected, not silently converted to 3.0)
+
+    Callers must handle None explicitly; do not silently substitute a default.
+    """
+    if value is None:
+        return None
+    # bool subclasses int; reject explicitly to avoid True -> 1.0 surprise
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, (int, float)):
+        f = float(value)
+        if not math.isfinite(f) or f < 0:
+            return None
+        return f
+    if isinstance(value, str):
+        stripped = value.strip()
+        if not stripped:
+            return None
+        try:
+            f = float(stripped)
+        except ValueError:
+            return None
+        if not math.isfinite(f) or f < 0:
+            return None
+        return f
+    # Any other type (list, dict, ...) is invalid
+    return None
+
+
+def _validate_weights(w_skills: float, w_exp: float, w_edu: float, w_sem: float) -> None:
+    """Raise ValueError for any weight that is non-finite, negative, or NaN.
+
+    All four weights must be non-negative finite numbers.  They need not sum
+    to 1.0; _normalize_weights() handles that automatically.
+    """
+    for name, val in (
+        ("skills", w_skills),
+        ("experience", w_exp),
+        ("education", w_edu),
+        ("semantic", w_sem),
+    ):
+        if not isinstance(val, (int, float)) or isinstance(val, bool):
+            raise ValueError(
+                f"Weight '{name}' must be a number, got {type(val).__name__!r}."
+            )
+        if not math.isfinite(val):
+            raise ValueError(f"Weight '{name}' must be finite, got {val!r}.")
+        if val < 0:
+            raise ValueError(f"Weight '{name}' must be non-negative, got {val!r}.")
+
+
+def _normalize_weights(
+    w_skills: float, w_exp: float, w_edu: float, w_sem: float
+) -> "tuple[float, float, float, float]":
+    """Return weights normalized so they sum exactly to 1.0.
+
+    Policy: callers are NOT required to pre-normalize.  Automatic
+    normalization is documented behavior -- it guarantees overall_score
+    remains in [0.0, 1.0] regardless of input weight magnitudes.
+    Weights (1, 1, 1, 1) produce an identical result to (0.25, 0.25, 0.25, 0.25).
+
+    If all weights are 0.0, fall back to equal weights (0.25 each) rather
+    than raising a division-by-zero error.
+    """
+    total = w_skills + w_exp + w_edu + w_sem
+    if total <= 0.0:
+        return 0.25, 0.25, 0.25, 0.25
+    return (
+        w_skills / total,
+        w_exp / total,
+        w_edu / total,
+        w_sem / total,
+    )
+
+
+def _education_score(edu_list: list, job: dict) -> float:
+    """Compute a transparent education score in [0.0, 1.0].
+
+    Policy (in order of precedence):
+    1. If the job specifies a required education level (``required_education``
+       key), full structural matching would be applied here.  That field is
+       not yet stored on job postings, so we fall through to rule 2.
+    2. If the job has *no* stated education requirement:
+       - Candidate has at least one education entry -> 0.6
+         (present; mild positive signal, but cannot claim a full match
+          against an unknown requirement).
+       - Candidate has no education data at all    -> 0.5
+         (neutral; absence of data is not a penalty, no positive signal).
+
+    The score is intentionally moderate -- it will never reach 0.95 merely
+    because education data exists -- to prevent records from unfairly
+    inflating the overall score when no job requirement is available.
+
+    When a ``required_education`` field is added to the job schema this
+    function should be extended to compare degree levels explicitly.
+    """
+    # Future hook: structured requirement matching
+    # required_edu = job.get("required_education")
+    # if required_edu: ...  (degree-level comparison goes here)
+
+    return 0.6 if edu_list else 0.5
+
+
 class MatchingService:
     def __init__(self, db: AsyncSession | None = None) -> None:
         self.db = db
@@ -98,7 +217,8 @@ class MatchingService:
                         "id": str(db_cand.id),
                         "name": db_cand.name,
                         "email": db_cand.email,
-                        "years_experience": float(db_cand.years_experience) if db_cand.years_experience is not None else 1.0,
+                        # Preserve None so _parse_experience() can treat it as "unknown"
+                        "years_experience": db_cand.years_experience,
                         "skills": getattr(db_cand, "skills", None) or [],
                         "education": getattr(db_cand, "education", None) or [],
                     }
@@ -112,7 +232,8 @@ class MatchingService:
                         "title": db_job.title,
                         "company": db_job.company,
                         "required_skills": required_skills,
-                        "min_experience_years": float(db_job.min_experience_years or 2.0),
+                        # Preserve None to distinguish "no requirement" from 0
+                        "min_experience_years": db_job.min_experience_years,
                     }
             except Exception:
                 pass
@@ -183,25 +304,78 @@ class MatchingService:
         if j_pairs:
             skill_score = len(matched_skills) / len(j_pairs)
         else:
-            skill_score = 1.0  # no requirements → full marks by policy
+            skill_score = 1.0  # no requirements -> full marks by policy
 
-        # Experience match
-        c_exp = float(str(candidate.get("years_experience", 1.0))) if candidate and candidate.get("years_experience") is not None else 1.0
-        j_exp = float(str(job.get("min_experience_years", 2.0))) if job and job.get("min_experience_years") is not None else 2.0
-        exp_score = min(c_exp / max(j_exp, 1.0), 1.0)
+        # ── Experience score ────────────────────────────────────────────────
+        # _parse_experience() returns None for missing, invalid, negative, NaN,
+        # or infinite values -- it never silently substitutes a default.
+        #
+        # Score rules:
+        #   - No job requirement (j_exp_raw is None)         -> 1.0
+        #     (no bar to clear; requirement waived).
+        #   - j_exp == 0.0 explicitly                        -> 1.0
+        #     (zero required experience; all candidates pass).
+        #   - Requirement set, candidate data unknown/invalid -> 0.0
+        #     (cannot confirm bar is met; conservative zero).
+        #   - Both known                                     -> min(c/j, 1.0)
+        c_exp_raw: "float | None" = _parse_experience(candidate.get("years_experience"))
+        j_exp_raw: "float | None" = _parse_experience(job.get("min_experience_years"))
 
+        if j_exp_raw is None:
+            exp_score = 1.0
+            c_exp: float = c_exp_raw if c_exp_raw is not None else 0.0
+            j_exp: float = 0.0
+        elif j_exp_raw == 0.0:
+            exp_score = 1.0
+            c_exp = c_exp_raw if c_exp_raw is not None else 0.0
+            j_exp = 0.0
+        elif c_exp_raw is None:
+            exp_score = 0.0
+            c_exp = 0.0
+            j_exp = j_exp_raw
+        else:
+            exp_score = min(c_exp_raw / j_exp_raw, 1.0)
+            c_exp = c_exp_raw
+            j_exp = j_exp_raw
+
+        # ── Education score ─────────────────────────────────────────────────
+        # See _education_score() for the full policy rationale.
         edu_raw = candidate.get("education") if candidate else None
         edu_list: list[Any] = edu_raw if isinstance(edu_raw, list) else []
-        edu_score = 0.95 if edu_list else 0.70
+        edu_score = _education_score(edu_list, job)
+
+        # ── Semantic score ──────────────────────────────────────────────────
+        # Heuristic blend of skill + experience -- NOT an AI/ML embedding model.
+        # 70/30 weighting: skill alignment is a stronger fit proxy than years alone.
+        # Change only with documented justification.
         semantic_score = (skill_score * 0.7) + (exp_score * 0.3)
 
+        # ── Weights & overall score ─────────────────────────────────────────
         w = request.weights
         w_skills = w.skills if w else 0.50
         w_exp = w.experience if w else 0.25
         w_edu = w.education if w else 0.10
         w_sem = w.semantic if w else 0.15
 
-        overall = (skill_score * w_skills) + (exp_score * w_exp) + (edu_score * w_edu) + (semantic_score * w_sem)
+        # Reject NaN, Infinity, and negative weights (raises ValueError -> 422).
+        _validate_weights(w_skills, w_exp, w_edu, w_sem)
+
+        # Normalize so weights sum to 1.0 (documented automatic behavior;
+        # callers are NOT required to pre-normalize).
+        w_skills, w_exp, w_edu, w_sem = _normalize_weights(w_skills, w_exp, w_edu, w_sem)
+
+        overall = (
+            (skill_score * w_skills)
+            + (exp_score * w_exp)
+            + (edu_score * w_edu)
+            + (semantic_score * w_sem)
+        )
+        # Clamp to [0.0, 1.0] to guard against residual floating-point drift.
+        overall = max(0.0, min(1.0, overall))
+
+        # ── Gap analysis ────────────────────────────────────────────────────
+        # Store at full float precision; round only when writing to DB / API.
+        experience_gap = max(0.0, j_exp - c_exp)
 
         gap_analysis = {
             "missing_skills": missing_skills,
@@ -209,7 +383,7 @@ class MatchingService:
             "additional_skills": additional_skills[:8],
             "candidate_exp": c_exp,
             "required_exp": j_exp,
-            "experience_gap": max(0.0, round(j_exp - c_exp, 1)),
+            "experience_gap": experience_gap,
             "education": edu_list,
         }
 
