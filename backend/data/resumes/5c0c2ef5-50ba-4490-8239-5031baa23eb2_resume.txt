@@ -1,0 +1,6 @@
+Jane Smith
+jane.smith@example.com
++1-800-555-1234
+Skills: Python, Django, PostgreSQL, Docker
+Experience: 5 years at Acme Corp as Senior Engineer
+Education: B.S. Computer Science, MIT, 2015

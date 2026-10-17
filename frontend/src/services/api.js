@@ -3,6 +3,7 @@ import axios from 'axios';
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL || '/api/v1',
   headers: { 'X-API-Key': import.meta.env.VITE_API_KEY || 'dev-api-key' },
+  timeout: 30000, // 30 seconds default timeout to prevent stalled requests
 });
 // Request interceptor to attach JWT Bearer token if logged in
 api.interceptors.request.use((config) => {

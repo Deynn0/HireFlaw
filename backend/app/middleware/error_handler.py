@@ -26,12 +26,57 @@ class ErrorHandlerMiddleware(BaseHTTPMiddleware):
                 status_code=422,
                 content={"detail": exc.errors(), "message": "Input validation failed."},
             )
+        except KeyError as exc:
+            # Handle JobNotFoundError (subclasses KeyError)
+            from app.services.candidate_store import JobNotFoundError
+            if isinstance(exc, JobNotFoundError):
+                logger.info("job_not_found_handled", path=request.url.path, error=str(exc))
+                return JSONResponse(
+                    status_code=404,
+                    content={"detail": str(exc), "error_type": "JobNotFoundError"},
+                )
+            raise
         except ValueError as exc:
+            # Handle DuplicateJobError (subclasses InvalidJobError, ValueError) -> 409
+            from app.services.candidate_store import DuplicateJobError, InvalidJobError, InvalidJobStatusError
+            if isinstance(exc, DuplicateJobError):
+                logger.warning("duplicate_job_error_handled", path=request.url.path, error=str(exc))
+                return JSONResponse(
+                    status_code=409,
+                    content={"detail": str(exc), "error_type": "DuplicateJobError"},
+                )
+            if isinstance(exc, (InvalidJobStatusError, InvalidJobError)):
+                logger.warning("invalid_job_error_handled", path=request.url.path, error=str(exc))
+                return JSONResponse(
+                    status_code=400,
+                    content={"detail": str(exc), "error_type": type(exc).__name__},
+                )
             logger.warning("bad_request_value_error", path=request.url.path, error=str(exc))
             return JSONResponse(
                 status_code=400,
                 content={"detail": str(exc)},
             )
+        except IOError as exc:
+            from app.services.candidate_store import JobPersistenceError, JobStorageError
+            if isinstance(exc, JobStorageError):
+                logger.error("job_storage_error_handled", path=request.url.path, error=str(exc))
+                return JSONResponse(
+                    status_code=503,
+                    content={
+                        "detail": "Storage service temporarily unavailable. Please retry shortly.",
+                        "error_type": "JobStorageError",
+                    },
+                )
+            if isinstance(exc, JobPersistenceError):
+                logger.error("job_persistence_error_handled", path=request.url.path, error=str(exc))
+                return JSONResponse(
+                    status_code=500,
+                    content={
+                        "detail": "Failed to persist job data to disk safely.",
+                        "error_type": "JobPersistenceError",
+                    },
+                )
+            raise
         except Exception as exc:
             try:
                 safe_err = str(exc).encode("ascii", "replace").decode("ascii")

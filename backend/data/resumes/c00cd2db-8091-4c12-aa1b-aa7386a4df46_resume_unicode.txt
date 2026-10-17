@@ -1,0 +1,6 @@
+名前: 山田 太郎
+メール: taro.yamada@example.jp
+スキル: Python, 機械学習, Docker
+Résumé for Søren Ørsted
+البريد: soren@example.dk
+Compétences: C++, Rust, PyTorch

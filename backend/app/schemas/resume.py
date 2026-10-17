@@ -24,6 +24,20 @@ class ParseJobResponse(BaseModel):
     model_config = {"from_attributes": True}
 
 
+class ParseJobUpdate(BaseModel):
+    status: Optional[str] = None
+    error: Optional[str] = None
+    processing_time_ms: Optional[int] = None
+    estimated_seconds: Optional[int] = None
+    candidate_id: Optional[uuid.UUID] = None
+    candidate_name: Optional[str] = None
+    parsed_data: Optional[dict] = None
+    validation: Optional[dict] = None
+
+    model_config = {"from_attributes": True}
+
+
+
 class BatchJobResponse(BaseModel):
     batch_id: uuid.UUID
     file_count: int

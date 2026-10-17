@@ -1,15 +1,18 @@
-"""Resume parsing endpoints."""
-
+import hashlib
 import uuid
-from typing import List, Optional
+from typing import Any, List, Optional
 
-from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile, status
+import structlog
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, Response, UploadFile, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.api.dependencies import get_db, verify_api_key
+from app.api.dependencies import get_db, get_db_optional, verify_api_key
+from app.api.v1.auth import UserResponse, get_authenticated_user
 from app.schemas.resume import ParseJobResponse
+from app.services.candidate_store import StoreError, store
 from app.services.resume_service import ResumeService
-from app.services.candidate_store import store
+
+logger = structlog.get_logger(__name__)
 
 router = APIRouter()
 
@@ -20,7 +23,7 @@ async def list_parse_jobs(
     _: str = Depends(verify_api_key),
 ) -> List[ParseJobResponse]:
     """List recent resume parsing jobs."""
-    jobs = list(store._jobs.values())
+    jobs = store.list_jobs()
     res = []
     for j in reversed(jobs):
         cid = None
@@ -69,11 +72,25 @@ async def delete_parse_job(
     _: str = Depends(verify_api_key),
 ):
     """Delete or cancel a parsing job from history."""
-    key = str(job_id)
-    if key in store._jobs:
-        del store._jobs[key]
-        store._save()
+    store.delete_job(job_id)
     return None
+
+
+@router.patch("/{job_id}", response_model=ParseJobResponse)
+async def update_parse_job(
+    job_id: uuid.UUID,
+    payload: dict[str, Any],
+    db: AsyncSession = Depends(get_db),
+    _: str = Depends(verify_api_key),
+) -> ParseJobResponse:
+    """Update mutable fields of a parse job."""
+    store.update_job(job_id, payload)
+    service = ResumeService(db)
+    job = await service.get_job_status(job_id)
+    if not job:
+        raise HTTPException(status_code=404, detail="Job not found.")
+    return job
+
 
 
 
@@ -95,14 +112,69 @@ async def upload_resume(
 
 
 @router.get("/{job_id}", response_model=ParseJobResponse)
+@router.get("/status/{job_id}", response_model=ParseJobResponse, include_in_schema=False)
+@router.get("/jobs/{job_id}", response_model=ParseJobResponse, include_in_schema=False)
 async def get_parse_status(
     job_id: uuid.UUID,
-    db: AsyncSession = Depends(get_db),
+    request: Request,
+    response: Response,
+    db: Optional[AsyncSession] = Depends(get_db_optional),
     _: str = Depends(verify_api_key),
-) -> ParseJobResponse:
-    """Poll the status of a parsing job."""
+    auth_user: Optional[UserResponse] = Depends(get_authenticated_user),
+) -> Any:
+    """Poll the status and extracted data of a resume parsing job.
+
+    Handles edge cases:
+    - UUID path validation (FastAPI 422 for malformed UUIDs)
+    - 404 Not Found for non-existent jobs
+    - Authorization check for owner-scoped jobs (403 Forbidden)
+    - Storage and unexpected error recovery (503 / 500)
+    - Frequent polling performance optimization via HTTP ETag / 304 Not Modified
+    - Non-blocking database session handling with store fallback
+    """
     service = ResumeService(db)
-    job = await service.get_job_status(job_id)
+    user_id = auth_user.id if auth_user else None
+    is_admin = (auth_user.role.lower() == "admin") if auth_user and auth_user.role else False
+
+    try:
+        job = await service.get_job_status(
+            job_id,
+            request_user_id=user_id,
+            is_admin=is_admin,
+        )
+    except HTTPException:
+        raise
+    except StoreError as exc:
+        logger.error("storage_error_during_get_job", job_id=str(job_id), error=str(exc))
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Storage service temporarily unavailable. Please retry shortly.",
+        ) from exc
+    except Exception as exc:
+        logger.error("unexpected_error_during_get_job", job_id=str(job_id), error=str(exc), exc_info=True)
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="An error occurred while retrieving job status.",
+        ) from exc
+
     if not job:
-        raise HTTPException(status_code=404, detail="Job not found.")
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Job not found.")
+
+    # High-performance frequent polling: compute ETag from state properties
+    etag_raw = f"{job.job_id}:{job.status}:{job.processing_time_ms}:{job.created_at}"
+    etag = f'"{hashlib.md5(etag_raw.encode()).hexdigest()}"'
+
+    if_none_match = request.headers.get("if-none-match")
+    if if_none_match and if_none_match.strip() == etag:
+        return Response(
+            status_code=status.HTTP_304_NOT_MODIFIED,
+            headers={"ETag": etag, "Cache-Control": "no-cache, must-revalidate"},
+        )
+
+    response.headers["ETag"] = etag
+    response.headers["Cache-Control"] = "no-cache, must-revalidate"
     return job
+
+
+get_job = get_parse_status
+

@@ -18,6 +18,68 @@ from app.schemas.matching import (
 )
 from app.services.candidate_store import store
 
+# ---------------------------------------------------------------------------
+# Skill-matching helpers
+# ---------------------------------------------------------------------------
+
+# Canonical alias map: every key is a lowercased alias; the value is the
+# canonical lowercased form used for comparison.  Add new aliases here to
+# keep the mapping in one maintainable place.
+SKILL_ALIASES: dict[str, str] = {
+    # JavaScript / TypeScript
+    "js": "javascript",
+    "ts": "typescript",
+    # Node.js variants
+    "nodejs": "node.js",
+    "node js": "node.js",
+    # React variants
+    "reactjs": "react",
+    "react js": "react",
+    # Python variants
+    "py": "python",
+    # Kubernetes variants
+    "k8s": "kubernetes",
+    # PostgreSQL variants
+    "postgres": "postgresql",
+    # Machine Learning variants
+    "ml": "machine learning",
+    "ai": "artificial intelligence",
+    # REST API variants
+    "rest api": "rest apis",
+    "rest": "rest apis",
+}
+
+
+def _normalize_skill(raw: str) -> str:
+    """Return the canonical, lowercase, whitespace-normalized form of a skill name.
+
+    Steps applied in order:
+    1. Strip leading/trailing whitespace.
+    2. Collapse internal runs of whitespace to a single space.
+    3. Lowercase.
+    4. Resolve via SKILL_ALIASES (so 'JS' -> 'javascript', 'NodeJS' -> 'node.js').
+    """
+    normalized = " ".join(raw.strip().split()).lower()
+    return SKILL_ALIASES.get(normalized, normalized)
+
+
+def _extract_skill_name(skill: Any) -> str:
+    """Safely extract a skill name string from a str, dict, or unknown type.
+
+    Returns an empty string for None, empty strings, unsupported types, and
+    malformed dicts (missing both 'name' and 'canonical_name').
+    """
+    if skill is None:
+        return ""
+    if isinstance(skill, str):
+        return skill
+    if isinstance(skill, dict):
+        # Prefer 'name', fall back to 'canonical_name'
+        name = skill.get("name") or skill.get("canonical_name")
+        return str(name) if name is not None else ""
+    # Unsupported type (int, list, …) — ignore silently
+    return ""
+
 
 class MatchingService:
     def __init__(self, db: AsyncSession | None = None) -> None:
@@ -65,51 +127,63 @@ class MatchingService:
         if not job:
             raise HTTPException(status_code=404, detail="Job not found.")
 
-        # Candidate raw skills
+        # ── Candidate skills ────────────────────────────────────────────────
         raw_c_skills_val = candidate.get("skills") if candidate else None
         raw_c_skills: list[Any] = raw_c_skills_val if isinstance(raw_c_skills_val, list) else []
-        c_skills_clean: list[str] = []
-        for s in raw_c_skills:
-            if isinstance(s, dict):
-                c_skills_clean.append(str(s.get("name") or s.get("canonical_name") or ""))
-            elif isinstance(s, str):
-                c_skills_clean.append(s)
 
-        c_skills = [s.lower() for s in c_skills_clean if s]
-        j_skills: list[str] = []
-        j_skills_display: dict[str, str] = {}
+        # (display_name, normalized_key) pairs; skip empty extractions
+        c_pairs: list[tuple[str, str]] = []
+        seen_c: set[str] = set()
+        for s in raw_c_skills:
+            display = _extract_skill_name(s)
+            if not display.strip():
+                continue
+            key = _normalize_skill(display)
+            if key not in seen_c:          # deduplicate after normalization
+                seen_c.add(key)
+                c_pairs.append((display, key))
+
+        c_skill_keys: set[str] = {key for _, key in c_pairs}
+
+        # ── Required (job) skills ───────────────────────────────────────────
         job_req_val = job.get("required_skills") if job else None
         job_req_skills: list[Any] = job_req_val if isinstance(job_req_val, list) else []
+
+        # ordered list of (display_name, normalized_key); dedup by key
+        j_pairs: list[tuple[str, str]] = []
+        seen_j: set[str] = set()
         for s in job_req_skills:
-            if isinstance(s, dict):
-                name = str(s.get("name") or s.get("canonical_name") or "")
-            else:
-                name = str(s)
-            if name:
-                low = name.lower()
-                j_skills.append(low)
-                j_skills_display[low] = name
+            display = _extract_skill_name(s)
+            if not display.strip():
+                continue
+            key = _normalize_skill(display)
+            if key not in seen_j:
+                seen_j.add(key)
+                j_pairs.append((display, key))
 
-        # Skill match
+        # ── Exact skill matching (no substring matching) ────────────────────
         matched_skills: list[str] = []
-        for js in j_skills:
-            if any(js in cs or cs in js for cs in c_skills):
-                matched_skills.append(j_skills_display.get(js, js.title()))
+        missing_skills: list[str] = []
+        for display, key in j_pairs:
+            if key in c_skill_keys:
+                matched_skills.append(display)   # each required skill matched once
+            else:
+                missing_skills.append(display)
 
-        missing_skills: list[str] = [
-            j_skills_display.get(js, js.title())
-            for js in j_skills
-            if j_skills_display.get(js, js.title()) not in matched_skills
+        # ── Additional candidate skills not covered by requirements ─────────
+        j_key_set: set[str] = {key for _, key in j_pairs}
+        additional_skills: list[str] = [
+            disp for disp, key in c_pairs if key not in j_key_set
         ]
 
-        # Additional candidate skills that aren't strictly required
-        additional_skills: list[str] = []
-        for cs_name in c_skills_clean:
-            cs_low = cs_name.lower()
-            if not any(cs_low in js or js in cs_low for js in j_skills):
-                additional_skills.append(cs_name)
-
-        skill_score = len(matched_skills) / max(len(j_skills), 1) if j_skills else 0.85
+        # ── Skill score ─────────────────────────────────────────────────────
+        # Denominator = unique normalized required skills.
+        # Policy: if there are no valid required skills the candidate cannot be
+        # penalised, so the skill score is 1.0 (full marks by default).
+        if j_pairs:
+            skill_score = len(matched_skills) / len(j_pairs)
+        else:
+            skill_score = 1.0  # no requirements → full marks by policy
 
         # Experience match
         c_exp = float(str(candidate.get("years_experience", 1.0))) if candidate and candidate.get("years_experience") is not None else 1.0

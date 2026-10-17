@@ -27,9 +27,11 @@ import {
   ShieldCheck,
   Code
 } from 'lucide-react';
-import { listParseJobs, deleteParseJob, getParseStatus } from '../services/resumeApi';
+import { listParseJobs, deleteParseJob, getJob } from '../services/resumeApi';
 import { ProcessingStatusBadge } from '../components/ProcessingStatus';
 import Loading from '../components/Loading';
+import { isValidJobId } from '../utils/validators';
+import { extractErrorMessage, classifyError } from '../utils/formatters';
 
 const SAMPLE_FALLBACK_JOBS = [
   {
@@ -121,6 +123,7 @@ const SAMPLE_FALLBACK_JOBS = [
 export default function ProcessingJobs() {
   const [searchParams, setSearchParams] = useSearchParams();
   const urlTab = searchParams.get('tab') || 'all';
+  const urlJobId = searchParams.get('jobId');
 
   const [jobs, setJobs] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -133,7 +136,13 @@ export default function ProcessingJobs() {
   const [copiedId, setCopiedId] = useState(null);
   const [copiedJson, setCopiedJson] = useState(false);
 
+  // Edge Cases 3 & 8: Track specific in-flight job re-checks to display spinners and prevent duplicate requests
+  const [recheckingJobIds, setRecheckingJobIds] = useState(new Set());
+  const [actionBanner, setActionBanner] = useState(null); // { type, message, onRetry }
+  const [modalNotification, setModalNotification] = useState(null); // { type, title, message, onRetry }
+
   const pollIntervalRef = useRef(null);
+  const fetchSeqRef = useRef(0);
 
   // Sync selected tab with searchParams if url updates
   useEffect(() => {
@@ -143,11 +152,17 @@ export default function ProcessingJobs() {
     else setSelectedTab('all');
   }, [urlTab]);
 
-  // Fetch jobs list
+  // Fetch jobs list with stale response protection (Edge Case 9)
   const fetchJobs = useCallback(async (isBackground = false) => {
     if (!isBackground) setRefreshing(true);
+    const seq = ++fetchSeqRef.current;
+
     try {
       const res = await listParseJobs();
+
+      // Edge Case 9: Discard response if a newer fetch request was initiated
+      if (seq < fetchSeqRef.current) return;
+
       const items = res.data || [];
       if (items.length > 0) {
         setJobs(items);
@@ -155,17 +170,55 @@ export default function ProcessingJobs() {
         setJobs(SAMPLE_FALLBACK_JOBS);
       }
     } catch (err) {
+      if (seq < fetchSeqRef.current) return;
       console.warn('Backend unavailable, using sample pipeline jobs:', err);
       setJobs((prev) => (prev.length > 0 ? prev : SAMPLE_FALLBACK_JOBS));
     } finally {
-      setLoading(false);
-      setRefreshing(false);
+      if (seq >= fetchSeqRef.current) {
+        setLoading(false);
+        setRefreshing(false);
+      }
     }
   }, []);
 
   useEffect(() => {
     fetchJobs();
   }, [fetchJobs]);
+
+  // Deep-link support: Automatically lookup and open modal if ?jobId=... is in the URL
+  useEffect(() => {
+    if (!urlJobId) return;
+    const sanitizedUrlId = urlJobId.trim();
+    if (!isValidJobId(sanitizedUrlId)) return;
+
+    const existing = jobs.find((j) => (j.job_id || j.id) === sanitizedUrlId);
+    if (existing) {
+      setActiveJobModal(existing);
+    } else {
+      getJob(sanitizedUrlId)
+        .then((res) => {
+          setJobs((prev) => [res.data, ...prev.filter((j) => (j.job_id || j.id) !== sanitizedUrlId)]);
+          setActiveJobModal(res.data);
+        })
+        .catch((err) => {
+          const classified = classifyError(err);
+          setActionBanner({
+            type: 'warning',
+            message: `Could not load linked Job ID "${sanitizedUrlId}": ${classified.message}`,
+          });
+        });
+    }
+  }, [urlJobId, jobs]);
+
+  // Edge Cases 6 & 9: Keep activeJobModal in sync with latest jobs updates
+  useEffect(() => {
+    if (!activeJobModal) return;
+    const currentId = activeJobModal.job_id || activeJobModal.id;
+    const match = jobs.find((j) => (j.job_id || j.id) === currentId);
+    if (match && match !== activeJobModal) {
+      setActiveJobModal(match);
+    }
+  }, [jobs, activeJobModal]);
 
   // Auto-refresh interval (every 3.5s)
   useEffect(() => {
@@ -204,13 +257,168 @@ export default function ProcessingJobs() {
     setTimeout(() => setCopiedJson(false), 2000);
   };
 
-  // Delete Job from history
+  // Safe status re-check for a single job (Edge Cases 1, 2, 3, 4, 8, 9, 10, 11)
+  const handleRecheckJob = useCallback(
+    async (jobId, e) => {
+      if (e) e.stopPropagation();
+      const sanitizedId = typeof jobId === 'string' ? jobId.trim() : String(jobId || '').trim();
+
+      // Edge Case 1: Missing, empty, or invalid job ID
+      if (!sanitizedId || !isValidJobId(sanitizedId)) {
+        setActionBanner({
+          type: 'error',
+          message: `Cannot re-check job: Invalid or missing Job ID ("${jobId}")`,
+        });
+        return;
+      }
+
+      // Edge Case 8: Prevent duplicate concurrent requests for this job
+      if (recheckingJobIds.has(sanitizedId)) {
+        return;
+      }
+
+      setRecheckingJobIds((prev) => new Set(prev).add(sanitizedId));
+      setModalNotification(null);
+
+      try {
+        const res = await getJob(sanitizedId);
+        const updatedJob = res.data;
+
+        // Edge Case 9: Atomic state update without stale overwrites
+        setJobs((prev) => prev.map((j) => ((j.job_id || j.id) === sanitizedId ? updatedJob : j)));
+        if (activeJobModal && (activeJobModal.job_id === sanitizedId || activeJobModal.id === sanitizedId)) {
+          setActiveJobModal(updatedJob);
+        }
+
+        setActionBanner({
+          type: 'success',
+          message: `Job ${sanitizedId.slice(0, 8)}… status successfully updated to "${updatedJob.status}".`,
+        });
+      } catch (err) {
+        const classified = classifyError(err);
+
+        // Edge Case 2: 404 Not Found
+        if (classified.code === 'NOT_FOUND') {
+          const notFoundMsg = `Job ${sanitizedId.slice(0, 8)}… was not found on the server. It may have expired or was removed.`;
+          setActionBanner({
+            type: 'warning',
+            message: notFoundMsg,
+          });
+          if (activeJobModal && (activeJobModal.job_id === sanitizedId || activeJobModal.id === sanitizedId)) {
+            setModalNotification({
+              type: 'warning',
+              title: 'Job Not Found',
+              message: notFoundMsg,
+            });
+          }
+        }
+        // Edge Case 10: Unauthorized
+        else if (classified.code === 'UNAUTHORIZED') {
+          const authMsg = 'Authentication required: You do not have permission to view or re-check this job.';
+          setActionBanner({
+            type: 'error',
+            message: authMsg,
+          });
+          if (activeJobModal && (activeJobModal.job_id === sanitizedId || activeJobModal.id === sanitizedId)) {
+            setModalNotification({
+              type: 'error',
+              title: 'Unauthorized Access',
+              message: authMsg,
+            });
+          }
+        }
+        // Edge Cases 4 & 11: Network failures, timeouts, and server errors with safe retry
+        else {
+          const errMsg = classified.message;
+          setActionBanner({
+            type: 'error',
+            message: `Failed to refresh job: ${errMsg}`,
+            onRetry: () => handleRecheckJob(sanitizedId),
+          });
+          if (activeJobModal && (activeJobModal.job_id === sanitizedId || activeJobModal.id === sanitizedId)) {
+            setModalNotification({
+              type: 'error',
+              title: 'Status Check Failed',
+              message: errMsg,
+              onRetry: () => handleRecheckJob(sanitizedId),
+            });
+          }
+        }
+      } finally {
+        setRecheckingJobIds((prev) => {
+          const next = new Set(prev);
+          next.delete(sanitizedId);
+          return next;
+        });
+      }
+    },
+    [recheckingJobIds, activeJobModal]
+  );
+
+  // Direct server lookup by Job ID (Edge Cases 1, 2, 8, 11)
+  const handleLookupJob = useCallback(
+    async (jobIdToLookup) => {
+      const sanitizedId = typeof jobIdToLookup === 'string' ? jobIdToLookup.trim() : String(jobIdToLookup || '').trim();
+
+      if (!sanitizedId || !isValidJobId(sanitizedId)) {
+        setActionBanner({
+          type: 'error',
+          message: `Cannot lookup job: "${jobIdToLookup}" is not a valid Job ID.`,
+        });
+        return;
+      }
+
+      setRecheckingJobIds((prev) => new Set(prev).add(sanitizedId));
+
+      try {
+        const res = await getJob(sanitizedId);
+        const foundJob = res.data;
+
+        setJobs((prev) => [foundJob, ...prev.filter((j) => (j.job_id || j.id) !== sanitizedId)]);
+        setActiveJobModal(foundJob);
+        setActionBanner({
+          type: 'success',
+          message: `Successfully loaded Job ${sanitizedId.slice(0, 8)}… from server.`,
+        });
+      } catch (err) {
+        const classified = classifyError(err);
+        if (classified.code === 'NOT_FOUND') {
+          setActionBanner({
+            type: 'warning',
+            message: `Job ID "${sanitizedId}" was not found on the server. Please check the ID or upload a new resume.`,
+          });
+        } else if (classified.code === 'UNAUTHORIZED') {
+          setActionBanner({
+            type: 'error',
+            message: `Unauthorized: You do not have permission to view Job ID "${sanitizedId}".`,
+          });
+        } else {
+          setActionBanner({
+            type: 'error',
+            message: `Error querying Job ID "${sanitizedId}": ${classified.message}`,
+            onRetry: () => handleLookupJob(sanitizedId),
+          });
+        }
+      } finally {
+        setRecheckingJobIds((prev) => {
+          const next = new Set(prev);
+          next.delete(sanitizedId);
+          return next;
+        });
+      }
+    },
+    []
+  );
+
+  // Delete Job from history with ID validation (Edge Case 1)
   const handleDeleteJob = async (jobId, e) => {
     e.stopPropagation();
-    try {
-      await deleteParseJob(jobId);
-    } catch (err) {
-      console.warn('Error deleting job from backend:', err);
+    if (jobId && isValidJobId(jobId)) {
+      try {
+        await deleteParseJob(jobId);
+      } catch (err) {
+        console.warn('Error deleting job from backend:', err);
+      }
     }
     setJobs((prev) => prev.filter((j) => (j.job_id || j.id) !== jobId));
     if (activeJobModal?.job_id === jobId || activeJobModal?.id === jobId) {
@@ -301,6 +509,46 @@ export default function ProcessingJobs() {
           </Link>
         </div>
       </div>
+
+      {/* ── Global Action / Telemetry Banner (Edge Cases 2, 4, 10, 11) ─── */}
+      {actionBanner && (
+        <div
+          className={`mb-6 p-4 rounded-xl border flex items-center justify-between gap-3 text-sm transition-all ${
+            actionBanner.type === 'error'
+              ? 'bg-red-50 border-red-200 text-red-800'
+              : actionBanner.type === 'warning'
+              ? 'bg-amber-50 border-amber-200 text-amber-900'
+              : actionBanner.type === 'success'
+              ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+              : 'bg-blue-50 border-blue-200 text-blue-800'
+          }`}
+        >
+          <div className="flex items-center gap-2.5 flex-wrap">
+            {actionBanner.type === 'error' && <AlertCircle className="w-5 h-5 text-red-600 flex-shrink-0" />}
+            {actionBanner.type === 'warning' && <Clock className="w-5 h-5 text-amber-600 flex-shrink-0" />}
+            {actionBanner.type === 'success' && <CheckCircle2 className="w-5 h-5 text-emerald-600 flex-shrink-0" />}
+            {actionBanner.type === 'info' && <Activity className="w-5 h-5 text-blue-600 flex-shrink-0" />}
+            <span className="font-medium">{actionBanner.message}</span>
+            {actionBanner.onRetry && (
+              <button
+                type="button"
+                className="ml-2 inline-flex items-center gap-1 font-semibold underline hover:no-underline"
+                onClick={actionBanner.onRetry}
+              >
+                <RefreshCw className="w-3.5 h-3.5" /> Retry
+              </button>
+            )}
+          </div>
+          <button
+            type="button"
+            className="text-zinc-400 hover:text-zinc-700 p-1"
+            onClick={() => setActionBanner(null)}
+            title="Dismiss notification"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      )}
 
       {/* ── Metrics Cards Grid ──────────────────────────────────────── */}
       <div className="jobs-stats-grid">
@@ -435,13 +683,30 @@ export default function ProcessingJobs() {
                 : 'There are currently no resume parsing tasks in this view.'}
             </p>
             {searchQuery ? (
-              <button
-                type="button"
-                className="jobs-btn-secondary"
-                onClick={() => setSearchQuery('')}
-              >
-                Clear Search
-              </button>
+              <div className="flex items-center gap-2 justify-center flex-wrap">
+                {isValidJobId(searchQuery.trim()) && (
+                  <button
+                    type="button"
+                    className="jobs-btn-primary"
+                    onClick={() => handleLookupJob(searchQuery.trim())}
+                    disabled={recheckingJobIds.has(searchQuery.trim())}
+                  >
+                    <Search className={`w-4 h-4 mr-1.5 ${recheckingJobIds.has(searchQuery.trim()) ? 'animate-spin' : ''}`} />
+                    <span>
+                      {recheckingJobIds.has(searchQuery.trim())
+                        ? 'Looking up on server...'
+                        : `Fetch Job "${searchQuery.trim().slice(0, 8)}…" on Server`}
+                    </span>
+                  </button>
+                )}
+                <button
+                  type="button"
+                  className="jobs-btn-secondary"
+                  onClick={() => setSearchQuery('')}
+                >
+                  Clear Search
+                </button>
+              </div>
             ) : (
               <Link to="/upload" className="jobs-btn-primary">
                 <Upload className="w-4 h-4 mr-1.5" />
@@ -597,6 +862,16 @@ export default function ProcessingJobs() {
 
                           <button
                             type="button"
+                            className="jobs-icon-action-btn"
+                            onClick={(e) => handleRecheckJob(jid, e)}
+                            disabled={recheckingJobIds.has(jid)}
+                            title={recheckingJobIds.has(jid) ? 'Re-checking status on server...' : 'Re-check status on server'}
+                          >
+                            <RefreshCw className={`w-3.5 h-3.5 ${recheckingJobIds.has(jid) ? 'animate-spin text-blue-600' : ''}`} />
+                          </button>
+
+                          <button
+                            type="button"
                             className="jobs-icon-action-btn delete"
                             onClick={(e) => handleDeleteJob(jid, e)}
                             title="Delete / Dismiss Job"
@@ -637,14 +912,80 @@ export default function ProcessingJobs() {
                 </div>
               </div>
 
-              <button
-                type="button"
-                className="jobs-icon-action-btn"
-                onClick={() => setActiveJobModal(null)}
-              >
-                <X className="w-4 h-4 text-zinc-500" />
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  className="jobs-btn-secondary text-xs"
+                  onClick={() => handleRecheckJob(activeJobModal.job_id || activeJobModal.id)}
+                  disabled={recheckingJobIds.has(String(activeJobModal.job_id || activeJobModal.id))}
+                  title="Re-query latest status from server"
+                >
+                  <RefreshCw
+                    className={`w-3.5 h-3.5 ${
+                      recheckingJobIds.has(String(activeJobModal.job_id || activeJobModal.id))
+                        ? 'animate-spin text-blue-600'
+                        : 'text-zinc-600'
+                    }`}
+                  />
+                  <span>
+                    {recheckingJobIds.has(String(activeJobModal.job_id || activeJobModal.id))
+                      ? 'Checking...'
+                      : 'Re-check Status'}
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  className="jobs-icon-action-btn"
+                  onClick={() => setActiveJobModal(null)}
+                >
+                  <X className="w-4 h-4 text-zinc-500" />
+                </button>
+              </div>
             </div>
+
+            {/* Modal Notification Banner (Edge Cases 2, 4, 10, 11) */}
+            {modalNotification && (
+              <div
+                className={`mx-6 mt-4 p-3 rounded-xl border flex items-start justify-between gap-3 text-xs ${
+                  modalNotification.type === 'error'
+                    ? 'bg-red-50 border-red-200 text-red-800'
+                    : modalNotification.type === 'warning'
+                    ? 'bg-amber-50 border-amber-200 text-amber-900'
+                    : 'bg-blue-50 border-blue-200 text-blue-800'
+                }`}
+              >
+                <div className="flex items-start gap-2">
+                  {modalNotification.type === 'error' ? (
+                    <AlertCircle className="w-4 h-4 text-red-600 flex-shrink-0 mt-0.5" />
+                  ) : (
+                    <Clock className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" />
+                  )}
+                  <div>
+                    <strong>{modalNotification.title}: </strong>
+                    <span>{modalNotification.message}</span>
+                    {modalNotification.onRetry && (
+                      <div className="mt-1.5">
+                        <button
+                          type="button"
+                          className="inline-flex items-center gap-1 font-bold underline hover:no-underline"
+                          onClick={modalNotification.onRetry}
+                        >
+                          <RefreshCw className="w-3 h-3" /> Retry Now
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  className="text-zinc-400 hover:text-zinc-600"
+                  onClick={() => setModalNotification(null)}
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            )}
 
             {/* Modal Tab Switcher */}
             <div className="jobs-inspector-tab-bar flex items-center border-b border-zinc-200 px-6 bg-zinc-50/70 gap-2 pt-2">
@@ -777,46 +1118,108 @@ export default function ProcessingJobs() {
               {/* TAB 2: CANDIDATE ENTITIES */}
               {modalTab === 'candidate' && (
                 <div>
-                  <div className="jobs-inspector-entity-card bg-zinc-50 border border-zinc-200 rounded-xl p-4 mb-4">
-                    <div className="flex items-center justify-between mb-3">
-                      <div>
-                        <h4 className="font-bold text-zinc-900 text-base">
-                          {activeJobModal.candidate_name || activeJobModal.parsed_data?.name || 'Extracted Candidate Profile'}
-                        </h4>
-                        <div className="text-xs text-zinc-500">
-                          {activeJobModal.parsed_data?.email || 'email@example.com'} • {activeJobModal.parsed_data?.phone || 'Phone not available'}
+                  {/* Edge Case 6: Showing parsed resume data ONLY when processing is completed and data is available */}
+                  {['queued', 'processing', 'running'].includes((activeJobModal.status || '').toLowerCase()) ? (
+                    <div className="bg-blue-50/70 border border-blue-200/90 rounded-xl p-6 text-center my-2">
+                      <div className="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center mx-auto mb-3">
+                        <Loader2 className="w-5 h-5 animate-spin" />
+                      </div>
+                      <h4 className="font-bold text-zinc-900 text-sm mb-1">
+                        {activeJobModal.status === 'queued' ? 'Parse Job Queued in Worker Pool' : 'Document Parsing in Progress'}
+                      </h4>
+                      <p className="text-zinc-600 text-xs max-w-md mx-auto leading-relaxed mb-4">
+                        Candidate entities (contact details, work history, education, and normalized skills) are currently being processed. They will appear here automatically upon completion.
+                      </p>
+                      <button
+                        type="button"
+                        className="jobs-btn-secondary text-xs mx-auto"
+                        onClick={() => handleRecheckJob(activeJobModal.job_id || activeJobModal.id)}
+                        disabled={recheckingJobIds.has(String(activeJobModal.job_id || activeJobModal.id))}
+                      >
+                        <RefreshCw
+                          className={`w-3.5 h-3.5 mr-1.5 ${
+                            recheckingJobIds.has(String(activeJobModal.job_id || activeJobModal.id)) ? 'animate-spin text-blue-600' : ''
+                          }`}
+                        />
+                        <span>
+                          {recheckingJobIds.has(String(activeJobModal.job_id || activeJobModal.id)) ? 'Checking...' : 'Check Current Status'}
+                        </span>
+                      </button>
+                    </div>
+                  ) : ['failed', 'error'].includes((activeJobModal.status || '').toLowerCase()) ? (
+                    <div className="bg-red-50/80 border border-red-200 rounded-xl p-6 text-center my-2">
+                      <div className="w-10 h-10 rounded-full bg-red-100 text-red-600 flex items-center justify-center mx-auto mb-3">
+                        <AlertCircle className="w-5 h-5" />
+                      </div>
+                      <h4 className="font-bold text-red-900 text-sm mb-1">
+                        Parsing Pipeline Failed
+                      </h4>
+                      <p className="text-red-700 text-xs max-w-md mx-auto leading-relaxed mb-3">
+                        {activeJobModal.error || 'The server encountered an error during OCR text extraction or NER parsing.'}
+                      </p>
+                      <p className="text-zinc-500 text-xs mb-4">
+                        No structured candidate data is available for this job run.
+                      </p>
+                      <button
+                        type="button"
+                        className="jobs-btn-secondary text-xs mx-auto"
+                        onClick={() => handleRecheckJob(activeJobModal.job_id || activeJobModal.id)}
+                        disabled={recheckingJobIds.has(String(activeJobModal.job_id || activeJobModal.id))}
+                      >
+                        <RefreshCw className="w-3.5 h-3.5 mr-1.5" />
+                        <span>Retry Status Query</span>
+                      </button>
+                    </div>
+                  ) : !activeJobModal.parsed_data || Object.keys(activeJobModal.parsed_data).length === 0 ? (
+                    <div className="bg-zinc-50 border border-zinc-200 rounded-xl p-6 text-center my-2">
+                      <FileText className="w-8 h-8 text-zinc-400 mx-auto mb-2" />
+                      <h4 className="font-semibold text-zinc-800 text-sm mb-1">No Structured Entities Identified</h4>
+                      <p className="text-zinc-500 text-xs max-w-sm mx-auto">
+                        The extraction pipeline finished, but the document did not contain recognizable candidate entities.
+                      </p>
+                    </div>
+                  ) : (
+                    <div className="jobs-inspector-entity-card bg-zinc-50 border border-zinc-200 rounded-xl p-4 mb-4">
+                      <div className="flex items-center justify-between mb-3">
+                        <div>
+                          <h4 className="font-bold text-zinc-900 text-base">
+                            {activeJobModal.candidate_name || activeJobModal.parsed_data?.name || 'Extracted Candidate Profile'}
+                          </h4>
+                          <div className="text-xs text-zinc-500">
+                            {activeJobModal.parsed_data?.email || 'email@example.com'} • {activeJobModal.parsed_data?.phone || 'Phone not available'}
+                          </div>
+                        </div>
+                        {activeJobModal.candidate_id && (
+                          <Link
+                            to={`/candidates/${activeJobModal.candidate_id}`}
+                            className="jobs-btn-secondary text-xs"
+                          >
+                            <span>Open Full Profile</span>
+                            <ExternalLink className="w-3 h-3" />
+                          </Link>
+                        )}
+                      </div>
+
+                      {activeJobModal.parsed_data?.summary && (
+                        <p className="jobs-inspector-summary text-xs text-zinc-600 mb-3 bg-white p-2.5 rounded border border-zinc-200/80 leading-relaxed">
+                          {activeJobModal.parsed_data.summary}
+                        </p>
+                      )}
+
+                      <div className="mb-2">
+                        <div className="text-xs font-semibold text-zinc-500 mb-1.5 uppercase tracking-wider">
+                          Extracted Skills ({activeJobModal.parsed_data?.skills?.length || 0})
+                        </div>
+                        <div className="flex flex-wrap gap-1.5">
+                          {(activeJobModal.parsed_data?.skills || []).map((sk, i) => (
+                            <span key={i} className="jobs-skill-chip bg-white border border-zinc-200">
+                              {typeof sk === 'string' ? sk : sk.name}
+                            </span>
+                          ))}
                         </div>
                       </div>
-                      {activeJobModal.candidate_id && (
-                        <Link
-                          to={`/candidates/${activeJobModal.candidate_id}`}
-                          className="jobs-btn-secondary text-xs"
-                        >
-                          <span>Open Full Profile</span>
-                          <ExternalLink className="w-3 h-3" />
-                        </Link>
-                      )}
                     </div>
-
-                    {activeJobModal.parsed_data?.summary && (
-                      <p className="jobs-inspector-summary text-xs text-zinc-600 mb-3 bg-white p-2.5 rounded border border-zinc-200/80 leading-relaxed">
-                        {activeJobModal.parsed_data.summary}
-                      </p>
-                    )}
-
-                    <div className="mb-2">
-                      <div className="text-xs font-semibold text-zinc-500 mb-1.5 uppercase tracking-wider">
-                        Extracted Skills ({activeJobModal.parsed_data?.skills?.length || 0})
-                      </div>
-                      <div className="flex flex-wrap gap-1.5">
-                        {(activeJobModal.parsed_data?.skills || []).map((sk, i) => (
-                          <span key={i} className="jobs-skill-chip bg-white border border-zinc-200">
-                            {typeof sk === 'string' ? sk : sk.name}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
+                  )}
                 </div>
               )}
 
@@ -862,20 +1265,32 @@ export default function ProcessingJobs() {
               {/* TAB 4: RAW JSON */}
               {modalTab === 'json' && (
                 <div className="relative">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-semibold text-zinc-500">Output Payload</span>
-                    <button
-                      type="button"
-                      className="jobs-btn-secondary py-1 px-2.5 text-xs"
-                      onClick={() => handleCopyJson(activeJobModal.parsed_data || activeJobModal)}
-                    >
-                      {copiedJson ? <Check className="w-3.5 h-3.5 text-emerald-600 mr-1" /> : <Copy className="w-3.5 h-3.5 mr-1" />}
-                      <span>{copiedJson ? 'Copied!' : 'Copy JSON'}</span>
-                    </button>
-                  </div>
-                  <pre className="jobs-json-block">
-                    {JSON.stringify(activeJobModal.parsed_data || activeJobModal, null, 2)}
-                  </pre>
+                  {['queued', 'processing', 'running'].includes((activeJobModal.status || '').toLowerCase()) ? (
+                    <div className="p-8 bg-zinc-50 border border-zinc-200 rounded-xl text-center text-xs text-zinc-500">
+                      <Clock className="w-6 h-6 text-zinc-400 mx-auto mb-2" />
+                      <p className="font-medium text-zinc-800 mb-1">JSON Payload Pending</p>
+                      <p className="max-w-xs mx-auto text-zinc-500">
+                        Raw parsed JSON will be populated automatically once worker pipeline stages complete.
+                      </p>
+                    </div>
+                  ) : (
+                    <>
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-xs font-semibold text-zinc-500">Output Payload</span>
+                        <button
+                          type="button"
+                          className="jobs-btn-secondary py-1 px-2.5 text-xs"
+                          onClick={() => handleCopyJson(activeJobModal.parsed_data || activeJobModal)}
+                        >
+                          {copiedJson ? <Check className="w-3.5 h-3.5 text-emerald-600 mr-1" /> : <Copy className="w-3.5 h-3.5 mr-1" />}
+                          <span>{copiedJson ? 'Copied!' : 'Copy JSON'}</span>
+                        </button>
+                      </div>
+                      <pre className="jobs-json-block">
+                        {JSON.stringify(activeJobModal.parsed_data || activeJobModal, null, 2)}
+                      </pre>
+                    </>
+                  )}
                 </div>
               )}
             </div>

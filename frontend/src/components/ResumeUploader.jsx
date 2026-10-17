@@ -17,7 +17,18 @@ import { useResumeUpload } from '../hooks/useResumeUpload';
 import ResumeValidationReport from './ResumeValidationReport';
 
 export default function ResumeUploader() {
-  const { upload, uploading, job, candidate, error, reset } = useResumeUpload();
+  const {
+    upload,
+    retry,
+    reset,
+    uploading,
+    isProcessing,
+    loadingState,
+    job,
+    candidate,
+    error,
+    networkWarning,
+  } = useResumeUpload();
 
   // Active navigation tab: 'file' | 'url' | 'batch'
   const [activeTab, setActiveTab] = useState('file');
@@ -36,13 +47,12 @@ export default function ResumeUploader() {
   const fileInputRef = useRef(null);
 
   const isCompleted = job?.status === 'completed';
-  const isProcessing = uploading || job?.status === 'queued' || job?.status === 'processing';
   const candidateId = candidate?.id || job?.candidate_id;
 
-  // Process a real file upload
+  // Process a real file upload with duplicate-click guard (Edge Case 2)
   const handleUploadFile = useCallback(
     async (file) => {
-      if (!file) return;
+      if (!file || isProcessing) return;
 
       setCurrentFile({
         name: file.name,
@@ -57,7 +67,7 @@ export default function ResumeUploader() {
         console.error('Upload failed:', err);
       }
     },
-    [upload]
+    [upload, isProcessing]
   );
 
   // Smooth progress animation while uploading/processing
@@ -107,8 +117,10 @@ export default function ResumeUploader() {
     multiple: activeTab === 'batch',
   });
 
-  // 1-Click Sample Resumes
+  // 1-Click Sample Resumes (Edge Case 2: Guard against duplicate requests)
   const handleLoadSample = (sampleName, role, skills) => {
+    if (isProcessing) return;
+
     const sampleContent = `
 ${sampleName}
 ${role}
@@ -142,10 +154,10 @@ B.S. in Computer Science — University of California, Berkeley
     handleUploadFile(file);
   };
 
-  // URL submission
+  // URL submission (Edge Case 2: Guard against duplicate requests)
   const handleUrlSubmit = (e) => {
     e.preventDefault();
-    if (!urlInput.trim()) return;
+    if (isProcessing || !urlInput.trim()) return;
 
     if (!urlInput.startsWith('http://') && !urlInput.startsWith('https://')) {
       setUrlError('Please enter a valid URL starting with http:// or https://');
@@ -155,7 +167,7 @@ B.S. in Computer Science — University of California, Berkeley
     setUrlError('');
     const inferredName = urlInput.split('/').pop()?.split('?')[0] || 'remote_candidate_cv.pdf';
     
-    // Create a mock representative file from URL to pass through parser
+    // Create a representative file from URL to pass through parser
     const sampleBlob = new Blob([`Resume fetched from remote source: ${urlInput}`], { type: 'text/plain' });
     const file = new File([sampleBlob], inferredName, { type: 'text/plain' });
     handleUploadFile(file);
@@ -242,13 +254,14 @@ B.S. in Computer Science — University of California, Berkeley
                 <button
                   type="button"
                   className="resume-browse-btn-primary"
+                  disabled={isProcessing}
                   onClick={(e) => {
                     e.stopPropagation();
-                    fileInputRef.current?.click();
+                    if (!isProcessing) fileInputRef.current?.click();
                   }}
                 >
                   <FileText size={16} />
-                  <span>Browse From Computer</span>
+                  <span>{isProcessing ? 'Processing in progress...' : 'Browse From Computer'}</span>
                 </button>
 
                 <div className="resume-format-pills">
@@ -348,10 +361,11 @@ B.S. in Computer Science — University of California, Berkeley
                 <button
                   type="submit"
                   className="resume-browse-btn-primary"
-                  style={{ alignSelf: 'flex-start', marginTop: '0.5rem' }}
+                  disabled={isProcessing}
+                  style={{ alignSelf: 'flex-start', marginTop: '0.5rem', opacity: isProcessing ? 0.7 : 1 }}
                 >
                   <Link2 size={16} />
-                  <span>Fetch & Parse Candidate</span>
+                  <span>{isProcessing ? 'Processing...' : 'Fetch & Parse Candidate'}</span>
                 </button>
               </form>
             </div>
@@ -392,6 +406,7 @@ B.S. in Computer Science — University of California, Berkeley
                     <button
                       type="button"
                       onClick={() => setBatchFiles([])}
+                      disabled={isProcessing}
                       className="resume-batch-clear-btn"
                     >
                       Clear Queue
@@ -410,12 +425,13 @@ B.S. in Computer Science — University of California, Berkeley
                   <button
                     type="button"
                     className="resume-browse-btn-primary"
-                    style={{ marginTop: '0.75rem' }}
+                    disabled={isProcessing}
+                    style={{ marginTop: '0.75rem', opacity: isProcessing ? 0.7 : 1 }}
                     onClick={() => {
-                      if (batchFiles[0]) handleUploadFile(batchFiles[0]);
+                      if (batchFiles[0] && !isProcessing) handleUploadFile(batchFiles[0]);
                     }}
                   >
-                    <span>Process All {batchFiles.length} Resumes →</span>
+                    <span>{isProcessing ? 'Processing...' : `Process All ${batchFiles.length} Resumes →`}</span>
                   </button>
                 </div>
               )}
@@ -439,20 +455,43 @@ B.S. in Computer Science — University of California, Berkeley
                     <div className="resume-file-status-text">
                       <span>{formatFileSize(currentFile.size)}</span>
                       <span>•</span>
-                      {isProcessing && (
+                      {loadingState === 'uploading' && (
+                        <>
+                          <span className="upload-spin-glyph">✱</span>
+                          <span>Uploading document ({uploadProgress}%)...</span>
+                        </>
+                      )}
+                      {loadingState === 'queued' && (
+                        <>
+                          <span className="upload-spin-glyph" style={{ color: '#d97706' }}>●</span>
+                          <span>Queued in pipeline{job?.estimated_seconds ? ` (~${job.estimated_seconds}s est.)` : ''}...</span>
+                        </>
+                      )}
+                      {loadingState === 'processing' && (
                         <>
                           <span className="upload-spin-glyph">✱</span>
                           <span>Extracting Intelligence ({uploadProgress}%)...</span>
                         </>
                       )}
+                      {loadingState === 'retrying' && (
+                        <>
+                          <span className="upload-spin-glyph">✱</span>
+                          <span>Re-checking status on server...</span>
+                        </>
+                      )}
                       {isCompleted && (
                         <span style={{ color: '#16a34a', fontWeight: 600 }}>
-                          ✓ Successfully Parsed
+                          ✓ Successfully Parsed & Indexed
                         </span>
                       )}
                       {error && (
                         <span style={{ color: '#dc2626', fontWeight: 500 }}>
                           Extraction Error
+                        </span>
+                      )}
+                      {networkWarning && (
+                        <span style={{ color: '#d97706', fontWeight: 500, marginLeft: '0.4rem' }}>
+                          ⚠️ {networkWarning}
                         </span>
                       )}
                     </div>
@@ -477,29 +516,68 @@ B.S. in Computer Science — University of California, Berkeley
                 />
               </div>
 
-              {/* Active Pipeline Stepper when uploading */}
+              {/* Active Pipeline Stepper when uploading / processing */}
               {isProcessing && (
                 <div className="resume-pipeline-stepper-wrap">
                   <div className="resume-stepper-title">
                     <RefreshCw size={16} className="upload-spin-glyph" color="#2563eb" />
                     <span>Processing Pipeline</span>
+                    {job?.job_id && (
+                      <span className="jobs-id-badge" style={{ marginLeft: 'auto', fontSize: '0.7rem' }}>
+                        Job: {String(job.job_id).slice(0, 8)}…
+                      </span>
+                    )}
                   </div>
                   <div className="stepper">
                     <div className="step-row">
                       <span className="step-indicator step-done">✓</span>
-                      <span className="step-text">File received & scanned</span>
+                      <span className="step-text">File received & job registered</span>
                     </div>
                     <div className="step-row">
-                      <span className="step-indicator step-active">●</span>
-                      <span className="step-text">Extracting structured text & layout</span>
+                      <span
+                        className={`step-indicator ${
+                          loadingState === 'processing' || isCompleted
+                            ? 'step-done'
+                            : loadingState === 'queued'
+                            ? 'step-active'
+                            : 'step-pending'
+                        }`}
+                      >
+                        {loadingState === 'processing' || isCompleted
+                          ? '✓'
+                          : loadingState === 'queued'
+                          ? '●'
+                          : '2'}
+                      </span>
+                      <span className={`step-text ${loadingState === 'uploading' ? 'pending' : ''}`}>
+                        {loadingState === 'queued'
+                          ? 'Queued in extraction worker pool'
+                          : 'Extracting structured text & layout'}
+                      </span>
                     </div>
                     <div className="step-row">
-                      <span className="step-indicator step-pending">3</span>
-                      <span className="step-text pending">Normalizing skills against taxonomy</span>
+                      <span
+                        className={`step-indicator ${
+                          isCompleted
+                            ? 'step-done'
+                            : loadingState === 'processing'
+                            ? 'step-active'
+                            : 'step-pending'
+                        }`}
+                      >
+                        {isCompleted ? '✓' : loadingState === 'processing' ? '●' : '3'}
+                      </span>
+                      <span className={`step-text ${isCompleted || loadingState === 'processing' ? '' : 'pending'}`}>
+                        Normalizing skills against taxonomy
+                      </span>
                     </div>
                     <div className="step-row">
-                      <span className="step-indicator step-pending">4</span>
-                      <span className="step-text pending">Generating candidate profile & scoring</span>
+                      <span className={`step-indicator ${isCompleted ? 'step-done' : 'step-pending'}`}>
+                        {isCompleted ? '✓' : '4'}
+                      </span>
+                      <span className={`step-text ${isCompleted ? '' : 'pending'}`}>
+                        Generating candidate profile & scoring
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -602,21 +680,60 @@ B.S. in Computer Science — University of California, Berkeley
         </div>
       )}
 
-      {/* Error state alert */}
+      {/* Error state alert with Safe Retry Options (Edge Cases 3, 5, 8) */}
       {error && (
         <div className="resume-error-banner">
           <div className="resume-error-left">
             <AlertCircle size={18} />
-            <span>{error}</span>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.15rem' }}>
+              <span style={{ fontWeight: 600, fontSize: '0.85rem' }}>Extraction Notice</span>
+              <span style={{ fontSize: '0.8rem', opacity: 0.95 }}>{error}</span>
+            </div>
           </div>
-          <button
-            type="button"
-            onClick={handleReset}
-            className="btn-secondary"
-            style={{ padding: '0.35rem 0.75rem', fontSize: '0.8rem' }}
-          >
-            Try Again
-          </button>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginLeft: 'auto', flexWrap: 'wrap' }}>
+            {job?.job_id ? (
+              <>
+                <button
+                  type="button"
+                  onClick={() => retry(false)}
+                  disabled={isProcessing}
+                  className="btn-primary"
+                  style={{ padding: '0.35rem 0.75rem', fontSize: '0.8rem' }}
+                  title="Query the existing job on server without creating a duplicate job"
+                >
+                  {loadingState === 'retrying' ? 'Checking...' : 'Re-check Status'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => retry(true)}
+                  disabled={isProcessing}
+                  className="btn-secondary"
+                  style={{ padding: '0.35rem 0.75rem', fontSize: '0.8rem' }}
+                  title="Upload this file again to start a new job"
+                >
+                  Re-upload File
+                </button>
+              </>
+            ) : (
+              <button
+                type="button"
+                onClick={() => retry(false)}
+                disabled={isProcessing}
+                className="btn-primary"
+                style={{ padding: '0.35rem 0.75rem', fontSize: '0.8rem' }}
+              >
+                {loadingState === 'uploading' ? 'Retrying...' : 'Retry Upload'}
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={handleReset}
+              className="btn-secondary"
+              style={{ padding: '0.35rem 0.75rem', fontSize: '0.8rem' }}
+            >
+              Reset
+            </button>
+          </div>
         </div>
       )}
     </div>
