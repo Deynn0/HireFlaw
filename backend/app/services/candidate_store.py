@@ -1,16 +1,16 @@
 """Thread-safe store for jobs and candidates with file-backed persistence fallback."""
 
 import json
-import os
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Optional
+
 import structlog
 
 logger = structlog.get_logger(__name__)
 
-DEFAULT_CANDIDATES = [
+DEFAULT_CANDIDATES: list[dict[str, Any]] = [
     {
         "id": "a1111111-1111-1111-1111-111111111111",
         "name": "Sarah Chen",
@@ -198,7 +198,7 @@ JOBS_FILE = DATA_DIR / "jobs.json"
 CANDIDATES_FILE = DATA_DIR / "candidates.json"
 
 
-DEFAULT_JOB_POSTINGS = [
+DEFAULT_JOB_POSTINGS: list[dict[str, Any]] = [
     {
         "id": "11111111-1111-1111-1111-111111111111",
         "title": "Senior Full-Stack Engineer",
@@ -226,7 +226,7 @@ DEFAULT_JOB_POSTINGS = [
 ]
 
 
-def _json_serial(obj):
+def _json_serial(obj: Any) -> Any:
     if isinstance(obj, (datetime,)):
         return obj.isoformat()
     if isinstance(obj, uuid.UUID):
@@ -235,34 +235,38 @@ def _json_serial(obj):
 
 
 class AppStore:
-    _instance = None
+    _instance: Optional["AppStore"] = None
+    _jobs: dict[str, dict[str, Any]]
+    _candidates: dict[str, dict[str, Any]]
+    _postings: dict[str, dict[str, Any]]
 
-    def __new__(cls):
+    def __new__(cls) -> "AppStore":
         if cls._instance is None:
-            cls._instance = super(AppStore, cls).__new__(cls)
-            cls._instance._jobs: Dict[str, Dict[str, Any]] = {}
-            cls._instance._candidates: Dict[str, Dict[str, Any]] = {}
-            cls._instance._postings: Dict[str, Dict[str, Any]] = {
-                j["id"]: dict(j) for j in DEFAULT_JOB_POSTINGS
+            inst = super().__new__(cls)
+            inst._jobs = {}
+            inst._candidates = {}
+            inst._postings = {
+                str(j["id"]): dict(j) for j in DEFAULT_JOB_POSTINGS
             }
-            cls._instance._load()
+            cls._instance = inst
+            inst._load()
         return cls._instance
 
-    def _load(self):
+    def _load(self) -> None:
         try:
             DATA_DIR.mkdir(parents=True, exist_ok=True)
             if JOBS_FILE.exists():
-                with open(JOBS_FILE, "r", encoding="utf-8") as f:
+                with open(JOBS_FILE, encoding="utf-8") as f:
                     self._jobs = json.load(f)
             if CANDIDATES_FILE.exists():
-                with open(CANDIDATES_FILE, "r", encoding="utf-8") as f:
+                with open(CANDIDATES_FILE, encoding="utf-8") as f:
                     self._candidates = json.load(f)
         except Exception as exc:
             logger.warning("failed_to_load_store", error=str(exc))
 
         # Auto-seed fake candidates if store is empty
         if not self._candidates:
-            self._candidates = {c["id"]: dict(c) for c in DEFAULT_CANDIDATES}
+            self._candidates = {str(c["id"]): dict(c) for c in DEFAULT_CANDIDATES}
             self._save()
 
         # Auto-seed sample jobs if store is empty
@@ -346,7 +350,7 @@ class AppStore:
             }
             self._save()
 
-    def _save(self):
+    def _save(self) -> None:
         try:
             DATA_DIR.mkdir(parents=True, exist_ok=True)
             with open(JOBS_FILE, "w", encoding="utf-8") as f:
@@ -357,13 +361,13 @@ class AppStore:
             logger.warning("failed_to_save_store", error=str(exc))
 
     # ── Job Postings methods ──────────────────────────────────────────────────
-    def list_job_postings(self) -> List[Dict[str, Any]]:
+    def list_job_postings(self) -> list[dict[str, Any]]:
         return list(self._postings.values())
 
-    def get_job_posting(self, job_id: str | uuid.UUID) -> Optional[Dict[str, Any]]:
+    def get_job_posting(self, job_id: str | uuid.UUID) -> dict[str, Any] | None:
         return self._postings.get(str(job_id))
 
-    def create_job_posting(self, data: Dict[str, Any]) -> Dict[str, Any]:
+    def create_job_posting(self, data: dict[str, Any]) -> dict[str, Any]:
         jid = str(data.get("id") or uuid.uuid4())
         data["id"] = jid
         self._postings[jid] = data
@@ -377,7 +381,7 @@ class AppStore:
         return False
 
     # ── Job methods ───────────────────────────────────────────────────────────
-    def set_job(self, job_id: str | uuid.UUID, data: Dict[str, Any]) -> None:
+    def set_job(self, job_id: str | uuid.UUID, data: dict[str, Any]) -> None:
         key = str(job_id)
         if key not in self._jobs:
             self._jobs[key] = {
@@ -388,20 +392,20 @@ class AppStore:
                 "estimated_seconds": 15,
                 "error": None,
                 "parsed_data": None,
-                "created_at": datetime.now(timezone.utc).isoformat(),
+                "created_at": datetime.now(UTC).isoformat(),
             }
         self._jobs[key].update(data)
         self._save()
 
-    def get_job(self, job_id: str | uuid.UUID) -> Optional[Dict[str, Any]]:
+    def get_job(self, job_id: str | uuid.UUID) -> dict[str, Any] | None:
         return self._jobs.get(str(job_id))
 
     # ── Candidate methods ─────────────────────────────────────────────────────
-    def add_candidate(self, candidate_data: Dict[str, Any]) -> Dict[str, Any]:
+    def add_candidate(self, candidate_data: dict[str, Any]) -> dict[str, Any]:
         cid = str(candidate_data.get("id") or uuid.uuid4())
         candidate_data["id"] = cid
         if "created_at" not in candidate_data or not candidate_data["created_at"]:
-            candidate_data["created_at"] = datetime.now(timezone.utc).isoformat()
+            candidate_data["created_at"] = datetime.now(UTC).isoformat()
         if "experience" not in candidate_data and "experiences" in candidate_data:
             candidate_data["experience"] = candidate_data["experiences"]
         if "education" not in candidate_data and "educations" in candidate_data:
@@ -410,7 +414,7 @@ class AppStore:
         self._save()
         return candidate_data
 
-    def get_candidate(self, candidate_id: str | uuid.UUID) -> Optional[Dict[str, Any]]:
+    def get_candidate(self, candidate_id: str | uuid.UUID) -> dict[str, Any] | None:
         c = self._candidates.get(str(candidate_id))
         if c:
             if "experience" not in c and "experiences" in c:
@@ -423,26 +427,34 @@ class AppStore:
         self,
         page: int = 1,
         page_size: int = 20,
-        search: Optional[str] = None,
-        skills: Optional[List[str]] = None,
-    ) -> Dict[str, Any]:
+        search: str | None = None,
+        skills: list[str] | None = None,
+    ) -> dict[str, Any]:
         items = list(self._candidates.values())
 
         if search:
             q = search.lower()
             items = [
                 c for c in items
-                if q in (c.get("name") or "").lower()
-                or q in (c.get("email") or "").lower()
-                or q in (c.get("summary") or "").lower()
+                if q in str(c.get("name") or "").lower()
+                or q in str(c.get("email") or "").lower()
+                or q in str(c.get("summary") or "").lower()
             ]
 
         if skills:
             skills_lower = [s.lower() for s in skills]
-            items = [
-                c for c in items
-                if any(s.lower() in skills_lower for s in (c.get("skills") or []))
-            ]
+
+            def _has_skill(cand: dict[str, Any]) -> bool:
+                cand_skills = cand.get("skills")
+                if not isinstance(cand_skills, list):
+                    return False
+                for s in cand_skills:
+                    s_name = s.get("name") if isinstance(s, dict) else s
+                    if s_name and str(s_name).lower() in skills_lower:
+                        return True
+                return False
+
+            items = [c for c in items if _has_skill(c)]
 
         total = len(items)
         start = (page - 1) * page_size
@@ -458,7 +470,7 @@ class AppStore:
             return True
         return False
 
-    def get_stats(self) -> Dict[str, int]:
+    def get_stats(self) -> dict[str, int]:
         """Return aggregate counts for the dashboard."""
         candidates = len(self._candidates)
         resumes_parsed = sum(

@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
-from typing import Any, Dict, List, Optional
 import uuid
+from pathlib import Path
+from typing import Any
 
 from rapidfuzz import fuzz, process
 
@@ -24,13 +24,13 @@ def _resolve_path(rel_path: str) -> Path:
 
 
 class TaxonomyService:
-    _skills_cache: Optional[List[Dict[str, Any]]] = None
-    _hierarchy_cache: Optional[Dict[str, Any]] = None
-    _alias_index: Optional[Dict[str, Dict[str, Any]]] = None
-    _id_index: Optional[Dict[str, Dict[str, Any]]] = None
+    _skills_cache: list[dict[str, Any]] | None = None
+    _hierarchy_cache: dict[str, Any] | None = None
+    _alias_index: dict[str, dict[str, Any]] | None = None
+    _id_index: dict[str, dict[str, Any]] | None = None
 
     # Staged emerging skills storage (in-memory / mock database store)
-    _emerging_skills: List[Dict[str, Any]] = [
+    _emerging_skills: list[dict[str, Any]] = [
         {
             "id": "em-001",
             "name": "Mojo",
@@ -89,7 +89,7 @@ class TaxonomyService:
     ]
 
     @classmethod
-    def load_skills(cls) -> List[Dict[str, Any]]:
+    def load_skills(cls) -> list[dict[str, Any]]:
         """Load flat skills list."""
         if cls._skills_cache is None:
             p = _resolve_path("data/taxonomy/skills.json")
@@ -98,10 +98,10 @@ class TaxonomyService:
             else:
                 cls._skills_cache = []
             cls._build_indices()
-        return cls._skills_cache
+        return cls._skills_cache or []
 
     @classmethod
-    def load_hierarchy(cls) -> Dict[str, Any]:
+    def load_hierarchy(cls) -> dict[str, Any]:
         """Load nested 3-level hierarchy."""
         if cls._hierarchy_cache is None:
             p = _resolve_path("data/taxonomy/skill_hierarchy.json")
@@ -109,7 +109,7 @@ class TaxonomyService:
                 cls._hierarchy_cache = json.loads(p.read_text(encoding="utf-8"))
             else:
                 cls._hierarchy_cache = {}
-        return cls._hierarchy_cache
+        return cls._hierarchy_cache or {}
 
     @classmethod
     def _build_indices(cls) -> None:
@@ -136,12 +136,12 @@ class TaxonomyService:
     @classmethod
     def get_skills(
         cls,
-        search: Optional[str] = None,
-        domain: Optional[str] = None,
-        category: Optional[str] = None,
+        search: str | None = None,
+        domain: str | None = None,
+        category: str | None = None,
         page: int = 1,
         page_size: int = 50,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         skills = cls.load_skills()
         filtered = skills
 
@@ -179,7 +179,7 @@ class TaxonomyService:
         }
 
     @classmethod
-    def get_skill_by_id(cls, skill_id: str | uuid.UUID) -> Optional[Dict[str, Any]]:
+    def get_skill_by_id(cls, skill_id: str | uuid.UUID) -> dict[str, Any] | None:
         cls.load_skills()
         sid = str(skill_id)
         if cls._id_index and sid in cls._id_index:
@@ -190,7 +190,7 @@ class TaxonomyService:
         return None
 
     @classmethod
-    def get_stats(cls) -> Dict[str, Any]:
+    def get_stats(cls) -> dict[str, Any]:
         skills = cls.load_skills()
         hierarchy = cls.load_hierarchy()
 
@@ -221,7 +221,7 @@ class TaxonomyService:
         }
 
     @classmethod
-    def get_hierarchy_tree(cls) -> Dict[str, Any]:
+    def get_hierarchy_tree(cls) -> dict[str, Any]:
         """Return rich nested hierarchy tree with complete skill nodes."""
         skills = cls.load_skills()
         hierarchy = cls.load_hierarchy()
@@ -270,7 +270,7 @@ class TaxonomyService:
         }
 
     @classmethod
-    def match_skill(cls, raw_skill: str) -> Dict[str, Any]:
+    def match_skill(cls, raw_skill: str) -> dict[str, Any]:
         """Test skill normalization pipeline: Exact -> Alias -> Fuzzy."""
         cls.load_skills()
         cleaned = raw_skill.strip()
@@ -312,10 +312,11 @@ class TaxonomyService:
 
         # 3. Fuzzy match across all indexed keys
         if cls._alias_index:
+            scorer: Any = fuzz.token_sort_ratio
             match_res = process.extractOne(
                 lower,
                 list(cls._alias_index.keys()),
-                scorer=fuzz.token_sort_ratio,
+                scorer=scorer,
             )
             if match_res:
                 best_key, score, _ = match_res
@@ -342,7 +343,7 @@ class TaxonomyService:
         }
 
     @classmethod
-    def get_emerging_skills(cls) -> List[Dict[str, Any]]:
+    def get_emerging_skills(cls) -> list[dict[str, Any]]:
         return cls._emerging_skills
 
     @classmethod
@@ -351,8 +352,8 @@ class TaxonomyService:
         name: str,
         domain: str = "Software Engineering",
         category: str = "Emerging Tech",
-        aliases: Optional[List[str]] = None,
-    ) -> Dict[str, Any]:
+        aliases: list[str] | None = None,
+    ) -> dict[str, Any]:
         """Approve an emerging skill and add it to the active taxonomy."""
         cls.load_skills()
         new_id = str(uuid.uuid5(uuid.NAMESPACE_DNS, f"skill.hireflow.internal/{name}"))
@@ -365,6 +366,8 @@ class TaxonomyService:
             "aliases": aliases or [],
             "description": f"Newly approved skill in {category}.",
         }
+        if cls._skills_cache is None:
+            cls._skills_cache = []
         cls._skills_cache.append(new_node)
         cls._build_indices()
 

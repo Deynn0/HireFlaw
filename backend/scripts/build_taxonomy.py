@@ -1,6 +1,7 @@
 import json
 import uuid
 from pathlib import Path
+from typing import Any
 
 # Domains and skills definition
 RAW_TAXONOMY = {
@@ -158,33 +159,38 @@ RAW_TAXONOMY = {
     }
 }
 
-skills_flat = []
-hierarchy_tree = {}
+def build_taxonomy() -> None:
+    skills_flat: list[dict[str, Any]] = []
+    hierarchy_tree: dict[str, dict[str, list[str]]] = {}
 
-# Generate deterministic UUIDs for skills
-for domain, subdomains in RAW_TAXONOMY.items():
-    hierarchy_tree[domain] = {}
-    for subdomain, skill_tuples in subdomains.items():
-        hierarchy_tree[domain][subdomain] = []
-        for name, tax_id, aliases, desc in skill_tuples:
-            node_id = str(uuid.uuid5(uuid.NAMESPACE_DNS, f"skill.hireflow.internal/{name}"))
-            skills_flat.append({
-                "id": node_id,
-                "name": name,
-                "taxonomy_id": tax_id,
-                "domain": domain,
-                "category": subdomain,
-                "aliases": aliases,
-                "description": desc
-            })
-            hierarchy_tree[domain][subdomain].append(name)
+    # Generate deterministic UUIDs for skills
+    for domain, subdomains in RAW_TAXONOMY.items():
+        hierarchy_tree[domain] = {}
+        for subdomain, skill_tuples in subdomains.items():
+            hierarchy_tree[domain][subdomain] = []
+            for name, tax_id, aliases, desc in skill_tuples:
+                node_id = str(uuid.uuid5(uuid.NAMESPACE_DNS, f"skill.hireflow.internal/{name}"))
+                skills_flat.append({
+                    "id": node_id,
+                    "name": name,
+                    "taxonomy_id": tax_id,
+                    "domain": domain,
+                    "category": subdomain,
+                    "aliases": aliases,
+                    "description": desc,
+                })
+                hierarchy_tree[domain][subdomain].append(name)
 
-# Output paths
-Path("data/taxonomy").mkdir(parents=True, exist_ok=True)
-with open("data/taxonomy/skills.json", "w", encoding="utf-8") as f:
-    json.dump(skills_flat, f, indent=2)
+    # Output paths
+    Path("data/taxonomy").mkdir(parents=True, exist_ok=True)
+    with open("data/taxonomy/skills.json", "w", encoding="utf-8") as f:
+        json.dump(skills_flat, f, indent=2)
 
-with open("data/taxonomy/skill_hierarchy.json", "w", encoding="utf-8") as f:
-    json.dump(hierarchy_tree, f, indent=2)
+    with open("data/taxonomy/skill_hierarchy.json", "w", encoding="utf-8") as f:
+        json.dump(hierarchy_tree, f, indent=2)
 
-print(f"Generated {len(skills_flat)} skills across {len(hierarchy_tree)} domains.")
+    print(f"Generated {len(skills_flat)} skills across {len(hierarchy_tree)} domains.")
+
+
+if __name__ == "__main__":
+    build_taxonomy()

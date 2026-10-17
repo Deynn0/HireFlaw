@@ -1,25 +1,26 @@
 """Skill service — taxonomy queries with database support and rich taxonomy fallback."""
 
-from typing import Optional
 import uuid
+
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
+
 from app.models.skill import Skill
-from app.schemas.skill import SkillResponse, SkillListResponse
+from app.schemas.skill import SkillListResponse, SkillResponse
 from app.services.taxonomy_service import TaxonomyService
 
 
 class SkillService:
-    def __init__(self, db: Optional[AsyncSession] = None) -> None:
+    def __init__(self, db: AsyncSession | None = None) -> None:
         self.db = db
 
     async def list_skills(
         self,
         page: int = 1,
         page_size: int = 50,
-        category: Optional[str] = None,
-        domain: Optional[str] = None,
-        search: Optional[str] = None,
+        category: str | None = None,
+        domain: str | None = None,
+        search: str | None = None,
     ) -> SkillListResponse:
         # Try database first if available
         if self.db is not None:
@@ -78,7 +79,7 @@ class SkillService:
             page_size=data["page_size"],
         )
 
-    async def get_skill(self, skill_id: uuid.UUID | str) -> Optional[SkillResponse]:
+    async def get_skill(self, skill_id: uuid.UUID | str) -> SkillResponse | None:
         if self.db is not None:
             try:
                 result = await self.db.execute(select(Skill).where(Skill.id == skill_id))
@@ -98,8 +99,8 @@ class SkillService:
         node = TaxonomyService.get_skill_by_id(skill_id)
         if node:
             return SkillResponse(
-                id=node.get("id"),
-                name=node.get("name"),
+                id=str(node.get("id") or skill_id),
+                name=str(node.get("name") or ""),
                 taxonomy_id=node.get("taxonomy_id", ""),
                 category=node.get("category", "General"),
                 domain=node.get("domain", ""),

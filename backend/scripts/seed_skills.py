@@ -1,12 +1,21 @@
 """Seed the skills taxonomy from data/taxonomy/skills.json."""
-import asyncio, json
+import asyncio
+import json
+import sys
 from pathlib import Path
 
-async def main():
+# Ensure backend directory is in sys.path when executed directly
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+
+async def main() -> None:
+    import uuid
+
+    from sqlalchemy import select
+
     from app.database.session import async_session_factory
     from app.models.skill import Skill
-    from sqlalchemy import select
-    import uuid
+
 
     json_path = Path('data/taxonomy/skills.json')
     if not json_path.exists():

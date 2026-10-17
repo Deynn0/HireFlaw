@@ -1,28 +1,28 @@
 """Resume service — orchestrates file storage, parsing execution, and status tracking."""
 import asyncio
-import os
 import time
 import uuid
 from pathlib import Path
-from typing import Optional
+from typing import Any
+
+import structlog
 from fastapi import UploadFile
 from sqlalchemy.ext.asyncio import AsyncSession
-import structlog
 
 from app.config.settings import settings
-from app.schemas.resume import ParseJobResponse, BatchJobResponse
+from app.schemas.resume import BatchJobResponse, ParseJobResponse
 from app.services.candidate_store import store
 
 logger = structlog.get_logger(__name__)
 
 
 class ResumeService:
-    def __init__(self, db: Optional[AsyncSession] = None) -> None:
+    def __init__(self, db: AsyncSession | None = None) -> None:
         self.db = db
         self.upload_dir = Path(settings.UPLOAD_DIR)
         self.upload_dir.mkdir(parents=True, exist_ok=True)
 
-    async def enqueue_parse(self, file: UploadFile, webhook_url: Optional[str] = None, priority: int = 5) -> ParseJobResponse:
+    async def enqueue_parse(self, file: UploadFile, webhook_url: str | None = None, priority: int = 5) -> ParseJobResponse:
         job_id = uuid.uuid4()
         original_name = file.filename or "resume.txt"
         ext = original_name.rsplit(".", 1)[-1].lower() if "." in original_name else "txt"
@@ -76,7 +76,7 @@ class ResumeService:
                 "status": "processing",
             }
 
-            final_state = await pipeline.ainvoke(initial_state)
+            final_state: dict[str, Any] = await pipeline.ainvoke(initial_state)
 
             elapsed_ms = int((time.time() - t0) * 1000)
             candidate_id = final_state.get("candidate_id")
@@ -104,7 +104,7 @@ class ResumeService:
                 "processing_time_ms": elapsed_ms,
             })
 
-    async def get_job_status(self, job_id: uuid.UUID) -> Optional[ParseJobResponse]:
+    async def get_job_status(self, job_id: uuid.UUID) -> ParseJobResponse | None:
         job_data = store.get_job(job_id)
         if not job_data:
             return None
@@ -138,7 +138,7 @@ class ResumeService:
             validation=validation,
         )
 
-    async def enqueue_batch(self, files:list[UploadFile], webhook_url: Optional[str] = None) -> BatchJobResponse:
+    async def enqueue_batch(self, files:list[UploadFile], webhook_url: str | None = None) -> BatchJobResponse:
         batch_id = uuid.uuid4()
         for f in files:
             await self.enqueue_parse(f, webhook_url=webhook_url)

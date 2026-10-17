@@ -1,4 +1,5 @@
 """LangGraph orchestration graph definition."""
+from typing import Any
 
 from langgraph.graph import StateGraph, END
 
@@ -13,7 +14,7 @@ from app.orchestration.nodes import (
 from app.orchestration.routing import route_after_parse, route_after_normalize
 
 
-def build_graph() -> StateGraph:
+def build_graph() -> Any:
     graph = StateGraph(AgentState)
 
     graph.add_node("parse_resume", parse_resume_node)

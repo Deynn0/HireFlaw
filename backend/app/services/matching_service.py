@@ -1,23 +1,31 @@
 """Matching service."""
-from typing import Optional
 import uuid
+from typing import Any
+
 from fastapi import HTTPException
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
+
 from app.models.candidate import Candidate
 from app.models.job import Job
 from app.models.match import Match
-from app.schemas.matching import MatchRequest, MatchResponse, RankRequest, RankResponse, RankedCandidate
+from app.schemas.matching import (
+    MatchRequest,
+    MatchResponse,
+    RankedCandidate,
+    RankRequest,
+    RankResponse,
+)
 from app.services.candidate_store import store
 
 
 class MatchingService:
-    def __init__(self, db: Optional[AsyncSession] = None) -> None:
+    def __init__(self, db: AsyncSession | None = None) -> None:
         self.db = db
 
     async def match(self, request: MatchRequest) -> MatchResponse:
-        candidate = None
-        job = None
+        candidate: dict[str, Any] | None = None
+        job: dict[str, Any] | None = None
 
         if self.db is not None:
             try:
@@ -35,9 +43,8 @@ class MatchingService:
                 job_res = await self.db.execute(select(Job).where(Job.id == request.job_id))
                 db_job = job_res.scalar_one_or_none()
                 if db_job:
-                    required_skills = db_job.required_skills or []
-                    if isinstance(required_skills, dict):
-                        required_skills = [required_skills]
+                    raw_req = db_job.required_skills
+                    required_skills: list[Any] = [raw_req] if isinstance(raw_req, dict) else (list(raw_req) if raw_req else [])
                     job = {
                         "id": str(db_job.id),
                         "title": db_job.title,
@@ -59,42 +66,44 @@ class MatchingService:
             raise HTTPException(status_code=404, detail="Job not found.")
 
         # Candidate raw skills
-        raw_c_skills = (candidate.get("skills") if candidate else None) or []
-        c_skills_clean = []
+        raw_c_skills_val = candidate.get("skills") if candidate else None
+        raw_c_skills: list[Any] = raw_c_skills_val if isinstance(raw_c_skills_val, list) else []
+        c_skills_clean: list[str] = []
         for s in raw_c_skills:
             if isinstance(s, dict):
-                c_skills_clean.append(s.get("name") or s.get("canonical_name") or "")
+                c_skills_clean.append(str(s.get("name") or s.get("canonical_name") or ""))
             elif isinstance(s, str):
                 c_skills_clean.append(s)
 
         c_skills = [s.lower() for s in c_skills_clean if s]
-        j_skills = []
-        j_skills_display = {}
-        job_req_skills = (job.get("required_skills") if job else None) or []
+        j_skills: list[str] = []
+        j_skills_display: dict[str, str] = {}
+        job_req_val = job.get("required_skills") if job else None
+        job_req_skills: list[Any] = job_req_val if isinstance(job_req_val, list) else []
         for s in job_req_skills:
-                if isinstance(s, dict):
-                    name = s.get("name") or s.get("canonical_name") or ""
-                else:
-                    name = str(s)
-                if name:
-                    low = name.lower()
-                    j_skills.append(low)
-                    j_skills_display[low] = name
+            if isinstance(s, dict):
+                name = str(s.get("name") or s.get("canonical_name") or "")
+            else:
+                name = str(s)
+            if name:
+                low = name.lower()
+                j_skills.append(low)
+                j_skills_display[low] = name
 
         # Skill match
-        matched_skills = []
+        matched_skills: list[str] = []
         for js in j_skills:
             if any(js in cs or cs in js for cs in c_skills):
                 matched_skills.append(j_skills_display.get(js, js.title()))
 
-        missing_skills = [
+        missing_skills: list[str] = [
             j_skills_display.get(js, js.title())
             for js in j_skills
             if j_skills_display.get(js, js.title()) not in matched_skills
         ]
 
         # Additional candidate skills that aren't strictly required
-        additional_skills = []
+        additional_skills: list[str] = []
         for cs_name in c_skills_clean:
             cs_low = cs_name.lower()
             if not any(cs_low in js or js in cs_low for js in j_skills):
@@ -103,11 +112,12 @@ class MatchingService:
         skill_score = len(matched_skills) / max(len(j_skills), 1) if j_skills else 0.85
 
         # Experience match
-        c_exp = float(candidate.get("years_experience") or 1.0) if candidate else 1.0
-        j_exp = float(job.get("min_experience_years") or 2.0) if job else 2.0
+        c_exp = float(str(candidate.get("years_experience", 1.0))) if candidate and candidate.get("years_experience") is not None else 1.0
+        j_exp = float(str(job.get("min_experience_years", 2.0))) if job and job.get("min_experience_years") is not None else 2.0
         exp_score = min(c_exp / max(j_exp, 1.0), 1.0)
 
-        edu_list = candidate.get("education") if candidate else []
+        edu_raw = candidate.get("education") if candidate else None
+        edu_list: list[Any] = edu_raw if isinstance(edu_raw, list) else []
         edu_score = 0.95 if edu_list else 0.70
         semantic_score = (skill_score * 0.7) + (exp_score * 0.3)
 
@@ -176,7 +186,7 @@ class MatchingService:
             target_ids = {str(cid) for cid in request.candidate_ids}
             c_list = [c for c in c_list if str(c.get("id")) in target_ids]
 
-        rankings = []
+        rankings: list[tuple[uuid.UUID, float]] = []
         for c in c_list:
             cid = uuid.UUID(str(c["id"]))
             res = await self.match(MatchRequest(candidate_id=cid, job_id=request.job_id, weights=request.weights))

@@ -6,12 +6,13 @@ so that all API endpoints and frontend pages display full, realistic data.
 
 import asyncio
 import json
+import sys
 import uuid
-from datetime import datetime, timezone, date
+from datetime import date
 from pathlib import Path
+from typing import Any
 
 # Fix relative imports when run directly
-import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from app.database.database import init_db
@@ -23,13 +24,10 @@ from app.models.experience import Experience
 from app.models.job import Job
 from app.models.match import Match
 from app.models.project import Project
-from app.models.resume import Resume
 from app.models.skill import Skill
-from app.models.skill_taxonomy import SkillTaxonomy
 from app.services.candidate_store import store
 
-
-CANDIDATES_SEED = [
+CANDIDATES_SEED: list[dict[str, Any]] = [
     {
         "id": "c1111111-1111-1111-1111-111111111111",
         "name": "Denisha Babariya",
@@ -242,7 +240,7 @@ CANDIDATES_SEED = [
 ]
 
 
-async def seed_all():
+async def seed_all() -> None:
     print("1. Initializing database schema...")
     await init_db()
 
@@ -259,17 +257,17 @@ async def seed_all():
     if not jobs_file.exists():
         jobs_file = backend_data / "jobs" / "job_descriptions.json"
 
-    skills_data = []
+    skills_data: list[dict[str, Any]] = []
     if skills_file.exists():
         skills_data = json.loads(skills_file.read_text(encoding="utf-8-sig"))
 
-    jobs_data = []
+    jobs_data: list[dict[str, Any]] = []
     if jobs_file.exists():
         jobs_data = json.loads(jobs_file.read_text(encoding="utf-8-sig"))
 
     async with async_session_factory() as db:
         print("2. Seeding skills taxonomy...")
-        skill_objs = {}
+        skill_objs: dict[str, uuid.UUID] = {}
         for entry in skills_data:
             sid = uuid.uuid4()
             s = Skill(
@@ -285,7 +283,7 @@ async def seed_all():
         print(f"   -> Prepared {len(skills_data)} skills.")
 
         print("3. Seeding job descriptions...")
-        job_objs = []
+        job_objs: list[tuple[uuid.UUID, dict[str, Any]]] = []
         for j in jobs_data:
             jid = uuid.uuid4()
             job = Job(
@@ -312,11 +310,11 @@ async def seed_all():
 
         print("4. Seeding candidates...")
         for c in CANDIDATES_SEED:
-            cid = uuid.UUID(c["id"])
+            cid = uuid.UUID(str(c["id"]))
             cand = Candidate(
                 id=cid,
-                name=c["name"],
-                email=c["email"],
+                name=str(c["name"]),
+                email=str(c["email"]),
                 phone=c.get("phone"),
                 location=c.get("location"),
                 summary=c.get("summary"),
@@ -325,13 +323,13 @@ async def seed_all():
             db.add(cand)
 
             for exp in c.get("experiences", []):
-                s_date = date.fromisoformat(exp["start_date"]) if exp.get("start_date") else None
-                e_date = date.fromisoformat(exp["end_date"]) if exp.get("end_date") else None
+                s_date = date.fromisoformat(str(exp["start_date"])) if exp.get("start_date") else None
+                e_date = date.fromisoformat(str(exp["end_date"])) if exp.get("end_date") else None
                 db.add(Experience(
                     id=uuid.uuid4(),
                     candidate_id=cid,
-                    company=exp["company"],
-                    title=exp["title"],
+                    company=str(exp["company"]),
+                    title=str(exp["title"]),
                     start_date=s_date,
                     end_date=e_date,
                     description=exp.get("description"),
@@ -341,7 +339,7 @@ async def seed_all():
                 db.add(Education(
                     id=uuid.uuid4(),
                     candidate_id=cid,
-                    institution=edu["institution"],
+                    institution=str(edu["institution"]),
                     degree=edu.get("degree"),
                     field_of_study=edu.get("field_of_study"),
                     start_year=edu.get("start_year"),
@@ -353,7 +351,7 @@ async def seed_all():
                 db.add(Certification(
                     id=uuid.uuid4(),
                     candidate_id=cid,
-                    name=cert["name"],
+                    name=str(cert["name"]),
                     issuer=cert.get("issuer"),
                     date_issued=cert.get("date_issued"),
                 ))
@@ -362,7 +360,7 @@ async def seed_all():
                 db.add(Project(
                     id=uuid.uuid4(),
                     candidate_id=cid,
-                    name=proj["name"],
+                    name=str(proj["name"]),
                     description=proj.get("description"),
                     technologies=proj.get("technologies"),
                 ))
@@ -376,21 +374,23 @@ async def seed_all():
         match_count = 0
         for jid, j in job_objs:
             for c in CANDIDATES_SEED:
-                cid = uuid.UUID(c["id"])
+                cid = uuid.UUID(str(c["id"]))
                 # Calculate scores
-                c_skills_lower = [s.lower() for s in c.get("skills", [])]
+                c_skills_raw = c.get("skills", [])
+                c_skills_lower: list[str] = [str(s).lower() for s in c_skills_raw] if isinstance(c_skills_raw, list) else []
                 j_reqs = j.get("required_skills", [])
-                req_names = []
-                for r in j_reqs:
-                    n = r.get("canonical_name") or r.get("name") if isinstance(r, dict) else str(r)
-                    if n:
-                        req_names.append(n.lower())
+                req_names: list[str] = []
+                if isinstance(j_reqs, list):
+                    for r in j_reqs:
+                        n = r.get("canonical_name") or r.get("name") if isinstance(r, dict) else str(r)
+                        if n:
+                            req_names.append(str(n).lower())
 
                 matched = [s for s in req_names if any(s in cs or cs in s for cs in c_skills_lower)]
                 missing = [s for s in req_names if s not in matched]
                 skill_score = len(matched) / max(len(req_names), 1)
-                c_exp = float(c.get("years_experience", 1.0))
-                j_exp = float(j.get("min_experience_years", 2.0))
+                c_exp = float(c.get("years_experience") or 1.0)
+                j_exp = float(j.get("min_experience_years") or 2.0)
                 exp_score = min(c_exp / max(j_exp, 1.0), 1.0)
                 edu_score = 0.95
                 overall = round(skill_score * 0.5 + exp_score * 0.3 + edu_score * 0.2, 3)

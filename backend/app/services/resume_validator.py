@@ -6,7 +6,8 @@ validation report with quality scores, detected issues, and auto-corrections.
 """
 
 import re
-from typing import Any, Dict, List, Optional
+from typing import Any
+
 import structlog
 
 logger = structlog.get_logger(__name__)
@@ -37,13 +38,13 @@ class ResumeValidator:
     @staticmethod
     def audit(
         raw_text: str,
-        parsed_resume: Dict[str, Any],
-        sections: Optional[Dict[str, str]] = None,
-        auto_fixes: Optional[List[str]] = None,
-    ) -> Dict[str, Any]:
+        parsed_resume: dict[str, Any],
+        sections: dict[str, str] | None = None,
+        auto_fixes: list[str] | None = None,
+    ) -> dict[str, Any]:
         """Generate a structured validation audit report."""
-        issues: List[Dict[str, Any]] = []
-        fixes: List[str] = list(auto_fixes or [])
+        issues: list[dict[str, Any]] = []
+        fixes: list[str] = list(auto_fixes or [])
         score = 100
         sections = sections or {}
 

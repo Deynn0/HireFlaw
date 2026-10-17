@@ -1,13 +1,20 @@
-﻿"""Run the full offline evaluation suite."""
-import subprocess, sys
+"""Run the full offline evaluation suite."""
+import subprocess
+import sys
 
 SCRIPTS = [
-    'python evaluation/parsing/evaluate_parsing.py',
-    'python evaluation/normalization/evaluate_normalization.py',
-    'python evaluation/matching/evaluate_matching.py',
-    'python evaluation/latency/benchmark.py',
+    f"{sys.executable} evaluation/parsing/evaluate_parsing.py",
+    f"{sys.executable} evaluation/normalization/evaluate_normalization.py",
+    f"{sys.executable} evaluation/matching/evaluate_matching.py",
+    f"{sys.executable} evaluation/latency/benchmark.py",
 ]
 
-for cmd in SCRIPTS:
-    print(f'\n>>> {cmd}')
-    subprocess.run(cmd.split(), check=True)
+
+def main() -> None:
+    for cmd in SCRIPTS:
+        print(f"\n>>> {cmd}")
+        subprocess.run(cmd.split(), check=True)
+
+
+if __name__ == "__main__":
+    main()
