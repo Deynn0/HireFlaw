@@ -132,8 +132,11 @@ export const extractErrorMessage = (err, fallback = 'Operation failed') => {
 
   // General Network Failure / Offline
   if (err.code === 'ERR_NETWORK' || !err.response) {
-    if (err.message === 'Network Error' || (typeof navigator !== 'undefined' && !navigator.onLine)) {
+    if (typeof navigator !== 'undefined' && !navigator.onLine) {
       return 'Network connection lost. Please check your internet connection.';
+    }
+    if (err.message === 'Network Error') {
+      return 'Unable to reach the backend server. It may be starting up or misconfigured—please try again in a moment.';
     }
     return err.message || fallback;
   }

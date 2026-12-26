@@ -7,7 +7,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://resumeparse-backend.onrender.com/api/:path*"
+      "destination": "https://hireflaw-b.onrender.com/api/:path*"
 
     },
     {

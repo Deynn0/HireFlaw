@@ -76,7 +76,7 @@ export const uploadResume = (file, webhookUrl, priority, options = {}) => {
 
   return api.post('/parse', fd, {
     signal: options.signal,
-    timeout: options.timeout || 45000,
+    timeout: options.timeout || 90000,
   });
 };
 
