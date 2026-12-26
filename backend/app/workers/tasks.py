@@ -1,9 +1,17 @@
-﻿"""Celery task definitions."""
+"""Celery task definitions."""
 import asyncio
+
 from app.workers.worker import celery_app
 
-@celery_app.task(bind=True, max_retries=3, default_retry_delay=10)
-def parse_resume_task(self, job_id: str, file_path: str, file_type: str, webhook_url=None):
+
+@celery_app.task(bind=True, max_retries=3, default_retry_delay=10)  # type: ignore[untyped-decorator]
+def parse_resume_task(
+    self: object,
+    job_id: str,
+    file_path: str,
+    file_type: str,
+    webhook_url: str | None = None,
+) -> None:
     """Async resume parsing task."""
     try:
         from app.orchestration.graph import pipeline
@@ -16,10 +24,10 @@ def parse_resume_task(self, job_id: str, file_path: str, file_type: str, webhook
         }
         asyncio.run(pipeline.ainvoke(initial_state))
     except Exception as exc:
-        raise self.retry(exc=exc)
+        raise self.retry(exc=exc)  # type: ignore[attr-defined]
 
-@celery_app.task
-def batch_parse_task(batch_id: str, file_paths: list, webhook_url=None):
+@celery_app.task  # type: ignore[untyped-decorator]
+def batch_parse_task(batch_id: str, file_paths: list[str], webhook_url: str | None = None) -> None:
     """Dispatch individual parse tasks for each file in a batch."""
     for fp in file_paths:
         ext = fp.rsplit('.', 1)[-1].lower()

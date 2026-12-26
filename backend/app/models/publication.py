@@ -1,9 +1,12 @@
 ﻿"""Publication ORM model."""
 import uuid
+
 from sqlalchemy import ForeignKey, SmallInteger, String
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column
+
 from app.database.base import Base
+
 
 class Publication(Base):
     __tablename__ = "publications"

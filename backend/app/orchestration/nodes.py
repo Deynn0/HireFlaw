@@ -1,6 +1,7 @@
 """LangGraph node implementations."""
 
 import structlog
+
 from app.orchestration.state import AgentState
 
 logger = structlog.get_logger(__name__)
@@ -9,16 +10,16 @@ logger = structlog.get_logger(__name__)
 async def parse_resume_node(state: AgentState) -> AgentState:
     """Node: parse raw resume file."""
     try:
-        from app.agents.parser.parser_agent import ParserAgent
         from app.agents.base.agent_context import AgentContext
+        from app.agents.parser.parser_agent import ParserAgent
         from app.config.settings import settings
 
         ctx = AgentContext(job_id=state["job_id"], settings=settings)
         agent = ParserAgent(ctx)
         result = await agent.execute(file_path=state["file_path"], file_type=state["file_type"])
 
-        if not result.success:
-            return {**state, "error": result.error, "status": "failed"}
+        if not result.success or result.data is None:
+            return {**state, "error": result.error or "Parsing failed", "status": "failed"}
 
         return {
             **state,
@@ -34,16 +35,20 @@ async def parse_resume_node(state: AgentState) -> AgentState:
 async def normalize_skills_node(state: AgentState) -> AgentState:
     """Node: normalise extracted skills."""
     try:
-        from app.agents.skill_normalizer.skill_agent import SkillAgent
         from app.agents.base.agent_context import AgentContext
+        from app.agents.skill_normalizer.skill_agent import SkillAgent
         from app.config.settings import settings
 
-        raw_skills = state["parsed_resume"].get("skills", [])
-        exp_text = str(state["parsed_resume"].get("experience", ""))
+        parsed_resume = state.get("parsed_resume") or {}
+        raw_skills = parsed_resume.get("skills", [])
+        exp_text = str(parsed_resume.get("experience", ""))
 
         ctx = AgentContext(job_id=state["job_id"], settings=settings)
         agent = SkillAgent(ctx)
         result = await agent.execute(raw_skills=raw_skills, experience_text=exp_text)
+
+        if not result.success or result.data is None:
+            return {**state, "error": result.error or "Skill normalization failed", "status": "failed"}
 
         return {
             **state,
@@ -56,7 +61,6 @@ async def normalize_skills_node(state: AgentState) -> AgentState:
 
 async def generate_embeddings_node(state: AgentState) -> AgentState:
     """Node: encode candidate profile into a dense vector."""
-    summary = state["parsed_resume"].get("summary", "")
     # Placeholder — real implementation calls EmbeddingService
     state["candidate_embedding"] = [0.0] * 384
     return state
@@ -65,6 +69,7 @@ async def generate_embeddings_node(state: AgentState) -> AgentState:
 async def persist_node(state: AgentState) -> AgentState:
     """Node: save structured candidate data to PostgreSQL + ChromaDB / store."""
     import uuid
+
     from app.services.candidate_store import store
 
     parsed = state.get("parsed_resume") or {}

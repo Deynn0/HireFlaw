@@ -1,17 +1,20 @@
-﻿"""Candidate repository — CRUD operations."""
+"""Candidate repository — CRUD operations."""
 import uuid
+from typing import Any
+
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select
+
 from app.models.candidate import Candidate
+
 
 class CandidateRepository:
     def __init__(self, db: AsyncSession) -> None:
         self.db = db
 
-    async def get(self, candidate_id: uuid.UUID):
+    async def get(self, candidate_id: uuid.UUID) -> Candidate | None:
         return await self.db.get(Candidate, candidate_id)
 
-    async def create(self, **kwargs) -> Candidate:
+    async def create(self, **kwargs: Any) -> Candidate:
         obj = Candidate(**kwargs)
         self.db.add(obj)
         await self.db.flush()

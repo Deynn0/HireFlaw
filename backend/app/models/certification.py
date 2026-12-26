@@ -1,9 +1,12 @@
 ﻿"""Certification ORM model."""
 import uuid
+
 from sqlalchemy import ForeignKey, String
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column
+
 from app.database.base import Base
+
 
 class Certification(Base):
     __tablename__ = "certifications"

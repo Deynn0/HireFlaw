@@ -14,9 +14,6 @@ Verifies the 10 critical edge cases:
 """
 
 import concurrent.futures
-import copy
-import json
-import os
 import uuid
 from pathlib import Path
 from unittest.mock import patch
@@ -126,7 +123,7 @@ def test_empty_dict_creates_valid_default_job(fresh_store: AppStore):
 
 def test_empty_dict_update_is_safe_noop(fresh_store: AppStore):
     jid = uuid.uuid4()
-    created = fresh_store.set_job(jid, {"filename": "doc.pdf", "status": "queued"})
+    fresh_store.set_job(jid, {"filename": "doc.pdf", "status": "queued"})
     updated = fresh_store.set_job(jid, {})
     assert updated["filename"] == "doc.pdf"
     assert updated["status"] == "queued"
@@ -314,7 +311,7 @@ def test_persistence_failure_rolls_back_in_memory_state(fresh_store: AppStore):
     jid = uuid.uuid4()
 
     # 1. New job creation failure -> job not left in memory
-    with patch("app.services.candidate_store._atomic_write_json", side_effect=IOError("Disk full")):
+    with patch("app.services.candidate_store._atomic_write_json", side_effect=OSError("Disk full")):
         with pytest.raises(JobPersistenceError):
             fresh_store.set_job(jid, {"filename": "new.pdf"})
 
@@ -323,7 +320,7 @@ def test_persistence_failure_rolls_back_in_memory_state(fresh_store: AppStore):
     # 2. Existing job update failure -> job rolls back to previous state
     fresh_store.set_job(jid, {"filename": "good.pdf", "status": "queued"})
 
-    with patch("app.services.candidate_store._atomic_write_json", side_effect=IOError("Permission denied")):
+    with patch("app.services.candidate_store._atomic_write_json", side_effect=OSError("Permission denied")):
         with pytest.raises(JobPersistenceError):
             fresh_store.set_job(jid, {"status": "processing", "filename": "failed_update.pdf"})
 

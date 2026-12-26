@@ -3,8 +3,7 @@
 from fastapi import APIRouter, Depends, Request, Response, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.api.dependencies import get_db, verify_api_key
-from app.schemas.webhooks import WebhookEventPayload
+from app.api.dependencies import get_db
 from app.services.webhook_service import WebhookService
 
 router = APIRouter()

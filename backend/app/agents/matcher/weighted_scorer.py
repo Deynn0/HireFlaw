@@ -1,6 +1,5 @@
 """Weighted score combiner."""
 
-from typing import Dict
 
 
 class WeightedScorer:
@@ -10,7 +9,7 @@ class WeightedScorer:
         experience_score: float,
         education_score: float,
         semantic_score: float,
-        weights: Dict[str, float],
+        weights: dict[str, float],
     ) -> float:
         total = (
             weights.get("skills", 0.5) * skill_score

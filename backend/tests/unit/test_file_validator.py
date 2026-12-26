@@ -1,7 +1,6 @@
 """Unit tests for FileSecurityValidator across all 6 validation layers."""
 
 import io
-import sys
 import unittest
 import zipfile
 
@@ -61,7 +60,7 @@ class TestFileSecurityValidator(unittest.TestCase):
         self.assertEqual(result["size_bytes"], len(docx_bytes))
 
     def test_validate_valid_txt(self):
-        txt_bytes = "Full Name: Alice Bob\nExperience: 5 years in Python and AI engineering.".encode("utf-8")
+        txt_bytes = b"Full Name: Alice Bob\nExperience: 5 years in Python and AI engineering."
         result = FileSecurityValidator.validate(txt_bytes, "alice_resume.txt")
         self.assertEqual(result["status"], "valid")
         self.assertEqual(result["file_type"], "txt")
@@ -231,7 +230,7 @@ class TestFileSecurityValidator(unittest.TestCase):
             FileSecurityValidator.validate(xxe_docx, "xxe.docx")
 
     def test_reject_txt_with_script_tag(self):
-        malicious_txt = "Candidate Name: Evil<script>alert('xss')</script>".encode("utf-8")
+        malicious_txt = b"Candidate Name: Evil<script>alert('xss')</script>"
         with self.assertRaises(DangerousContentError):
             FileSecurityValidator.validate(malicious_txt, "xss.txt")
 

@@ -1,8 +1,10 @@
 ﻿"""Unit tests for matching scorers."""
 import pytest
+
 from app.agents.matcher.experience_scorer import ExperienceScorer
-from app.agents.matcher.weighted_scorer import WeightedScorer
 from app.agents.matcher.gap_analyzer import GapAnalyzer
+from app.agents.matcher.weighted_scorer import WeightedScorer
+
 
 def test_experience_perfect_match():
     scorer = ExperienceScorer()

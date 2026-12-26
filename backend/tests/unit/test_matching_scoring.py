@@ -31,7 +31,6 @@ from app.services.matching_service import (
     _validate_weights,
 )
 
-
 # ---------------------------------------------------------------------------
 # Thin synchronous helper replicating the scoring block inside match()
 # (mirrors the exact logic so tests remain independent of asyncio)

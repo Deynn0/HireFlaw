@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import uuid
-from typing import Any, Dict, List, Optional
 
 from pydantic import BaseModel
 
@@ -11,18 +10,18 @@ from pydantic import BaseModel
 class SkillResponse(BaseModel):
     id: uuid.UUID | str
     name: str
-    taxonomy_id: Optional[str] = None
-    category: Optional[str] = None
-    domain: Optional[str] = None
-    description: Optional[str] = None
-    parent_id: Optional[uuid.UUID | str] = None
-    aliases: Optional[List[str]] = None
+    taxonomy_id: str | None = None
+    category: str | None = None
+    domain: str | None = None
+    description: str | None = None
+    parent_id: uuid.UUID | str | None = None
+    aliases: list[str] | None = None
 
     model_config = {"from_attributes": True}
 
 
 class SkillListResponse(BaseModel):
-    items: List[SkillResponse]
+    items: list[SkillResponse]
     total: int
     page: int
     page_size: int
@@ -37,25 +36,25 @@ class SkillMatchResponse(BaseModel):
     matched: bool
     confidence: float
     strategy: str
-    canonical_name: Optional[str] = None
-    matched_term: Optional[str] = None
-    skill: Optional[SkillResponse] = None
+    canonical_name: str | None = None
+    matched_term: str | None = None
+    skill: SkillResponse | None = None
 
 
 class SubdomainHierarchyNode(BaseModel):
     subdomain: str
     count: int
-    skills: List[SkillResponse]
+    skills: list[SkillResponse]
 
 
 class DomainHierarchyNode(BaseModel):
     domain: str
     count: int
-    subdomains: List[SubdomainHierarchyNode]
+    subdomains: list[SubdomainHierarchyNode]
 
 
 class HierarchyTreeResponse(BaseModel):
-    domains: List[DomainHierarchyNode]
+    domains: list[DomainHierarchyNode]
     total_skills: int
     total_domains: int
 
@@ -76,7 +75,7 @@ class EmergingSkillResponse(BaseModel):
     occurrences: int
     first_seen: str
     suggested_category: str
-    suggested_domain: Optional[str] = None
+    suggested_domain: str | None = None
     confidence: float
     sample_context: str
     status: str
@@ -84,6 +83,6 @@ class EmergingSkillResponse(BaseModel):
 
 class ApproveEmergingRequest(BaseModel):
     name: str
-    domain: Optional[str] = "Software Engineering"
-    category: Optional[str] = "Emerging Tech"
-    aliases: Optional[List[str]] = None
+    domain: str | None = "Software Engineering"
+    category: str | None = "Emerging Tech"
+    aliases: list[str] | None = None

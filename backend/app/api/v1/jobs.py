@@ -1,6 +1,6 @@
 import hashlib
 import uuid
-from typing import Any, Optional
+from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -38,7 +38,7 @@ async def get_job(
     job_id: uuid.UUID,
     request: Request,
     response: Response,
-    db: Optional[AsyncSession] = Depends(get_db_optional),
+    db: AsyncSession | None = Depends(get_db_optional),
     _: str = Depends(verify_api_key),
 ) -> Any:
     """Get a single job description with ETag caching and graceful fallback."""

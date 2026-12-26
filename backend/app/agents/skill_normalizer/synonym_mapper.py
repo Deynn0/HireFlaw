@@ -1,6 +1,7 @@
 """Synonym mapper — match raw skill strings to canonical taxonomy nodes."""
 
-from typing import Dict, Optional
+
+from typing import Any
 
 from rapidfuzz import fuzz, process
 
@@ -9,7 +10,7 @@ class SynonymMapper:
     """Multi-strategy skill matching: exact → alias → fuzzy → embedding."""
 
     def __init__(self, auto_load: bool = False) -> None:
-        self._alias_index: Dict[str, Dict] = {}
+        self._alias_index: dict[str, dict[str, Any]] = {}
         if auto_load:
             self.load_taxonomy()
 
@@ -35,7 +36,7 @@ class SynonymMapper:
         except Exception:
             pass
 
-    async def map(self, raw_skill: str) -> Optional[Dict]:
+    async def map(self, raw_skill: str) -> dict[str, Any] | None:
         """Return best taxonomy match or None if confidence < threshold."""
         key = raw_skill.lower().strip()
 
@@ -45,14 +46,16 @@ class SynonymMapper:
 
         # 2. Fuzzy match
         if self._alias_index:
-            match, score, _ = process.extractOne(
+            best = process.extractOne(
                 key, self._alias_index.keys(), scorer=fuzz.token_sort_ratio
             )
-            if score >= 85:
-                return {**self._alias_index[match], "confidence": score / 100}
+            if best is not None:
+                match, score, _ = best
+                if score >= 85:
+                    return {**self._alias_index[match], "confidence": score / 100}
 
         return None
 
-    def load_index(self, index: Dict[str, Dict]) -> None:
+    def load_index(self, index: dict[str, dict[str, Any]]) -> None:
         """Populate alias index from taxonomy data."""
         self._alias_index = {k.lower(): v for k, v in index.items()}

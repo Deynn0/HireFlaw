@@ -31,7 +31,6 @@ from app.services.matching_service import (
     _normalize_skill,
 )
 
-
 # ---------------------------------------------------------------------------
 # Thin synchronous helper -- mirrors the skill block in MatchingService.match()
 # ---------------------------------------------------------------------------

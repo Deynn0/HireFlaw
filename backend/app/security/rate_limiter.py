@@ -1,6 +1,8 @@
 ﻿"""Simple Redis-backed sliding-window rate limiter."""
 import time
+
 import redis as redis_lib
+
 from app.config.settings import settings
 
 _redis = redis_lib.from_url(settings.REDIS_URL)

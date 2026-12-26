@@ -1,17 +1,17 @@
 """Pydantic schemas — Jobs."""
 
 import uuid
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 from pydantic import BaseModel
 
 
 class JobCreate(BaseModel):
     title: str
-    company: Optional[str] = None
-    description: Optional[str] = None
-    required_skills: Optional[List[Dict[str, Any]]] = None
-    min_experience_years: Optional[float] = None
+    company: str | None = None
+    description: str | None = None
+    required_skills: list[dict[str, Any]] | None = None
+    min_experience_years: float | None = None
 
 
 class JobResponse(JobCreate):
@@ -21,5 +21,5 @@ class JobResponse(JobCreate):
 
 
 class JobListResponse(BaseModel):
-    items: List[JobResponse]
+    items: list[JobResponse]
     total: int

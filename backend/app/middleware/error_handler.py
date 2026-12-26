@@ -1,7 +1,8 @@
 """Global error handler middleware."""
 
 import structlog
-from fastapi import HTTPException as FastAPIHTTPException, Request, Response
+from fastapi import HTTPException as FastAPIHTTPException
+from fastapi import Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
@@ -38,7 +39,11 @@ class ErrorHandlerMiddleware(BaseHTTPMiddleware):
             raise
         except ValueError as exc:
             # Handle DuplicateJobError (subclasses InvalidJobError, ValueError) -> 409
-            from app.services.candidate_store import DuplicateJobError, InvalidJobError, InvalidJobStatusError
+            from app.services.candidate_store import (
+                DuplicateJobError,
+                InvalidJobError,
+                InvalidJobStatusError,
+            )
             if isinstance(exc, DuplicateJobError):
                 logger.warning("duplicate_job_error_handled", path=request.url.path, error=str(exc))
                 return JSONResponse(
@@ -56,7 +61,7 @@ class ErrorHandlerMiddleware(BaseHTTPMiddleware):
                 status_code=400,
                 content={"detail": str(exc)},
             )
-        except IOError as exc:
+        except OSError as exc:
             from app.services.candidate_store import JobPersistenceError, JobStorageError
             if isinstance(exc, JobStorageError):
                 logger.error("job_storage_error_handled", path=request.url.path, error=str(exc))

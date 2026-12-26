@@ -1,13 +1,13 @@
 """Emerging skill detector — flag unrecognised skills for taxonomy review."""
 
+
 import structlog
-from typing import List
 
 logger = structlog.get_logger(__name__)
 
 
 class EmergingSkillDetector:
-    async def flag(self, skills: List[str]) -> None:
+    async def flag(self, skills: list[str]) -> None:
         """Log and persist emerging skills not found in taxonomy."""
         if not skills:
             return

@@ -1,8 +1,8 @@
 """FastAPI dependencies — auth, DB sessions, services."""
 
-from typing import AsyncGenerator, Optional
+from collections.abc import AsyncGenerator
 
-from fastapi import Depends, HTTPException, Security, status
+from fastapi import HTTPException, Security, status
 from fastapi.security import APIKeyHeader
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -23,7 +23,7 @@ async def verify_api_key(api_key: str = Security(api_key_header)) -> str:
 
 
 # ── Database Session ──────────────────────────────────────────────────────────
-async def get_db() -> AsyncGenerator[Optional[AsyncSession], None]:
+async def get_db() -> AsyncGenerator[AsyncSession | None, None]:
     has_yielded = False
     try:
         async with async_session_factory() as session:
@@ -51,7 +51,7 @@ async def get_db() -> AsyncGenerator[Optional[AsyncSession], None]:
         yield None
 
 
-async def get_db_optional() -> AsyncGenerator[Optional[AsyncSession], None]:
+async def get_db_optional() -> AsyncGenerator[AsyncSession | None, None]:
     """Like get_db, but yields None instead of raising 503 when the DB is unavailable.
     Use this only for endpoints that can gracefully degrade without a DB connection
     (e.g. the stats / dashboard endpoint).

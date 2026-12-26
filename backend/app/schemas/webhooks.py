@@ -1,6 +1,6 @@
 """Pydantic schemas — Webhooks."""
 
-from typing import Any, Dict, Optional
+from typing import Any
 
 from pydantic import BaseModel
 
@@ -9,4 +9,4 @@ class WebhookEventPayload(BaseModel):
     event: str
     job_id: str
     status: str
-    data: Optional[Dict[str, Any]] = None
+    data: dict[str, Any] | None = None

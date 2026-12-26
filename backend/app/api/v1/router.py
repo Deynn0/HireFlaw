@@ -4,15 +4,15 @@ from fastapi import APIRouter
 
 from app.api.v1 import (
     auth,
-    parse,
     batch,
     candidates,
-    matching,
-    skills,
-    jobs,
-    webhooks,
     health,
+    jobs,
+    matching,
+    parse,
+    skills,
     stats,
+    webhooks,
 )
 
 api_router = APIRouter()

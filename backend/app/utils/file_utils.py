@@ -1,7 +1,10 @@
 ﻿"""File system utilities."""
-import os, shutil, uuid
+import os
+import uuid
 from pathlib import Path
+
 from app.config.settings import settings
+
 
 def save_upload(content: bytes, original_filename: str) -> str:
     ext = Path(original_filename).suffix.lower()

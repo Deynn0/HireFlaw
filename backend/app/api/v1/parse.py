@@ -1,9 +1,19 @@
 import hashlib
 import uuid
-from typing import Any, List, Optional
+from typing import Any
 
 import structlog
-from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, Response, UploadFile, status
+from fastapi import (
+    APIRouter,
+    Depends,
+    File,
+    Form,
+    HTTPException,
+    Request,
+    Response,
+    UploadFile,
+    status,
+)
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.dependencies import get_db, get_db_optional, verify_api_key
@@ -17,11 +27,11 @@ logger = structlog.get_logger(__name__)
 router = APIRouter()
 
 
-@router.get("", response_model=List[ParseJobResponse])
+@router.get("", response_model=list[ParseJobResponse])
 async def list_parse_jobs(
-    db: Optional[AsyncSession] = Depends(get_db),
+    db: AsyncSession | None = Depends(get_db),
     _: str = Depends(verify_api_key),
-) -> List[ParseJobResponse]:
+) -> list[ParseJobResponse]:
     """List recent resume parsing jobs."""
     jobs = store.list_jobs()
     res = []
@@ -70,7 +80,7 @@ async def list_parse_jobs(
 async def delete_parse_job(
     job_id: uuid.UUID,
     _: str = Depends(verify_api_key),
-):
+) -> None:
     """Delete or cancel a parsing job from history."""
     store.delete_job(job_id)
     return None
@@ -97,7 +107,7 @@ async def update_parse_job(
 @router.post("", response_model=ParseJobResponse, status_code=status.HTTP_202_ACCEPTED)
 async def upload_resume(
     file: UploadFile = File(..., description="PDF, DOCX, or TXT resume file"),
-    webhook_url: Optional[str] = Form(None),
+    webhook_url: str | None = Form(None),
     priority: int = Form(5, ge=1, le=10),
     db: AsyncSession = Depends(get_db),
     _: str = Depends(verify_api_key),
@@ -118,9 +128,9 @@ async def get_parse_status(
     job_id: uuid.UUID,
     request: Request,
     response: Response,
-    db: Optional[AsyncSession] = Depends(get_db_optional),
+    db: AsyncSession | None = Depends(get_db_optional),
     _: str = Depends(verify_api_key),
-    auth_user: Optional[UserResponse] = Depends(get_authenticated_user),
+    auth_user: UserResponse | None = Depends(get_authenticated_user),
 ) -> Any:
     """Poll the status and extracted data of a resume parsing job.
 

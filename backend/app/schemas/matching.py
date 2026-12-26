@@ -1,7 +1,7 @@
 """Pydantic schemas — Matching."""
 
 import uuid
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 from pydantic import BaseModel
 
@@ -16,13 +16,13 @@ class MatchWeights(BaseModel):
 class MatchRequest(BaseModel):
     candidate_id: uuid.UUID
     job_id: uuid.UUID
-    weights: Optional[MatchWeights] = None
+    weights: MatchWeights | None = None
 
 
 class GapItem(BaseModel):
     skill_id: str
-    canonical_name: Optional[str] = None
-    resources: Optional[List[Dict[str, str]]] = None
+    canonical_name: str | None = None
+    resources: list[dict[str, str]] | None = None
 
 
 class MatchResponse(BaseModel):
@@ -33,13 +33,13 @@ class MatchResponse(BaseModel):
     experience_score: float
     education_score: float
     semantic_score: float
-    gap_analysis: Dict[str, Any]
+    gap_analysis: dict[str, Any]
 
 
 class RankRequest(BaseModel):
     job_id: uuid.UUID
-    candidate_ids: Optional[List[uuid.UUID]] = None  # None = rank all
-    weights: Optional[MatchWeights] = None
+    candidate_ids: list[uuid.UUID] | None = None  # None = rank all
+    weights: MatchWeights | None = None
     top_k: int = 20
 
 
@@ -51,4 +51,4 @@ class RankedCandidate(BaseModel):
 
 class RankResponse(BaseModel):
     job_id: uuid.UUID
-    rankings: List[RankedCandidate]
+    rankings: list[RankedCandidate]

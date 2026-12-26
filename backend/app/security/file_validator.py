@@ -12,13 +12,13 @@ Performs deterministic multi-layer verification:
 import io
 import mimetypes
 import os
-from pathlib import Path
 import re
-from typing import Any, Dict, List, Optional, Set, Tuple
 import zipfile
+from pathlib import Path
+from typing import Any
 
-from fastapi import HTTPException, status
 import structlog
+from fastapi import HTTPException, status
 
 from app.config.settings import settings
 
@@ -94,9 +94,9 @@ class DangerousContentError(FileSecurityError):
 # Configuration Defaults & Signatures
 # =====================================================================
 
-DEFAULT_ALLOWED_EXTENSIONS: Set[str] = {"pdf", "docx", "doc", "txt"}
+DEFAULT_ALLOWED_EXTENSIONS: set[str] = {"pdf", "docx", "doc", "txt"}
 
-DEFAULT_ALLOWED_MIME_TYPES: Set[str] = {
+DEFAULT_ALLOWED_MIME_TYPES: set[str] = {
     "application/pdf",
     "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
     "application/msword",
@@ -109,14 +109,14 @@ DEFAULT_ALLOWED_MIME_TYPES: Set[str] = {
 }
 
 # Blocked dangerous/executable extensions
-BLOCKED_EXTENSIONS: Set[str] = {
+BLOCKED_EXTENSIONS: set[str] = {
     "exe", "bat", "cmd", "sh", "bash", "ps1", "vbs", "vbe", "js", "jse",
     "wsf", "wsh", "msc", "scr", "pif", "com", "jar", "dll", "so", "dylib",
     "py", "pl", "rb", "php", "asp", "aspx", "jsp", "cgi", "hta", "cpl",
 }
 
 # Known executable and dangerous binary magic signatures to block unconditionally
-DANGEROUS_MAGIC_SIGNATURES: List[Tuple[bytes, str]] = [
+DANGEROUS_MAGIC_SIGNATURES: list[tuple[bytes, str]] = [
     (b"MZ", "DOS/Windows PE Executable (.exe, .dll, .sys)"),
     (b"\x7fELF", "Linux ELF Executable"),
     (b"\xca\xfe\xba\xbe", "Java Class or Mach-O Fat Binary"),
@@ -163,7 +163,7 @@ class FileSecurityValidator:
     @staticmethod
     def validate_extension(
         filename: str,
-        allowed_extensions: Optional[Set[str]] = None,
+        allowed_extensions: set[str] | None = None,
     ) -> str:
         """Validate filename against path traversal, blocked extensions, and allowed formats."""
         if not filename or not isinstance(filename, str):
@@ -214,7 +214,7 @@ class FileSecurityValidator:
     @staticmethod
     def validate_size(
         file_bytes: bytes,
-        max_size_bytes: Optional[int] = None,
+        max_size_bytes: int | None = None,
         min_size_bytes: int = 1,
     ) -> int:
         """Validate byte size against empty files, minimum format bounds, and maximum limit."""
@@ -287,7 +287,7 @@ class FileSecurityValidator:
     def validate_mime_type(
         file_bytes: bytes,
         filename: str,
-        allowed_mime_types: Optional[Set[str]] = None,
+        allowed_mime_types: set[str] | None = None,
     ) -> str:
         """Inspect and validate MIME type compatibility."""
         guessed_type, _ = mimetypes.guess_type(filename)
@@ -390,9 +390,9 @@ class FileSecurityValidator:
                 raise MalformedFileError("Malformed TXT: High density of non-printable binary control characters.")
 
     @staticmethod
-    def check_dangerous_content(file_bytes: bytes, file_type: str) -> List[str]:
+    def check_dangerous_content(file_bytes: bytes, file_type: str) -> list[str]:
         """Inspect file content for exploits, embedded macros, XXE, and active scripting."""
-        findings: List[str] = []
+        findings: list[str] = []
 
         if file_type == "pdf":
             # Search for dangerous PDF action dictionaries & embedded execution
@@ -445,8 +445,8 @@ class FileSecurityValidator:
         elif file_type == "txt":
             try:
                 text_content = file_bytes.decode("utf-8", errors="replace")
-                for pattern, description in TXT_DANGEROUS_PATTERNS:
-                    if pattern.search(text_content):
+                for txt_pattern, description in TXT_DANGEROUS_PATTERNS:
+                    if txt_pattern.search(text_content):
                         findings.append(description)
             except Exception:
                 pass
@@ -462,11 +462,11 @@ class FileSecurityValidator:
     def validate(
         file_bytes: bytes,
         filename: str,
-        max_size_bytes: Optional[int] = None,
-        allowed_extensions: Optional[Set[str]] = None,
-        allowed_mime_types: Optional[Set[str]] = None,
+        max_size_bytes: int | None = None,
+        allowed_extensions: set[str] | None = None,
+        allowed_mime_types: set[str] | None = None,
         check_dangerous_content: bool = True,
-    ) -> Dict[str, Any]:
+    ) -> dict[str, Any]:
         """Execute comprehensive multi-stage security validation.
 
         Args:

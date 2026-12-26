@@ -1,6 +1,7 @@
 """Observability — LangSmith tracing and structured metrics."""
 
 import os
+
 import structlog
 
 logger = structlog.get_logger(__name__)

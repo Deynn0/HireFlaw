@@ -1,8 +1,7 @@
 """Pydantic schemas — Resume."""
 
 import uuid
-from datetime import datetime
-from typing import Optional
+from typing import Any
 
 from pydantic import BaseModel
 
@@ -10,29 +9,29 @@ from pydantic import BaseModel
 class ParseJobResponse(BaseModel):
     job_id: uuid.UUID
     status: str
-    candidate_id: Optional[uuid.UUID] = None
-    candidate_name: Optional[str] = None
-    filename: Optional[str] = None
-    file_type: Optional[str] = None
-    created_at: Optional[str] = None
-    processing_time_ms: Optional[int] = None
-    estimated_seconds: Optional[int] = None
-    error: Optional[str] = None
-    parsed_data: Optional[dict] = None
-    validation: Optional[dict] = None
+    candidate_id: uuid.UUID | None = None
+    candidate_name: str | None = None
+    filename: str | None = None
+    file_type: str | None = None
+    created_at: str | None = None
+    processing_time_ms: int | None = None
+    estimated_seconds: int | None = None
+    error: str | None = None
+    parsed_data: dict[str, Any] | None = None
+    validation: dict[str, Any] | None = None
 
     model_config = {"from_attributes": True}
 
 
 class ParseJobUpdate(BaseModel):
-    status: Optional[str] = None
-    error: Optional[str] = None
-    processing_time_ms: Optional[int] = None
-    estimated_seconds: Optional[int] = None
-    candidate_id: Optional[uuid.UUID] = None
-    candidate_name: Optional[str] = None
-    parsed_data: Optional[dict] = None
-    validation: Optional[dict] = None
+    status: str | None = None
+    error: str | None = None
+    processing_time_ms: int | None = None
+    estimated_seconds: int | None = None
+    candidate_id: uuid.UUID | None = None
+    candidate_name: str | None = None
+    parsed_data: dict[str, Any] | None = None
+    validation: dict[str, Any] | None = None
 
     model_config = {"from_attributes": True}
 

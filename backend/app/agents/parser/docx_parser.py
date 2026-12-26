@@ -5,6 +5,7 @@ import asyncio
 import re
 import zipfile
 from pathlib import Path
+from typing import Any
 
 import structlog
 from docx import Document
@@ -147,8 +148,8 @@ class DocxParser:
 
     @staticmethod
     def _extract_blocks(
-        element,
-        parent,
+        element: Any,
+        parent: Any,
         output: list[str],
         seen_cells: set[int],
     ) -> None:

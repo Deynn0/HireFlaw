@@ -172,7 +172,7 @@ def _normalize_weights(
     )
 
 
-def _education_score(edu_list: list, job: dict) -> float:
+def _education_score(edu_list: list[Any], job: dict[str, Any]) -> float:
     """Compute a transparent education score in [0.0, 1.0].
 
     Policy (in order of precedence):
@@ -318,8 +318,8 @@ class MatchingService:
         #   - Requirement set, candidate data unknown/invalid -> 0.0
         #     (cannot confirm bar is met; conservative zero).
         #   - Both known                                     -> min(c/j, 1.0)
-        c_exp_raw: "float | None" = _parse_experience(candidate.get("years_experience"))
-        j_exp_raw: "float | None" = _parse_experience(job.get("min_experience_years"))
+        c_exp_raw: float | None = _parse_experience(candidate.get("years_experience"))
+        j_exp_raw: float | None = _parse_experience(job.get("min_experience_years"))
 
         if j_exp_raw is None:
             exp_score = 1.0
@@ -415,7 +415,7 @@ class MatchingService:
         )
 
     async def rank(self, request: RankRequest) -> RankResponse:
-        job = None
+        job: Job | dict[str, Any] | None = None
         if self.db is not None:
             try:
                 job_res = await self.db.execute(select(Job).where(Job.id == request.job_id))
@@ -446,4 +446,4 @@ class MatchingService:
             for idx, (cid, score) in enumerate(rankings[:request.top_k])
         ]
 
-        return RankResponse(job_id=request.job_id, rankings=ranked_candidates)
+        return RankResponse(job_id=request.job_id, rankings=ranked_candidates)

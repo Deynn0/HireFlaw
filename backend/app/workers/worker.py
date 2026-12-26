@@ -1,5 +1,6 @@
 ﻿"""Celery application instance."""
 from celery import Celery
+
 from app.config.settings import settings
 
 celery_app = Celery(

@@ -1,13 +1,12 @@
 """Candidates API endpoints."""
 
 import uuid
-from typing import List, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.dependencies import get_db, verify_api_key
-from app.schemas.candidate import CandidateResponse, CandidateListResponse
+from app.schemas.candidate import CandidateListResponse, CandidateResponse
 from app.services.candidate_service import CandidateService
 
 router = APIRouter()
@@ -17,8 +16,8 @@ router = APIRouter()
 async def list_candidates(
     page: int = Query(1, ge=1),
     page_size: int = Query(20, ge=1, le=100),
-    search: Optional[str] = Query(None),
-    skills: Optional[List[str]] = Query(None),
+    search: str | None = Query(None),
+    skills: list[str] | None = Query(None),
     db: AsyncSession = Depends(get_db),
     _: str = Depends(verify_api_key),
 ) -> CandidateListResponse:

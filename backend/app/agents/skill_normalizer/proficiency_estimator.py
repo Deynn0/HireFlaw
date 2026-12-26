@@ -2,7 +2,6 @@
 
 import re
 
-
 LEVEL_PATTERNS = {
     5: [r"expert", r"lead", r"principal", r"architect", r"\d{5,}\+?\s*(?:hours|hrs)"],
     4: [r"senior", r"advanced", r"proficient", r"5\+?\s*years?"],

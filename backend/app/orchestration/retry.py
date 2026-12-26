@@ -2,18 +2,23 @@
 
 import asyncio
 import functools
-from typing import Callable, Type
+from collections.abc import Callable, Coroutine
+from typing import Any
 
 import structlog
 
 logger = structlog.get_logger(__name__)
 
 
-def with_retry(max_attempts: int = 3, backoff_base: float = 2.0, exceptions: tuple[Type[Exception], ...] = (Exception,)):
+def with_retry(
+    max_attempts: int = 3,
+    backoff_base: float = 2.0,
+    exceptions: tuple[type[Exception], ...] = (Exception,),
+) -> Callable[[Callable[..., Coroutine[Any, Any, Any]]], Callable[..., Coroutine[Any, Any, Any]]]:
     """Decorator: retry an async function with exponential backoff."""
-    def decorator(fn: Callable):
+    def decorator(fn: Callable[..., Coroutine[Any, Any, Any]]) -> Callable[..., Coroutine[Any, Any, Any]]:
         @functools.wraps(fn)
-        async def wrapper(*args, **kwargs):
+        async def wrapper(*args: Any, **kwargs: Any) -> Any:
             for attempt in range(1, max_attempts + 1):
                 try:
                     return await fn(*args, **kwargs)

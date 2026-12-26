@@ -1,14 +1,14 @@
 """Skill Normaliser Agent — maps raw skills to taxonomy nodes."""
 
-from typing import Any, List
+from typing import Any
 
 from app.agents.base.agent_context import AgentContext
 from app.agents.base.agent_result import AgentResult
 from app.agents.base.base_agent import BaseAgent
-from app.agents.skill_normalizer.synonym_mapper import SynonymMapper
+from app.agents.skill_normalizer.emerging_skill_detector import EmergingSkillDetector
 from app.agents.skill_normalizer.hierarchy_inference import HierarchyInference
 from app.agents.skill_normalizer.proficiency_estimator import ProficiencyEstimator
-from app.agents.skill_normalizer.emerging_skill_detector import EmergingSkillDetector
+from app.agents.skill_normalizer.synonym_mapper import SynonymMapper
 
 
 class SkillAgent(BaseAgent):
@@ -21,7 +21,9 @@ class SkillAgent(BaseAgent):
         self._proficiency = ProficiencyEstimator()
         self._emerging = EmergingSkillDetector()
 
-    async def run(self, raw_skills: List[str], experience_text: str = "", **kwargs: Any) -> AgentResult:
+    async def run(self, **kwargs: Any) -> AgentResult:
+        raw_skills: list[str] = kwargs["raw_skills"]
+        experience_text: str = kwargs.get("experience_text", "")
         normalised = []
         emerging = []
 

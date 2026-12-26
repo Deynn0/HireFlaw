@@ -1,7 +1,9 @@
 ﻿"""Unit tests for skill normalisation."""
 import pytest
+
 from app.agents.skill_normalizer.proficiency_estimator import ProficiencyEstimator
 from app.agents.skill_normalizer.synonym_mapper import SynonymMapper
+
 
 def test_proficiency_senior():
     est = ProficiencyEstimator()

@@ -2,7 +2,7 @@
 """Experience scorer — compare candidate years vs. job requirements."""
 
 import math
-from typing import Any, Dict, Optional
+from typing import Any
 
 
 class ExperienceScorer:
@@ -13,9 +13,9 @@ class ExperienceScorer:
 
     def score(
         self,
-        candidate: Dict[str, Any],
-        job: Dict[str, Any],
-    ) -> Optional[float]:
+        candidate: dict[str, Any],
+        job: dict[str, Any],
+    ) -> float | None:
         """Return experience match score between 0.0 and 1.0.
 
         Returns None when experience information is missing or invalid.
@@ -57,7 +57,7 @@ class ExperienceScorer:
         return round(score, 4)
 
     @staticmethod
-    def _parse_years(value: Any) -> Optional[float]:
+    def _parse_years(value: Any) -> float | None:
         """Safely convert experience values into float."""
 
         if value is None or isinstance(value, bool):

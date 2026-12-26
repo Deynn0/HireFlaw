@@ -1,15 +1,15 @@
 """AgentResult dataclass returned by every agent."""
 
 from dataclasses import dataclass, field
-from typing import Any, Dict, Optional
+from typing import Any
 
 
 @dataclass
 class AgentResult:
     success: bool
-    data: Optional[Dict[str, Any]] = None
-    error: Optional[str] = None
-    metadata: Dict[str, Any] = field(default_factory=dict)
+    data: dict[str, Any] | None = None
+    error: str | None = None
+    metadata: dict[str, Any] = field(default_factory=dict)
 
     def merge(self, other: "AgentResult") -> "AgentResult":
         """Merge another result's data into this one."""

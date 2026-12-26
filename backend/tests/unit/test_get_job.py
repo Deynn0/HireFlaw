@@ -16,16 +16,14 @@ Covers all 12 backend edge case dimensions:
 """
 
 import concurrent.futures
-import copy
 import logging
 import uuid
 from pathlib import Path
-from unittest.mock import MagicMock, patch
+from unittest.mock import patch
 
 import pytest
 from httpx import ASGITransport, AsyncClient
 
-from app.api.v1.auth import UserResponse
 from app.config.settings import settings
 from app.main import app
 from app.schemas.jobs import JobResponse
@@ -265,7 +263,7 @@ async def test_job_ownership_authorization(isolated_store: AppStore):
 
 def test_reload_jobs_storage_failure_raises_job_storage_error(isolated_store: AppStore):
     """Storage I/O failure raises JobStorageError domain exception."""
-    with patch("builtins.open", side_effect=IOError("Storage disk I/O failure")):
+    with patch("builtins.open", side_effect=OSError("Storage disk I/O failure")):
         with patch.object(Path, "exists", return_value=True):
             with pytest.raises(JobStorageError, match="Failed to read jobs from storage"):
                 isolated_store.reload_jobs()

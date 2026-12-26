@@ -2,6 +2,7 @@
 
 import uuid
 from datetime import datetime
+from typing import Any
 
 from sqlalchemy import DateTime, ForeignKey, Numeric, func
 from sqlalchemy.dialects.postgresql import JSONB, UUID
@@ -20,5 +21,5 @@ class Match(Base):
     skill_score: Mapped[float | None] = mapped_column(Numeric(5, 4))
     experience_score: Mapped[float | None] = mapped_column(Numeric(5, 4))
     education_score: Mapped[float | None] = mapped_column(Numeric(5, 4))
-    gap_analysis: Mapped[dict | None] = mapped_column(JSONB)
+    gap_analysis: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

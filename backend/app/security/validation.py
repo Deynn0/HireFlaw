@@ -1,6 +1,7 @@
 """File upload validation adapter interfacing with FileSecurityValidator."""
 
 from pathlib import Path
+
 from fastapi import UploadFile
 
 from app.config.settings import settings

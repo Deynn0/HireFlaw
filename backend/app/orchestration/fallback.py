@@ -1,6 +1,9 @@
 """Fallback strategies for agent failures."""
 
+from typing import Any
+
 import structlog
+
 from app.orchestration.state import AgentState
 
 logger = structlog.get_logger(__name__)
@@ -13,7 +16,7 @@ async def partial_result_fallback(state: AgentState) -> AgentState:
     return state
 
 
-async def rule_based_parse_fallback(raw_text: str) -> dict:
+async def rule_based_parse_fallback(raw_text: str) -> dict[str, Any]:
     """Simple regex-based extraction when LLM is unavailable."""
     import re
     email_match = re.search(r"[\w.+-]+@[\w-]+\.\w+", raw_text)

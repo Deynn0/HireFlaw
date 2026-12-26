@@ -1,7 +1,5 @@
 """Skills taxonomy API endpoints — search, hierarchical tree, normalization tester, and emerging radar."""
 
-import uuid
-from typing import List, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -27,9 +25,9 @@ router = APIRouter()
 async def list_skills(
     page: int = Query(1, ge=1),
     page_size: int = Query(50, ge=1, le=500),
-    category: Optional[str] = Query(None),
-    domain: Optional[str] = Query(None),
-    search: Optional[str] = Query(None),
+    category: str | None = Query(None),
+    domain: str | None = Query(None),
+    search: str | None = Query(None),
     db: AsyncSession = Depends(get_db),
     _: str = Depends(verify_api_key),
 ) -> SkillListResponse:
@@ -86,10 +84,10 @@ async def match_raw_skill(
     )
 
 
-@router.get("/emerging", response_model=List[EmergingSkillResponse])
+@router.get("/emerging", response_model=list[EmergingSkillResponse])
 async def list_emerging_skills(
     _: str = Depends(verify_api_key),
-) -> List[EmergingSkillResponse]:
+) -> list[EmergingSkillResponse]:
     """Retrieve staging queue of emerging/unrecognized skills detected during parsing."""
     items = TaxonomyService.get_emerging_skills()
     return [EmergingSkillResponse(**item) for item in items]

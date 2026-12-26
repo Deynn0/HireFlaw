@@ -7,7 +7,7 @@ using embeddings and cosine similarity.
 
 import asyncio
 import math
-from typing import Any, Dict, Optional
+from typing import Any
 
 
 class EmbeddingMatcher:
@@ -19,7 +19,7 @@ class EmbeddingMatcher:
 
     def __init__(
         self,
-        embedding_service: Optional[Any],
+        embedding_service: Any | None,
         timeout: float = 30.0,
     ) -> None:
         if timeout <= 0 or not math.isfinite(timeout):
@@ -30,8 +30,8 @@ class EmbeddingMatcher:
 
     async def score(
         self,
-        candidate: Dict[str, Any],
-        job: Dict[str, Any],
+        candidate: dict[str, Any],
+        job: dict[str, Any],
     ) -> float:
         """Return cosine similarity between candidate and job."""
 
@@ -102,7 +102,7 @@ class EmbeddingMatcher:
             # 9. Clamp floating-point rounding errors
             return max(self.MIN_SCORE, min(self.MAX_SCORE, score))
 
-        except (asyncio.TimeoutError, TimeoutError):
+        except TimeoutError:
             return self.DEFAULT_SCORE
 
         except asyncio.CancelledError:
@@ -113,7 +113,7 @@ class EmbeddingMatcher:
             return self.DEFAULT_SCORE
 
     @staticmethod
-    def _get_text(data: Dict[str, Any], key: str) -> str:
+    def _get_text(data: dict[str, Any], key: str) -> str:
         """Extract and normalize text safely."""
 
         value = data.get(key)

@@ -1,9 +1,12 @@
 ﻿"""SkillTaxonomy ORM model — taxonomy domain/subdomain nodes."""
 import uuid
+
 from sqlalchemy import String
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column
+
 from app.database.base import Base
+
 
 class SkillTaxonomy(Base):
     __tablename__ = "skill_taxonomy"

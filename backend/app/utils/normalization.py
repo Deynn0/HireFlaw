@@ -1,5 +1,7 @@
 ﻿"""String normalisation helpers."""
-import re, unicodedata
+import re
+import unicodedata
+
 
 def normalize_string(s: str) -> str:
     s = unicodedata.normalize('NFKD', s)

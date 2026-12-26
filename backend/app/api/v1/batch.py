@@ -1,7 +1,6 @@
 """Batch resume upload endpoints."""
 
 import uuid
-from typing import List, Optional
 
 from fastapi import APIRouter, Depends, File, Form, UploadFile, status
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -15,8 +14,8 @@ router = APIRouter()
 
 @router.post("", response_model=BatchJobResponse, status_code=status.HTTP_202_ACCEPTED)
 async def upload_batch(
-    files: List[UploadFile] = File(...),
-    webhook_url: Optional[str] = Form(None),
+    files: list[UploadFile] = File(...),
+    webhook_url: str | None = Form(None),
     db: AsyncSession = Depends(get_db),
     _: str = Depends(verify_api_key),
 ) -> BatchJobResponse:

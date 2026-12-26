@@ -1,9 +1,12 @@
-﻿"""ChromaDB collection helpers."""
-from app.embeddings.chroma_client import get_chroma_client
-from app.config.settings import settings
+"""ChromaDB collection helpers."""
+from typing import Any
 
-def get_resume_collection():
+from app.config.settings import settings
+from app.embeddings.chroma_client import get_chroma_client
+
+
+def get_resume_collection() -> Any:
     return get_chroma_client().get_or_create_collection(settings.CHROMA_COLLECTION_RESUMES)
 
-def get_job_collection():
+def get_job_collection() -> Any:
     return get_chroma_client().get_or_create_collection(settings.CHROMA_COLLECTION_JOBS)

@@ -1,7 +1,6 @@
 ﻿"""Unit tests for embedding service."""
-import pytest
-from unittest.mock import patch, MagicMock
 from app.embeddings.embedding_service import EmbeddingService
+
 
 def test_cosine_similarity_identical():
     svc = EmbeddingService('dummy')

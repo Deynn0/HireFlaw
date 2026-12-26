@@ -1,6 +1,7 @@
 """LangGraph state definition."""
 
-from typing import Any, Dict, List, Optional
+from typing import Any
+
 from typing_extensions import TypedDict
 
 
@@ -12,19 +13,19 @@ class AgentState(TypedDict):
     file_type: str
 
     # Parser output
-    raw_text: Optional[str]
-    parsed_resume: Optional[Dict[str, Any]]
+    raw_text: str | None
+    parsed_resume: dict[str, Any] | None
 
     # Skill normaliser output
-    normalised_skills: Optional[List[Dict[str, Any]]]
-    emerging_skills: Optional[List[str]]
+    normalised_skills: list[dict[str, Any]] | None
+    emerging_skills: list[str] | None
 
     # Embedding output
-    candidate_embedding: Optional[List[float]]
+    candidate_embedding: list[float] | None
 
     # Persist output
-    candidate_id: Optional[str]
+    candidate_id: str | None
 
     # Control
-    error: Optional[str]
+    error: str | None
     status: str  # queued | processing | completed | failed

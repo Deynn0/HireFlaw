@@ -1,7 +1,9 @@
 ﻿"""Singleton embedding model loader."""
 from functools import lru_cache
-from app.embeddings.embedding_service import EmbeddingService
+
 from app.config.settings import settings
+from app.embeddings.embedding_service import EmbeddingService
+
 
 @lru_cache
 def get_embedding_service() -> EmbeddingService:
