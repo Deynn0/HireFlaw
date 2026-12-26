@@ -1,7 +1,6 @@
 """Section detector — identify resume sections from raw text."""
 
 import re
-from typing import Dict, List, Optional, Tuple
 
 SECTION_HEADERS = {
     "summary": [r"summary", r"professional summary", r"executive summary", r"objective", r"profile", r"about me", r"about"],
@@ -16,20 +15,20 @@ SECTION_HEADERS = {
 
 class SectionDetector:
     def __init__(self) -> None:
-        self._patterns: Dict[str, re.Pattern] = {
+        self._patterns: dict[str, re.Pattern[str]] = {
             key: re.compile(r"^(?:[-#*•_=\s]*)\b(?:" + "|".join(patterns) + r")\b(?:[-#*•_=\s:]*)$", re.IGNORECASE)
             for key, patterns in SECTION_HEADERS.items()
         }
         # Secondary patterns for merged / inline headers (e.g. "GPA: 3.4 SKILLS")
-        self._inline_patterns: Dict[str, re.Pattern] = {
+        self._inline_patterns: dict[str, re.Pattern[str]] = {
             key: re.compile(r"\b(?:" + "|".join(patterns) + r")(?:\s*[:\-–—]?\s*)$", re.IGNORECASE)
             for key, patterns in SECTION_HEADERS.items()
         }
 
-    def detect(self, text: str) -> Dict[str, str]:
+    def detect(self, text: str) -> dict[str, str]:
         """Return a mapping of section_name -> section_text."""
         lines = text.splitlines()
-        sections: Dict[str, List[str]] = {}
+        sections: dict[str, list[str]] = {}
         current_section = "header"
         sections[current_section] = []
 
@@ -59,14 +58,14 @@ class SectionDetector:
 
         return {k: "\n".join(v).strip() for k, v in sections.items() if v}
 
-    def _match_section(self, line: str) -> Optional[str]:
+    def _match_section(self, line: str) -> str | None:
         cleaned = re.sub(r"^[\s#*\-•_=>]+", "", line).strip().rstrip(":")
         for section, pattern in self._patterns.items():
             if pattern.fullmatch(cleaned):
                 return section
         return None
 
-    def _match_inline_section(self, line: str) -> Optional[Tuple[str, str]]:
+    def _match_inline_section(self, line: str) -> tuple[str, str] | None:
         """Detect section headers that were merged with preceding text on the same line."""
         for section, pattern in self._inline_patterns.items():
             m = pattern.search(line)

@@ -2,7 +2,8 @@
 
 import json
 import re
-from typing import Any, Dict, List, Optional
+from typing import Any
+
 import structlog
 
 from app.services.resume_validator import ResumeValidator
@@ -66,7 +67,7 @@ DATE_TOKEN = rf"(?:(?:{MONTH_REGEX}\s+)?(?:19|20)\d{{2}}|\d{{1,2}}/(?:19|20)\d{{
 DATE_RANGE_REGEX = rf"({DATE_TOKEN})\s*(?:[-–—~]|to)\s*({DATE_TOKEN}|Present|Current|Ongoing|Now)"
 
 
-def parse_date_token(token: str, is_end: bool = False) -> Optional[tuple[int, int]]:
+def parse_date_token(token: str, is_end: bool = False) -> tuple[int, int] | None:
     """Parse year and month from a date token string."""
     token = (token or "").strip()
     if not token:
@@ -98,7 +99,7 @@ def parse_date_token(token: str, is_end: bool = False) -> Optional[tuple[int, in
     return None
 
 
-def calculate_years_experience(experiences: List[Dict[str, Any]]) -> float:
+def calculate_years_experience(experiences: list[dict[str, Any]]) -> float:
     """Calculate total years of experience from start and end dates."""
     if not experiences:
         return 0.0
@@ -137,7 +138,7 @@ class FieldExtractor:
             except Exception as e:
                 logger.warning("openai_client_init_failed", error=str(e))
 
-    async def extract(self, raw_text: str, sections: Dict[str, str]) -> Dict[str, Any]:
+    async def extract(self, raw_text: str, sections: dict[str, str]) -> dict[str, Any]:
         if self._client and self._api_key:
             try:
                 prompt = EXTRACTION_PROMPT.format(text=raw_text[:12000])
@@ -147,7 +148,10 @@ class FieldExtractor:
                     response_format={"type": "json_object"},
                     messages=[{"role": "user", "content": prompt}],
                 )
-                parsed = json.loads(response.choices[0].message.content)
+                content = response.choices[0].message.content
+                if not content:
+                    raise ValueError("Empty response from OpenAI")
+                parsed: dict[str, Any] = json.loads(content)
                 parsed["years_experience"] = calculate_years_experience(parsed.get("experience", []))
                 # Audit and validate LLM output
                 parsed["validation"] = ResumeValidator.audit(raw_text, parsed, sections)
@@ -157,9 +161,9 @@ class FieldExtractor:
 
         return self._heuristic_extract(raw_text, sections)
 
-    def _heuristic_extract(self, raw_text: str, sections: Dict[str, str]) -> Dict[str, Any]:
+    def _heuristic_extract(self, raw_text: str, sections: dict[str, str]) -> dict[str, Any]:
         """Robust, resilient rule-based parser that handles dirty, draft, and obfuscated input."""
-        auto_fixes: List[str] = []
+        auto_fixes: list[str] = []
         lines = [line.strip() for line in raw_text.splitlines() if line.strip()]
 
         # 1. Email extraction (with anti-obfuscation support)
@@ -203,7 +207,7 @@ class FieldExtractor:
         # 4. Name extraction
         name = "Candidate"
         header_text = sections.get("header", "")
-        header_lines = [l.strip() for l in header_text.splitlines() if l.strip()]
+        header_lines = [line.strip() for line in header_text.splitlines() if line.strip()]
         candidate_lines = header_lines if header_lines else lines[:5]
 
         for line in candidate_lines:
@@ -231,7 +235,7 @@ class FieldExtractor:
             city, country = loc_match.group(1).strip(), loc_match.group(2).strip()
 
         # 6. Skills extraction (clean category prefixes, informal ratings, trailing dots)
-        found_skills: List[str] = []
+        found_skills: list[str] = []
         raw_skills_sec = sections.get("skills", "")
         boilerplate_skill_words = {"references", "upon request", "available upon request", "curriculum vitae", "page"}
         if raw_skills_sec:
@@ -271,22 +275,22 @@ class FieldExtractor:
             found_skills = ["Communication", "Problem Solving", "Teamwork"]
 
         # 7. Experience extraction (with robust date range and company/title parsing)
-        exp_list = []
+        exp_list: list[dict[str, Any]] = []
         exp_sec = sections.get("experience", "")
         if exp_sec:
-            exp_lines = [l.strip() for l in exp_sec.splitlines() if l.strip()]
-            current_job = None
-            prev_line = None
+            exp_lines = [line.strip() for line in exp_sec.splitlines() if line.strip()]
+            current_job: dict[str, Any] | None = None
+            prev_line: str | None = None
 
-            for l in exp_lines:
-                date_match = re.search(DATE_RANGE_REGEX, l, re.IGNORECASE)
+            for line in exp_lines:
+                date_match = re.search(DATE_RANGE_REGEX, line, re.IGNORECASE)
                 if date_match:
                     if current_job:
                         exp_list.append(current_job)
 
                     start_date = date_match.group(1).strip()
                     end_date = date_match.group(2).strip().capitalize()
-                    prefix = l[:date_match.start()].strip().rstrip("-–—, [|")
+                    prefix = line[:date_match.start()].strip().rstrip("-–—, [|")
 
                     title = "Software Engineer"
                     company = "Company"
@@ -313,22 +317,22 @@ class FieldExtractor:
                     }
                     prev_line = None
                 elif current_job:
-                    if re.search(r"^(?:github\s*link|preview|http)", l, re.IGNORECASE):
+                    if re.search(r"^(?:github\s*link|preview|http)", line, re.IGNORECASE):
                         continue
-                    bullet = l.lstrip("-•* ").strip()
+                    bullet = line.lstrip("-•* ").strip()
                     if bullet:
                         if current_job["description"]:
                             current_job["description"] += f"\n- {bullet}"
                         else:
                             current_job["description"] = f"- {bullet}"
                 else:
-                    prev_line = l
+                    prev_line = line
 
             if current_job:
                 exp_list.append(current_job)
 
         # 8. Education extraction
-        edu_list = []
+        edu_list: list[dict[str, Any]] = []
         edu_sec = sections.get("education", "")
         gpa = None
         if edu_sec:
@@ -372,11 +376,11 @@ class FieldExtractor:
             })
 
         # 9. Projects extraction
-        proj_list = []
+        proj_list: list[dict[str, Any]] = []
         proj_sec = sections.get("projects", "")
         if proj_sec:
-            lines = [l.strip() for l in proj_sec.splitlines() if l.strip()]
-            curr_proj = None
+            lines = [line.strip() for line in proj_sec.splitlines() if line.strip()]
+            curr_proj: dict[str, Any] | None = None
             for line in lines:
                 if ("—" in line or " - " in line or " – " in line) and not line.startswith(("-", "•", "*")):
                     parts = re.split(r"\s+[-–—]\s+", line)

@@ -2,7 +2,6 @@
 
 import re
 from dataclasses import dataclass
-from typing import List
 
 
 @dataclass
@@ -21,11 +20,11 @@ class LayoutAnalyzer:
         columns = self._estimate_columns(lines)
         return LayoutHint(columns=columns, has_table=has_table, line_count=len(lines))
 
-    def _detect_table(self, lines: List[str]) -> bool:
+    def _detect_table(self, lines: list[str]) -> bool:
         table_pattern = re.compile(r"\|.+\|")
         return any(table_pattern.search(line) for line in lines)
 
-    def _estimate_columns(self, lines: List[str]) -> int:
+    def _estimate_columns(self, lines: list[str]) -> int:
         # Heuristic: many short lines side-by-side suggest 2-column layout
         short = sum(1 for ln in lines if 0 < len(ln.strip()) < 40)
         ratio = short / max(len(lines), 1)

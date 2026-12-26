@@ -1,17 +1,17 @@
 """LangGraph orchestration graph definition."""
 from typing import Any
 
-from langgraph.graph import StateGraph, END
+from langgraph.graph import END, StateGraph
 
-from app.orchestration.state import AgentState
 from app.orchestration.nodes import (
-    parse_resume_node,
-    normalize_skills_node,
     generate_embeddings_node,
-    persist_node,
+    normalize_skills_node,
     notify_failure_node,
+    parse_resume_node,
+    persist_node,
 )
-from app.orchestration.routing import route_after_parse, route_after_normalize
+from app.orchestration.routing import route_after_normalize, route_after_parse
+from app.orchestration.state import AgentState
 
 
 def build_graph() -> Any:
